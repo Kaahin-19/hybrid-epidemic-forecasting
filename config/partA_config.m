@@ -24,7 +24,8 @@ function cfg = partA_config()
 %           .scenarios  : Canonical analytic effective-Rt scenarios A1-A4.
 %           .design     : Development, refinement, and assessment datasets.
 %           .run        : Active model, exogenous-input mode, valid
-%                         model/input configurations, seed, and workers.
+%                         model/input configurations, seed, workers, and
+%                         SIRS batch size of the ARX propagation.
 %           .forecast   : Forecast windows, candidate grids, WIS levels,
 %                         recognised infeasibility identifiers, and plot
 %                         settings.
@@ -39,7 +40,7 @@ function cfg = partA_config()
 %            GENERATE_RT_SIGNAL, PARTB_CONFIG, PARTC_CONFIG.
 %
 % A. M. Kaahin 2026-02-18
-% Modified: 2026-11-26
+% Modified: 2026-12-04
 
 %% 1. Configuration Initialization
 cfg = struct();
@@ -133,6 +134,12 @@ cfg.design.variants.A4 = struct("spacing", [70, 80], "scale", [0.22, 0.27], "rat
 cfg.run.seed        = 23487;
 cfg.run.num_workers = 4;
 
+% Number of ARX bootstrap draws per batched SIRS integration; 0 propagates
+% every draw individually (the reference path). This computational setting
+% is recorded in new artifacts but is not part of the compatibility
+% snapshots. PARTA_SIRS_BATCH_SIZE overrides it.
+cfg.run.sirs_batch_size = 0;
+
 cfg.run.valid_configurations = [
     "AR",    "None";
     "ARX",   "S";
@@ -150,6 +157,8 @@ cfg.run.valid_configurations = [
 cfg.run.model_type = string(local_env_or_default('PARTA_MODEL_TYPE', 'ARX'));
 cfg.run.exo_mode   = string(local_env_or_default('PARTA_EXO_MODE', 'I'));
 cfg.run.exo_mode   = local_resolve_run_configuration(cfg.run.model_type, cfg.run.exo_mode, cfg.run.valid_configurations);
+
+cfg.run.sirs_batch_size = local_resolve_sirs_batch_size(cfg.run.sirs_batch_size, cfg.run.model_type);
 
 %% 8. Forecasting Protocol and Candidate Grids
 cfg.forecast.min_window = 49;
@@ -252,6 +261,19 @@ end
 
 if ~any(valid_configurations(:, 1) == model_type & valid_configurations(:, 2) == exo_mode)
     error('CFG:InvalidRunCombination', '%s does not support EXO_MODE %s.', model_type, exo_mode);
+end
+end
+
+function batch_size = local_resolve_sirs_batch_size(default_value, model_type)
+%LOCAL_RESOLVE_SIRS_BATCH_SIZE Resolve the SIRS batch size, which applies to ARX only.
+batch_size = str2double(local_env_or_default('PARTA_SIRS_BATCH_SIZE', string(default_value)));
+
+if ~(batch_size >= 0 && isfinite(batch_size) && batch_size == round(batch_size))
+    error('CFG:InvalidSirsBatchSize', 'PARTA_SIRS_BATCH_SIZE must be a non-negative integer, not %s.', getenv('PARTA_SIRS_BATCH_SIZE'));
+end
+
+if model_type ~= "ARX"
+    batch_size = 0;
 end
 end
 

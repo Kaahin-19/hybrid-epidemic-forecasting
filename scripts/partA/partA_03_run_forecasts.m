@@ -23,7 +23,7 @@
 %            FORECAST_OPEN, FORECAST_CLOSED, SIRS_INIT, SIRS_STEP.
 %
 % A. M. Kaahin 2026-02-19
-% Modified: 2026-11-27
+% Modified: 2026-12-04
 
 %% 1. Initialization
 clear; close all; clc;
@@ -34,7 +34,7 @@ cfg        = partA_config();
 model_type = cfg.run.model_type;
 exo_mode   = cfg.run.exo_mode;
 
-fprintf('Configuration: Model = %s | Exogenous Mode = %s\n', model_type, exo_mode);
+fprintf('Configuration: Model = %s | Exogenous Mode = %s | SIRS batch size = %d\n', model_type, exo_mode, cfg.run.sirs_batch_size);
 
 forecast_dir = cfg.output.forecast_dir;
 if ~exist(forecast_dir, 'dir')
@@ -44,7 +44,7 @@ end
 file_suffix = model_type + "_" + exo_mode;
 pop_size    = cfg.sirs.pop_size;
 
-protocol = struct('model_type', model_type, 'exo_mode', exo_mode, 'horizon', cfg.forecast.horizon, 'num_draws', cfg.intervals.num_draws, 'wis_alphas', cfg.forecast.wis_alphas, 'base_seed', cfg.run.seed, 'vary_epidemic_seed', cfg.intervals.include_epidemic_seed_variation, 'infeasibility_ids', cfg.forecast.infeasibility_ids);
+protocol = struct('model_type', model_type, 'exo_mode', exo_mode, 'horizon', cfg.forecast.horizon, 'num_draws', cfg.intervals.num_draws, 'wis_alphas', cfg.forecast.wis_alphas, 'base_seed', cfg.run.seed, 'vary_epidemic_seed', cfg.intervals.include_epidemic_seed_variation, 'infeasibility_ids', cfg.forecast.infeasibility_ids, 'sirs_batch_size', cfg.run.sirs_batch_size);
 
 %% 2. Final Configuration
 handover_path    = fullfile(cfg.output.model_selection_dir, "partA_02_global_hyperparameters_" + file_suffix + ".mat");
@@ -117,7 +117,7 @@ end
 
 forecasts = vertcat(forecast_cells{:});
 
-artifact = struct('stage', "assessment", 'model_type', model_type, 'exo_mode', exo_mode, 'configuration', final_configuration, 'configuration_role', "final", 'selection_id', handover.selection_id, 'wis_alphas', cfg.forecast.wis_alphas, 'horizon', cfg.forecast.horizon, 'seed_policy', cfg.forecast.seed_policy, 'dataset_ids', assessment_rows.DatasetId, 'forecasts', forecasts, 'snapshot', cfg.snapshot.forecast, 'created', string(datetime('now', 'Format', 'yyyy-MM-dd HH:mm:ss')));
+artifact = struct('stage', "assessment", 'model_type', model_type, 'exo_mode', exo_mode, 'configuration', final_configuration, 'configuration_role', "final", 'selection_id', handover.selection_id, 'wis_alphas', cfg.forecast.wis_alphas, 'horizon', cfg.forecast.horizon, 'seed_policy', cfg.forecast.seed_policy, 'dataset_ids', assessment_rows.DatasetId, 'forecasts', forecasts, 'snapshot', cfg.snapshot.forecast, 'sirs_batch_size', protocol.sirs_batch_size, 'created', string(datetime('now', 'Format', 'yyyy-MM-dd HH:mm:ss')));
 
 artifact_path = fullfile(forecast_dir, "partA_03_forecast_assessment_" + file_suffix + ".mat");
 save(artifact_path, '-struct', 'artifact');
@@ -155,7 +155,7 @@ for w = 1:num_windows
         if isempty(win.U_past)
             [ensemble, fit_info] = forecast_open(protocol.model_type, params, win.Rt_past, protocol.num_draws, H, window_seed);
         else
-            [ensemble, fit_info] = forecast_closed(protocol.model_type, params, win.Rt_past, win.U_past, win.sirs_state, size(win.U_past, 2), protocol.num_draws, H, protocol.exo_mode, base_stepper, window_seed, window_seed + 1000000, protocol.vary_epidemic_seed);
+            [ensemble, fit_info] = forecast_closed(protocol.model_type, params, win.Rt_past, win.U_past, win.sirs_state, size(win.U_past, 2), protocol.num_draws, H, protocol.exo_mode, base_stepper, window_seed, window_seed + 1000000, protocol.vary_epidemic_seed, protocol.sirs_batch_size);
         end
     catch ME
         if ~any(ME.identifier == protocol.infeasibility_ids)

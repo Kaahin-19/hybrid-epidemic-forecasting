@@ -71,11 +71,12 @@ The implementation is divided into three major phases as outlined in the project
 * **`serial_interval_weights.m`**: Constructs normalized discrete lognormal serial-interval weights from configured arithmetic moments with automatically determined finite numerical support.
 * **`sirs_init.m`**: Prepares a reusable one-day URDME SIRS stepper for truth simulation, historical inversion, and forecasting, with optional incidence tracking.
 * **`sirs_step.m`**: Advances the reusable effective $R_t$-driven SIRS stepper by one day and returns entries into the infectious compartment when incidence tracking is enabled.
+* **`sirs_step_batch.m`**: Advances many independent deterministic SIRS states by one day in a single URDME solve, with one uncoupled voxel per realisation.
 
 #### **Forecasting functions (`src/forecasting/`)**
 
 * **`build_forecast_windows.m`**: Builds expanding-window forecast entries with matching $R_t$, exogenous-history, SIRS-state, and truth data.
-* **`forecast_closed.m`**: Fits exogenous-input ARX or state-space models and propagates closed-loop residual-bootstrap forecasts with SIRS feedback.
+* **`forecast_closed.m`**: Fits exogenous-input ARX or state-space models and propagates closed-loop residual-bootstrap forecasts with SIRS feedback. An optional SIRS batch size (Part A setting `cfg.run.sirs_batch_size`, environment override `PARTA_SIRS_BATCH_SIZE`, default 0 = individual propagation) integrates the ARX draws in batches; new Part A artifacts record it.
 * **`forecast_open.m`**: Fits output-only AR or state-space models and propagates residual-bootstrap $R_t$ forecasts.
 
 #### **Scoring functions (`src/scoring/`)**
