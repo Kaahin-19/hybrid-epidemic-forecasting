@@ -1,0 +1,14 @@
+[2026-12-04 16:12:09] Run ID: 20261204_161209
+[2026-12-04 16:12:09] Running Part B infectious-population forecasting pipeline
+[2026-12-04 16:12:09] Pipeline started
+[2026-12-04 16:12:14] Starting [1/4] Prepare synthetic datasets and estimates
+[2026-12-04 16:15:14] Completed [1/4] Prepare synthetic datasets and estimates in 180s
+[2026-12-04 16:15:14] Starting [2/4] Generate infectious-population forecasts
+[2026-12-04 16:29:19] Completed [2/4] Generate infectious-population forecasts in 845s
+[2026-12-04 16:29:19] Starting [3/4] Evaluate forecasting performance
+[2026-12-04 16:29:39] Completed [3/4] Evaluate forecasting performance in 20s
+[2026-12-04 16:29:39] Starting [4/4] Generate scientific figures
+[2026-12-04 16:30:09] Completed [4/4] Generate scientific figures in 30s
+[2026-12-04 16:30:09] Part B pipeline completed successfully in 1080s
+[2026-12-04 16:30:09] Figures: /home/kaahin/degree_project/hybrid-epidemic-forecasting/results/partB/figures
+[2026-12-04 16:30:09] Run logs: /home/kaahin/degree_project/hybrid-epidemic-forecasting/results/partB/logs/20261204_161209

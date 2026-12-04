@@ -38,6 +38,7 @@ end
 
 evaluation = load(evaluation_artifact);
 local_require_snapshot(evaluation.snapshot, snapshot, 'Evaluation artifact');
+local_require_current_selection(evaluation.selection, pb);
 summaries = evaluation.summaries;
 
 case_ids    = [pb.robustness_cases.case_id]';
@@ -47,7 +48,7 @@ primary  = pb.matched_sets([pb.matched_sets.set_id] == "primary");
 extended = pb.matched_sets([pb.matched_sets.set_id] == "extended");
 
 %% 3. Figures
-local_figure_trajectories(cfg, snapshot, style, figure_dir);
+local_figure_trajectories(cfg, snapshot, evaluation.selection, style, figure_dir);
 local_figure_horizon(summaries.horizon_summary, summaries.condition_summary, case_ids, case_labels, primary, style, fullfile(figure_dir, 'partB_04_mae_by_horizon.pdf'));
 local_figure_horizon(summaries.horizon_summary, summaries.condition_summary, case_ids, case_labels, extended, style, fullfile(figure_dir, 'partB_04_mae_by_horizon_extended.pdf'));
 local_figure_conditions(summaries.condition_summary, case_ids, case_labels, pb.matched_sets, style, figure_dir);
@@ -66,7 +67,26 @@ if ~isequal(found, expected)
 end
 end
 
-function local_figure_trajectories(cfg, snapshot, style, figure_dir)
+function local_require_current_selection(selection, pb)
+%LOCAL_REQUIRE_CURRENT_SELECTION Reject evaluation results of a Part A selection that is no longer current.
+recorded   = [selection.ar, selection.arx];
+references = [pb.ar, pb.arx];
+
+for k = 1:numel(recorded)
+    is_current = isfile(references(k).selection_artifact);
+
+    if is_current
+        handover   = load(references(k).selection_artifact);
+        is_current = isequal(handover.selection_id, recorded(k).selection_id) && isequal(handover.selected_configuration, recorded(k).selected_configuration);
+    end
+
+    if ~is_current
+        error('PARTB_04:SupersededSelection', 'The Part B evaluation results use the %s/%s selection %s, which is not the current Part A selection in %s. Rerun partB_02 and the later stages.', recorded(k).model_type, recorded(k).exo_mode, recorded(k).selection_id, references(k).selection_artifact);
+    end
+end
+end
+
+function local_figure_trajectories(cfg, snapshot, selection, style, figure_dir)
 %LOCAL_FIGURE_TRAJECTORIES Truth, estimated history, and every method forecast at a representative origin.
 vis       = cfg.partB.visualization;
 scenarios = cfg.scenarios;
@@ -101,6 +121,10 @@ for r = 1:n_rows
         forecast = load(forecast_path);
         local_require_snapshot(dataset.snapshot, snapshot, dataset_id + " dataset");
         local_require_snapshot(forecast.snapshot, snapshot, dataset_id + " forecast");
+
+        if ~isequal(forecast.selection, selection)
+            error('PARTB_04:InconsistentSelection', 'The %s forecast was generated from other Part A selections than the evaluation artifact records. Rerun partB_02 and the later stages.', dataset_id);
+        end
 
         win = forecast.windows([forecast.windows.window_day] == vis.trajectory_origin_day);
         if isempty(win)

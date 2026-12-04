@@ -10,7 +10,7 @@
 %
 %   Workflow:
 %       1. Initialize evaluation paths and configuration.
-%       2. Load and validate the generation and forecast statuses.
+%       2. Load and validate the statuses and their Part A selections.
 %       3. Score every saved forecast artifact.
 %       4. Build support, accuracy, paired, and degradation summaries.
 %       5. Save the evaluation artifact.
@@ -45,6 +45,10 @@ if ~exist(table_dir, 'dir'), mkdir(table_dir); end
 generation = load(fullfile(pb.output.data_dir, 'partB_01_generation_status.mat'));
 local_require_snapshot(generation.snapshot, snapshot, 'Generation status');
 
+if ~generation.run_completed
+    error('PARTB_03:GenerationIncomplete', 'Part B dataset generation did not complete (run_completed is false).');
+end
+
 status_path = fullfile(forecast_dir, 'partB_02_forecast_status.mat');
 if ~exist(status_path, 'file')
     error('PARTB_03:MissingForecastStatus', 'Missing Part B forecast status: %s. Run partB_02 first.', status_path);
@@ -58,9 +62,11 @@ if ~status.run_completed
 end
 
 forecast_status = status.forecast_status;
+selection       = status.selection;
+local_require_current_selection(selection, pb);
 
 %% 3. Score Saved Forecast Artifacts
-[window_scores, horizon_scores] = local_score_all(forecast_status, forecast_dir, snapshot, method_ids, matched_sets);
+[window_scores, horizon_scores] = local_score_all(forecast_status, forecast_dir, snapshot, selection, method_ids, matched_sets);
 fprintf('Scored %d window-method rows.\n', height(window_scores));
 for k = 1:numel(matched_sets)
     fprintf('  %s: %d matched windows.\n', matched_sets(k).set_name, sum(window_scores.(matched_names{k})) / numel(method_ids));
@@ -87,7 +93,7 @@ summaries.horizon_summary    = local_horizon_summary(matched_horizon, summaries.
 
 %% 5. Save Evaluation Artifact
 evaluation_artifact = fullfile(evaluation_dir, 'partB_03_evaluation_results.mat');
-save(evaluation_artifact, 'snapshot', 'window_scores', 'horizon_scores', 'paired_windows', 'summaries');
+save(evaluation_artifact, 'snapshot', 'selection', 'window_scores', 'horizon_scores', 'paired_windows', 'summaries');
 fprintf('Evaluation artifact saved to: %s\n', evaluation_artifact);
 
 %% 6. Save Summary Tables
@@ -115,7 +121,26 @@ if ~isequal(found, expected)
 end
 end
 
-function [window_scores, horizon_scores] = local_score_all(forecast_status, forecast_dir, snapshot, method_ids, matched_sets)
+function local_require_current_selection(selection, pb)
+%LOCAL_REQUIRE_CURRENT_SELECTION Reject forecasts of a Part A selection that is no longer current.
+recorded   = [selection.ar, selection.arx];
+references = [pb.ar, pb.arx];
+
+for k = 1:numel(recorded)
+    is_current = isfile(references(k).selection_artifact);
+
+    if is_current
+        handover   = load(references(k).selection_artifact);
+        is_current = isequal(handover.selection_id, recorded(k).selection_id) && isequal(handover.selected_configuration, recorded(k).selected_configuration);
+    end
+
+    if ~is_current
+        error('PARTB_03:SupersededSelection', 'The Part B forecasts use the %s/%s selection %s, which is not the current Part A selection in %s. Rerun partB_02 and the later stages.', recorded(k).model_type, recorded(k).exo_mode, recorded(k).selection_id, references(k).selection_artifact);
+    end
+end
+end
+
+function [window_scores, horizon_scores] = local_score_all(forecast_status, forecast_dir, snapshot, selection, method_ids, matched_sets)
 %LOCAL_SCORE_ALL Window- and horizon-level infectious-population errors for every saved artifact.
 saved = forecast_status([forecast_status.status] == "saved");
 window_parts  = cell(numel(saved), 1);
@@ -124,6 +149,11 @@ horizon_parts = cell(numel(saved), 1);
 for i = 1:numel(saved)
     artifact = load(fullfile(forecast_dir, saved(i).output_filename));
     local_require_snapshot(artifact.snapshot, snapshot, saved(i).output_filename);
+
+    if ~isequal(artifact.selection, selection)
+        error('PARTB_03:InconsistentSelection', '%s was generated from other Part A selections than the forecast status records. Rerun partB_02.', saved(i).output_filename);
+    end
+
     [window_parts{i}, horizon_parts{i}] = local_score_artifact(artifact, method_ids, matched_sets);
 end
 

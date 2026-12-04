@@ -10,7 +10,7 @@
 %
 %   Workflow:
 %       1. Initialize the forecast run and output paths.
-%       2. Load the Part A AR/None and ARX/I selected configurations.
+%       2. Load and validate the final Part A AR/None and ARX/I selections.
 %       3. Load the Part B generation status.
 %       4. Forecast each saved dataset and checkpoint every attempt.
 %       5. Verify completion and persist the final forecast status.
@@ -40,9 +40,9 @@ end
 status_path = fullfile(forecast_dir, 'partB_02_forecast_status.mat');
 
 %% 2. Load Part A AR/None and ARX/I Selections
-selection = struct('ar', local_load_selection(cfg, pb.ar), 'arx', local_load_selection(cfg, pb.arx));
+selection = struct('ar', local_load_selection(pb.ar), 'arx', local_load_selection(pb.arx));
 for ref = [selection.ar, selection.arx]
-    fprintf('Using %s / %s selected configuration %s from %s\n', ref.model_type, ref.exo_mode, mat2str(ref.selected_configuration), ref.artifact_name);
+    fprintf('Using %s / %s selected configuration %s from %s (selection %s, stage %s)\n', ref.model_type, ref.exo_mode, mat2str(ref.selected_configuration), ref.artifact_name, ref.selection_id, ref.selection_stage);
 end
 
 %% 3. Load Part B Generation Status
@@ -129,35 +129,37 @@ if ~isequal(found, expected)
 end
 end
 
-function selection = local_load_selection(cfg, reference)
-%LOCAL_LOAD_SELECTION Load one Part A global selection and require a compatible selection protocol.
+function selection = local_load_selection(reference)
+%LOCAL_LOAD_SELECTION Load one final Part A selection and require a compatible selection protocol.
 artifact_path = reference.selection_artifact;
-loaded   = load(artifact_path);
-expected = cfg.snapshot.selection;
-expected.model_type = reference.model_type;
-expected.exo_mode   = reference.exo_mode;
 
-if ~local_selection_snapshot_compatible(loaded.snapshot, expected)
-    error('PARTB_02:IncompatibleSelection', 'Part A selection artifact %s does not match the current %s/%s selection protocol.', artifact_path, expected.model_type, expected.exo_mode);
+if ~isfile(artifact_path)
+    error('PARTB_02:MissingSelection', 'Part A has no final %s/%s configuration: %s does not exist. Its selection has not completed or found no feasible candidate.', reference.model_type, reference.exo_mode, artifact_path);
+end
+
+loaded = load(artifact_path);
+
+if ~local_selection_snapshot_compatible(loaded.snapshot, reference.selection_snapshot)
+    error('PARTB_02:IncompatibleSelection', 'Part A selection artifact %s does not match the current %s/%s selection protocol.', artifact_path, reference.model_type, reference.exo_mode);
+end
+
+identity_fields = {'model_type', 'exo_mode', 'selection_stage', 'selection_id'};
+if ~all(isfield(loaded, identity_fields)) || loaded.model_type ~= reference.model_type || loaded.exo_mode ~= reference.exo_mode || loaded.selection_stage ~= "refinement" || ~(strlength(loaded.selection_id) > 0)
+    error('PARTB_02:InvalidSelection', 'Part A selection artifact %s does not identify a final %s/%s refinement selection.', artifact_path, reference.model_type, reference.exo_mode);
 end
 
 [~, name, ext] = fileparts(artifact_path);
-selection = struct('model_type', reference.model_type, 'exo_mode', reference.exo_mode, 'selected_configuration', loaded.selected_configuration, 'artifact_name', string(name) + string(ext));
+selection = struct('model_type', loaded.model_type, 'exo_mode', loaded.exo_mode, 'selected_configuration', loaded.selected_configuration, 'artifact_name', name + ext, 'selection_id', loaded.selection_id, 'selection_stage', loaded.selection_stage);
 end
 
 function compatible = local_selection_snapshot_compatible(saved, expected)
 %LOCAL_SELECTION_SNAPSHOT_COMPATIBLE Compare the selection settings relevant to the model type only.
-irrelevant_fields = {'max_state_order', 'state_diff_orders'};
+irrelevant_fields = {'max_state_order'};
 if expected.model_type == "AR"
     irrelevant_fields = [irrelevant_fields, {'max_exo_order', 'max_exo_delay'}];
 end
 for i = 1:numel(irrelevant_fields)
-    if isfield(saved, irrelevant_fields{i})
-        saved = rmfield(saved, irrelevant_fields{i});
-    end
-    if isfield(expected, irrelevant_fields{i})
-        expected = rmfield(expected, irrelevant_fields{i});
-    end
+    saved.(irrelevant_fields{i}) = expected.(irrelevant_fields{i});
 end
 compatible = isequaln(saved, expected);
 end
