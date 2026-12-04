@@ -251,19 +251,21 @@ end
 
 function records = local_evaluate_candidates(candidate_grid, candidate_indices, trajectories_const, stepper_const, protocol)
 %LOCAL_EVALUATE_CANDIDATES Evaluate the listed candidates in parallel under the complete-case rule.
-records   = cell(size(candidate_grid, 1), 1);
-evaluated = cell(numel(candidate_indices), 1);
+records    = cell(size(candidate_grid, 1), 1);
+candidates = candidate_grid(candidate_indices, :);
+evaluated  = cell(numel(candidate_indices), 1);
 
 parfor i = 1:numel(candidate_indices)
-    evaluated{i} = local_evaluate_candidate(candidate_grid(candidate_indices(i), :), trajectories_const.Value, local_worker_stepper(stepper_const), protocol);
+    evaluated{i} = local_evaluate_candidate(candidates(i, :), trajectories_const, local_worker_stepper(stepper_const), protocol);
 end
 
 records(candidate_indices) = evaluated;
 end
 
-function record = local_evaluate_candidate(params, trajectories, stepper, protocol)
+function record = local_evaluate_candidate(params, trajectories_const, stepper, protocol)
 %LOCAL_EVALUATE_CANDIDATE Score one candidate on every trajectory until its first infeasible forecast.
-record = local_empty_record(numel(trajectories), numel(trajectories(1).window_data));
+trajectories = trajectories_const.Value;
+record       = local_empty_record(numel(trajectories), numel(trajectories(1).window_data));
 
 for j = 1:numel(trajectories)
     forecasts = local_forecast_trajectory(params, trajectories(j), stepper, protocol, true);

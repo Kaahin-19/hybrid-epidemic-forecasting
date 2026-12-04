@@ -183,10 +183,10 @@ function windows = local_forecast_dataset(dataset, cfg, selection, stepper, scen
 %LOCAL_FORECAST_DATASET Persistence, oracle, AR, and ARX forecasts at every origin of one dataset.
 method_ids  = cfg.partB.method_ids;
 M           = numel(method_ids);
-i_pers      = find(method_ids == "persistence");
-i_oracle    = find(method_ids == "oracle");
-i_ar        = find(method_ids == "ar");
-i_arx       = find(method_ids == "arx");
+is_pers     = method_ids == "persistence";
+is_oracle   = method_ids == "oracle";
+is_ar       = method_ids == "ar";
+is_arx      = method_ids == "arx";
 H           = cfg.forecast.horizon;
 pop_size    = cfg.sirs.pop_size;
 min_history = cfg.forecast.min_window;
@@ -223,15 +223,15 @@ for w = 1:numel(origin_days)
     persistence_idx = find(rt_valid(1:iT - 1), 1, 'last');
     if ~isempty(persistence_idx)
         windows(w).persistence_source_idx = persistence_idx;
-        drivers(:, i_pers) = repmat(dataset.Rt_estimated(persistence_idx), H, 1);
+        drivers(:, is_pers) = repmat(dataset.Rt_estimated(persistence_idx), H, 1);
     else
-        status(i_pers) = "estimation_unavailable";
+        status(is_pers) = "estimation_unavailable";
     end
 
-    drivers(:, i_oracle) = dataset.Rt_true(iT:iT + H - 1);
+    drivers(:, is_oracle) = dataset.Rt_true(iT:iT + H - 1);
 
     if ~rt_valid(iT - 1)
-        status([i_ar, i_arx]) = "estimation_unavailable";
+        status(is_ar | is_arx) = "estimation_unavailable";
     else
         r0 = find(~rt_valid(1:iT - 1), 1, 'last') + 1;
         if isempty(r0)
@@ -240,20 +240,20 @@ for w = 1:numel(origin_days)
         windows(w).fit_range = [r0; iT - 1];
 
         if iT - r0 < min_history
-            status([i_ar, i_arx]) = "insufficient_history";
+            status(is_ar | is_arx) = "insufficient_history";
         else
             window_seed = cfg.run.seed + 10000 * scenario_index + w;
             try
                 ensemble = forecast_open(selection.ar.model_type, selection.ar.selected_configuration, dataset.Rt_estimated(r0:iT - 1), cfg.intervals.num_draws, H, window_seed);
-                drivers(:, i_ar) = median(ensemble, 2);
+                drivers(:, is_ar) = median(ensemble, 2);
             catch ME
-                [status(i_ar), error_id(i_ar)] = local_classify_failure(ME);
+                [status(is_ar), error_id(is_ar)] = local_classify_failure(ME);
             end
             try
                 ensemble = forecast_closed(selection.arx.model_type, selection.arx.selected_configuration, dataset.Rt_estimated(r0:iT - 1), dataset.I_estimated(r0:iT - 1) / pop_size, X_hat(:, iT - 1), 1, cfg.intervals.num_draws, H, selection.arx.exo_mode, stepper, window_seed, window_seed + 1000000, cfg.intervals.include_epidemic_seed_variation);
-                drivers(:, i_arx) = median(ensemble, 2);
+                drivers(:, is_arx) = median(ensemble, 2);
             catch ME
-                [status(i_arx), error_id(i_arx)] = local_classify_failure(ME);
+                [status(is_arx), error_id(is_arx)] = local_classify_failure(ME);
             end
         end
     end
