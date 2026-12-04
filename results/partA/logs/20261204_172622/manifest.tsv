@@ -1,0 +1,31 @@
+Timestamp	Step	Model	Exo	Status	LogFile	Details
+2026-12-04 17:26:27	truth	-	-	started	/home/kaahin/degree_project/hybrid-epidemic-forecasting/results/partA/logs/20261204_172622/partA_01_generate_truth.log	Generating or reusing Part A synthetic datasets
+2026-12-04 17:26:33	truth	-	-	completed	/home/kaahin/degree_project/hybrid-epidemic-forecasting/results/partA/logs/20261204_172622/partA_01_generate_truth.log	6s
+2026-12-04 17:26:33	model_selection	ARX	I	started	/home/kaahin/degree_project/hybrid-epidemic-forecasting/results/partA/logs/20261204_172622/ARX_I_model_selection.log	Selecting hyperparameters for ARX | I
+2026-12-04 17:48:10	model_selection	ARX	I	completed	/home/kaahin/degree_project/hybrid-epidemic-forecasting/results/partA/logs/20261204_172622/ARX_I_model_selection.log	1297s
+2026-12-04 17:48:10	model_selection	ARX	Both	started	/home/kaahin/degree_project/hybrid-epidemic-forecasting/results/partA/logs/20261204_172622/ARX_Both_model_selection.log	Selecting hyperparameters for ARX | Both
+2026-12-04 18:07:44	model_selection	ARX	Both	completed	/home/kaahin/degree_project/hybrid-epidemic-forecasting/results/partA/logs/20261204_172622/ARX_Both_model_selection.log	1174s
+2026-12-04 18:07:44	model_selection	N4SID	I	started	/home/kaahin/degree_project/hybrid-epidemic-forecasting/results/partA/logs/20261204_172622/N4SID_I_model_selection.log	Selecting hyperparameters for N4SID | I
+2026-12-04 18:27:23	model_selection	N4SID	I	completed	/home/kaahin/degree_project/hybrid-epidemic-forecasting/results/partA/logs/20261204_172622/N4SID_I_model_selection.log	1179s
+2026-12-04 18:27:23	model_selection	N4SID	Both	started	/home/kaahin/degree_project/hybrid-epidemic-forecasting/results/partA/logs/20261204_172622/N4SID_Both_model_selection.log	Selecting hyperparameters for N4SID | Both
+2026-12-04 18:39:29	model_selection	N4SID	Both	no_feasible_candidate	/home/kaahin/degree_project/hybrid-epidemic-forecasting/results/partA/logs/20261204_172622/N4SID_Both_model_selection.log	726s
+2026-12-04 18:39:29	model_selection	SSEST	I	started	/home/kaahin/degree_project/hybrid-epidemic-forecasting/results/partA/logs/20261204_172622/SSEST_I_model_selection.log	Selecting hyperparameters for SSEST | I
+2026-12-04 19:01:22	model_selection	SSEST	I	completed	/home/kaahin/degree_project/hybrid-epidemic-forecasting/results/partA/logs/20261204_172622/SSEST_I_model_selection.log	1313s
+2026-12-04 19:01:22	model_selection	SSEST	Both	started	/home/kaahin/degree_project/hybrid-epidemic-forecasting/results/partA/logs/20261204_172622/SSEST_Both_model_selection.log	Selecting hyperparameters for SSEST | Both
+2026-12-04 19:14:23	model_selection	SSEST	Both	completed	/home/kaahin/degree_project/hybrid-epidemic-forecasting/results/partA/logs/20261204_172622/SSEST_Both_model_selection.log	781s
+2026-12-04 19:14:23	forecast	ARX	I	started	/home/kaahin/degree_project/hybrid-epidemic-forecasting/results/partA/logs/20261204_172622/ARX_I_assessment.log	Running independent assessment forecasts for ARX | I
+2026-12-04 19:15:17	forecast	ARX	I	completed	/home/kaahin/degree_project/hybrid-epidemic-forecasting/results/partA/logs/20261204_172622/ARX_I_assessment.log	54s
+2026-12-04 19:15:17	forecast	ARX	Both	started	/home/kaahin/degree_project/hybrid-epidemic-forecasting/results/partA/logs/20261204_172622/ARX_Both_assessment.log	Running independent assessment forecasts for ARX | Both
+2026-12-04 19:16:13	forecast	ARX	Both	completed	/home/kaahin/degree_project/hybrid-epidemic-forecasting/results/partA/logs/20261204_172622/ARX_Both_assessment.log	56s
+2026-12-04 19:16:13	forecast	N4SID	I	started	/home/kaahin/degree_project/hybrid-epidemic-forecasting/results/partA/logs/20261204_172622/N4SID_I_assessment.log	Running independent assessment forecasts for N4SID | I
+2026-12-04 19:23:55	forecast	N4SID	I	completed	/home/kaahin/degree_project/hybrid-epidemic-forecasting/results/partA/logs/20261204_172622/N4SID_I_assessment.log	462s
+2026-12-04 19:23:55	forecast	N4SID	Both	started	/home/kaahin/degree_project/hybrid-epidemic-forecasting/results/partA/logs/20261204_172622/N4SID_Both_assessment.log	Running independent assessment forecasts for N4SID | Both
+2026-12-04 19:24:01	forecast	N4SID	Both	not_applicable	/home/kaahin/degree_project/hybrid-epidemic-forecasting/results/partA/logs/20261204_172622/N4SID_Both_assessment.log	6s
+2026-12-04 19:24:01	forecast	SSEST	I	started	/home/kaahin/degree_project/hybrid-epidemic-forecasting/results/partA/logs/20261204_172622/SSEST_I_assessment.log	Running independent assessment forecasts for SSEST | I
+2026-12-04 19:32:41	forecast	SSEST	I	completed	/home/kaahin/degree_project/hybrid-epidemic-forecasting/results/partA/logs/20261204_172622/SSEST_I_assessment.log	520s
+2026-12-04 19:32:41	forecast	SSEST	Both	started	/home/kaahin/degree_project/hybrid-epidemic-forecasting/results/partA/logs/20261204_172622/SSEST_Both_assessment.log	Running independent assessment forecasts for SSEST | Both
+2026-12-04 19:40:51	forecast	SSEST	Both	completed	/home/kaahin/degree_project/hybrid-epidemic-forecasting/results/partA/logs/20261204_172622/SSEST_Both_assessment.log	490s
+2026-12-04 19:40:51	evaluation	-	-	started	/home/kaahin/degree_project/hybrid-epidemic-forecasting/results/partA/logs/20261204_172622/partA_04_evaluate_forecasts.log	Evaluating accumulated Part A selection and forecast artifacts
+2026-12-04 19:41:06	evaluation	-	-	completed	/home/kaahin/degree_project/hybrid-epidemic-forecasting/results/partA/logs/20261204_172622/partA_04_evaluate_forecasts.log	15s
+2026-12-04 19:41:06	figures	-	-	started	/home/kaahin/degree_project/hybrid-epidemic-forecasting/results/partA/logs/20261204_172622/partA_05_generate_figures.log	Generating Part A thesis figures
+2026-12-04 19:42:10	figures	-	-	completed	/home/kaahin/degree_project/hybrid-epidemic-forecasting/results/partA/logs/20261204_172622/partA_05_generate_figures.log	64s

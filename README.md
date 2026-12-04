@@ -31,7 +31,7 @@ The implementation is divided into three major phases as outlined in the project
 ### Root & Configuration
 
 * **`startup.m`**: Initializes the project environment by dynamically adding internal subdirectories to the active MATLAB path.
-* **`run_partA_pipeline.sh`**: Orchestrates the Part A synthetic-validation pipeline for the selected model/input combinations and writes artifacts under `data/partA/` and `results/partA/`. `--fresh` deletes the generated Part A data and results before execution, `--reuse-selection` resumes from recorded selection outcomes, and `--help` lists all options.
+* **`run_partA_pipeline.sh`**: Orchestrates the Part A synthetic-validation pipeline for the selected model/input combinations and writes artifacts under `data/partA/` and `results/partA/`.
 * **`run_partB_pipeline.sh`**: Orchestrates the Part B infectious-population forecasting pipeline using the Part A-selected AR/None and ARX/I configurations and writes artifacts under `data/partB/` and `results/partB/`.
 * **`run_partC_pipeline.sh`**: Orchestrates the five-stage Part C Swedish COVID-19 real-data adaptation pipeline and writes artifacts under `data/partC/` and `results/partC/`.
 * **`config/partA_config.m`**: Defines the Part A synthetic scenarios, SIRS parameters, dataset design, model configurations, forecasting and selection protocols, and output settings.

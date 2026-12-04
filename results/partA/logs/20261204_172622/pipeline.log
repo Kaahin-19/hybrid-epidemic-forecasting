@@ -1,0 +1,37 @@
+[2026-12-04 17:26:22] Run ID: 20261204_172622
+[2026-12-04 17:26:22] Running Part A synthetic forecasting pipeline
+[2026-12-04 17:26:22] Pipeline started
+[2026-12-04 17:26:27] Starting Generating or reusing Part A synthetic datasets
+[2026-12-04 17:26:33] Completed Generating or reusing Part A synthetic datasets in 6s (completed)
+[2026-12-04 17:26:33] Starting Selecting hyperparameters for ARX | I
+[2026-12-04 17:48:10] Completed Selecting hyperparameters for ARX | I in 1297s (completed)
+[2026-12-04 17:48:10] Starting Selecting hyperparameters for ARX | Both
+[2026-12-04 18:07:44] Completed Selecting hyperparameters for ARX | Both in 1174s (completed)
+[2026-12-04 18:07:44] Starting Selecting hyperparameters for N4SID | I
+[2026-12-04 18:27:23] Completed Selecting hyperparameters for N4SID | I in 1179s (completed)
+[2026-12-04 18:27:23] Starting Selecting hyperparameters for N4SID | Both
+[2026-12-04 18:39:29] Completed Selecting hyperparameters for N4SID | Both in 726s (no_feasible_candidate)
+[2026-12-04 18:39:29] Starting Selecting hyperparameters for SSEST | I
+[2026-12-04 19:01:22] Completed Selecting hyperparameters for SSEST | I in 1313s (completed)
+[2026-12-04 19:01:22] Starting Selecting hyperparameters for SSEST | Both
+[2026-12-04 19:14:23] Completed Selecting hyperparameters for SSEST | Both in 781s (completed)
+[2026-12-04 19:14:23] Starting Running independent assessment forecasts for ARX | I
+[2026-12-04 19:15:17] Completed Running independent assessment forecasts for ARX | I in 54s (completed)
+[2026-12-04 19:15:17] Starting Running independent assessment forecasts for ARX | Both
+[2026-12-04 19:16:13] Completed Running independent assessment forecasts for ARX | Both in 56s (completed)
+[2026-12-04 19:16:13] Starting Running independent assessment forecasts for N4SID | I
+[2026-12-04 19:23:55] Completed Running independent assessment forecasts for N4SID | I in 462s (completed)
+[2026-12-04 19:23:55] Starting Running independent assessment forecasts for N4SID | Both
+[2026-12-04 19:24:01] Completed Running independent assessment forecasts for N4SID | Both in 6s (not_applicable)
+[2026-12-04 19:24:01] Starting Running independent assessment forecasts for SSEST | I
+[2026-12-04 19:32:41] Completed Running independent assessment forecasts for SSEST | I in 520s (completed)
+[2026-12-04 19:32:41] Starting Running independent assessment forecasts for SSEST | Both
+[2026-12-04 19:40:51] Completed Running independent assessment forecasts for SSEST | Both in 490s (completed)
+[2026-12-04 19:40:51] Starting Evaluating accumulated Part A selection and forecast artifacts
+[2026-12-04 19:41:06] Completed Evaluating accumulated Part A selection and forecast artifacts in 15s (completed)
+[2026-12-04 19:41:06] Starting Generating Part A thesis figures
+[2026-12-04 19:42:10] Completed Generating Part A thesis figures in 64s (completed)
+[2026-12-04 19:42:10] Part A synthetic forecasting pipeline completed successfully in 8148s
+[2026-12-04 19:42:10] Thesis-level figures generated under: /home/kaahin/degree_project/hybrid-epidemic-forecasting/results/partA/figures
+[2026-12-04 19:42:10] Run logs saved to: /home/kaahin/degree_project/hybrid-epidemic-forecasting/results/partA/logs/20261204_172622
+[2026-12-04 19:42:10] No feasible candidate: N4SID | Both
