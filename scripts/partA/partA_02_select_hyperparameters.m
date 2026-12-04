@@ -449,9 +449,9 @@ end
 
 function local_record_no_feasible_candidate(paths, failed_stage, not_applicable, evidence, stage_artifact)
 %LOCAL_RECORD_NO_FEASIBLE_CANDIDATE Save the no-feasible-candidate record and remove superseded artifacts.
-superseded = paths.handover;
-for stage = not_applicable.'
-    superseded(end + 1, 1) = paths.(stage);
+superseded = [paths.handover; strings(numel(not_applicable), 1)];
+for k = 1:numel(not_applicable)
+    superseded(k + 1) = paths.(not_applicable(k));
 end
 local_remove_superseded(superseded);
 

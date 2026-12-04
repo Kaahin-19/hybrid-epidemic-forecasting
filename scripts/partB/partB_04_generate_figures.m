@@ -110,31 +110,31 @@ for r = 1:n_rows
         iT       = win.window_day_idx;
         history  = (max(1, iT - vis.history_days):iT)';
         future   = (iT:iT + numel(win.truth_I))';
-        series   = repmat(local_series_template(), 0, 1);
+
+        available_methods   = find(win.status == "ok");
+        unavailable_methods = find(win.status ~= "ok");
+        series              = repmat(local_series_template(), 2 + numel(available_methods), 1);
 
         s = local_series_template();
         s.x = dataset.tspan([history; future(2:end)]); s.y = dataset.I_true([history; future(2:end)]); s.color = [0, 0, 0]; s.line_width = style.truth_line_width; s.label = "Synthetic truth {\itI}";
-        series(end + 1, 1) = s;
+        series(1) = s;
 
         s = local_series_template();
         s.x = dataset.tspan(history); s.y = dataset.I_estimated(history); s.color = [0.45, 0.45, 0.45]; s.line_style = "--"; s.line_width = style.line_width; s.label = "Estimated history {\itI}";
-        series(end + 1, 1) = s;
+        series(2) = s;
 
-        unavailable = strings(0, 1);
-        for m = 1:numel(forecast.method_ids)
-            if win.status(m) ~= "ok"
-                unavailable(end + 1, 1) = forecast.method_ids(m) + ": " + strrep(win.status(m), "_", " ");
-                continue;
-            end
+        for k = 1:numel(available_methods)
+            m = available_methods(k);
             s = local_series_template();
             s.x = dataset.tspan(future); s.y = [win.X_hat_T(2); win.I_pred(:, m)]; s.color = method_colors(m, :); s.line_width = style.line_width; s.label = method_labels(m);
-            series(end + 1, 1) = s;
+            series(2 + k) = s;
         end
 
         [h, labels] = plot_series(ax, struct('series', series, 'style', struct('x_label', "Day", 'y_label', "Infectious population", 'grid', true, 'font_name', style.font_name, 'axis_font_size', style.axis_font_size, 'tick_font_size', style.tick_font_size)));
         xline(ax, dataset.tspan(iT), ':', 'Color', [0.3, 0.3, 0.3], 'HandleVisibility', 'off');
 
-        if ~isempty(unavailable)
+        if ~isempty(unavailable_methods)
+            unavailable = forecast.method_ids(unavailable_methods) + ": " + strrep(win.status(unavailable_methods), "_", " ");
             text(ax, 0.02, 0.04, strjoin(unavailable, newline), 'Units', 'normalized', 'VerticalAlignment', 'bottom', 'FontName', style.font_name, 'FontSize', style.tick_font_size - 1, 'Color', style.unavailable_color, 'Interpreter', 'none');
         end
 
@@ -167,13 +167,13 @@ legend_handles = [];
 for i = 1:numel(case_ids)
     ax = nexttile(tl);
     complete = all(condition_summary.Complete(condition_summary.Case == case_ids(i)));
-    series = repmat(local_series_template(), 0, 1);
+    series = repmat(local_series_template(), numel(method_ids), 1);
 
     for m = 1:numel(method_ids)
         rows = sortrows(horizon_summary(horizon_summary.Case == case_ids(i) & horizon_summary.Method == method_ids(m), :), 'HorizonIdx');
         s = local_series_template();
         s.x = rows.HorizonIdx; s.y = rows.MAE; s.color = method_colors(m, :); s.line_width = style.line_width; s.marker = "o"; s.marker_size = style.marker_size; s.label = method_labels(m);
-        series(end + 1, 1) = s;
+        series(m) = s;
     end
 
     [h, ~] = plot_series(ax, struct('series', series, 'style', struct('x_label', "Forecast horizon {\ith} (days)", 'y_label', "MAE of {\itI} (persons)", 'grid', true, 'font_name', style.font_name, 'axis_font_size', style.axis_font_size, 'tick_font_size', style.tick_font_size)));

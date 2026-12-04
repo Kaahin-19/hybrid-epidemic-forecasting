@@ -53,8 +53,12 @@ if exist(manifest_path, 'file') == 2
 end
 
 %% 3. Trajectory Definitions
-template    = struct('dataset_id', "", 'role', "", 'family', "", 'stratum', "", 'is_canonical', false, 'seed_index', 0, 'signal_type', "", 'signal_params', struct(), 'design_draw', struct());
-definitions = repmat(template, 0, 1);
+template     = struct('dataset_id', "", 'role', "", 'family', "", 'stratum', "", 'is_canonical', false, 'seed_index', 0, 'signal_type', "", 'signal_params', struct(), 'design_draw', struct());
+num_families = numel(cfg.scenarios);
+num_datasets = sum([design.development.strata.num_trajectories]) + num_families * (1 + design.refinement.num_variants + design.assessment.num_variants);
+definitions  = repmat(template, num_datasets, 1);
+
+dataset_index = 0;
 
 for b = 1:numel(design.development.strata)
     stratum = design.development.strata(b);
@@ -72,36 +76,39 @@ for b = 1:numel(design.development.strata)
         center = design.development.center;
         params = struct('center', center, 'peak', center + draw.peak_ratio * draw.trough_depth, 'trough', center - draw.trough_depth, 'period', draw.period, 'phase', draw.phase);
 
-        definitions(end + 1, 1) = struct('dataset_id', sprintf("dev_%s_%02d", stratum.id, j), 'role', "development", 'family', design.development.family, 'stratum', stratum.id, 'is_canonical', false, 'seed_index', seed_index, 'signal_type', "periodic", 'signal_params', params, 'design_draw', draw);
+        dataset_index = dataset_index + 1;
+        definitions(dataset_index) = struct('dataset_id', sprintf("dev_%s_%02d", stratum.id, j), 'role', "development", 'family', design.development.family, 'stratum', stratum.id, 'is_canonical', false, 'seed_index', seed_index, 'signal_type', "periodic", 'signal_params', params, 'design_draw', draw);
     end
 end
 
-for f = 1:numel(cfg.scenarios)
+for f = 1:num_families
     scenario = cfg.scenarios(f);
 
-    definitions(end + 1, 1) = struct('dataset_id', "ref_" + scenario.id + "_c", 'role', "refinement", 'family', scenario.id, 'stratum', scenario.id, 'is_canonical', true, 'seed_index', f, 'signal_type', scenario.signal_type, 'signal_params', scenario.params, 'design_draw', struct());
+    dataset_index = dataset_index + 1;
+    definitions(dataset_index) = struct('dataset_id', "ref_" + scenario.id + "_c", 'role', "refinement", 'family', scenario.id, 'stratum', scenario.id, 'is_canonical', true, 'seed_index', f, 'signal_type', scenario.signal_type, 'signal_params', scenario.params, 'design_draw', struct());
 
     for j = 1:design.refinement.num_variants
         seed_index = design.seed_index_base.refinement + 10 * f + j;
         [params, draw] = local_draw_variant(scenario, design.variants.(scenario.id), local_substream(design, seed_index), tspan);
 
-        definitions(end + 1, 1) = struct('dataset_id', sprintf("ref_%s_v%02d", scenario.id, j), 'role', "refinement", 'family', scenario.id, 'stratum', scenario.id, 'is_canonical', false, 'seed_index', seed_index, 'signal_type', scenario.signal_type, 'signal_params', params, 'design_draw', draw);
+        dataset_index = dataset_index + 1;
+        definitions(dataset_index) = struct('dataset_id', sprintf("ref_%s_v%02d", scenario.id, j), 'role', "refinement", 'family', scenario.id, 'stratum', scenario.id, 'is_canonical', false, 'seed_index', seed_index, 'signal_type', scenario.signal_type, 'signal_params', params, 'design_draw', draw);
     end
 end
 
-for f = 1:numel(cfg.scenarios)
+for f = 1:num_families
     scenario = cfg.scenarios(f);
 
     for j = 1:design.assessment.num_variants
         seed_index = design.seed_index_base.assessment + 10 * f + j;
         [params, draw] = local_draw_variant(scenario, design.variants.(scenario.id), local_substream(design, seed_index), tspan);
 
-        definitions(end + 1, 1) = struct('dataset_id', sprintf("asm_%s_v%02d", scenario.id, j), 'role', "assessment", 'family', scenario.id, 'stratum', scenario.id, 'is_canonical', false, 'seed_index', seed_index, 'signal_type', scenario.signal_type, 'signal_params', params, 'design_draw', draw);
+        dataset_index = dataset_index + 1;
+        definitions(dataset_index) = struct('dataset_id', sprintf("asm_%s_v%02d", scenario.id, j), 'role', "assessment", 'family', scenario.id, 'stratum', scenario.id, 'is_canonical', false, 'seed_index', seed_index, 'signal_type', scenario.signal_type, 'signal_params', params, 'design_draw', draw);
     end
 end
 
-num_datasets = numel(definitions);
-roles        = ["development"; "refinement"; "assessment"];
+roles = ["development"; "refinement"; "assessment"];
 
 fprintf('Generating %d trajectories (%d development, %d refinement, %d assessment) in %s\n', num_datasets, sum([definitions.role] == "development"), sum([definitions.role] == "refinement"), sum([definitions.role] == "assessment"), data_dir);
 

@@ -123,13 +123,13 @@ fprintf('=== Part A Forecast Evaluation Complete ===\n\n');
 function incompatible = local_incompatible_artifacts(cfg)
 %LOCAL_INCOMPATIBLE_ARTIFACTS List Part A artifacts whose snapshot differs from the current configuration.
 files = [dir(fullfile(cfg.output.model_selection_dir, 'partA_*.mat')); dir(fullfile(cfg.output.forecast_dir, 'partA_*.mat'))];
-incompatible = strings(0, 1);
+names           = string({files.name}).';
+is_incompatible = false(numel(files), 1);
 
 for i = 1:numel(files)
-    name   = string(files(i).name);
     loaded = load(fullfile(files(i).folder, files(i).name), 'snapshot');
 
-    if startsWith(name, "partA_02_forecast_") || startsWith(name, "partA_03_forecast_")
+    if startsWith(names(i), ["partA_02_forecast_", "partA_03_forecast_"])
         expected = cfg.snapshot.forecast;
     else
         expected = cfg.snapshot.selection;
@@ -138,10 +138,10 @@ for i = 1:numel(files)
     expected.model_type = loaded.snapshot.model_type;
     expected.exo_mode   = loaded.snapshot.exo_mode;
 
-    if ~isequaln(loaded.snapshot, expected)
-        incompatible(end + 1, 1) = name;
-    end
+    is_incompatible(i) = ~isequaln(loaded.snapshot, expected);
 end
+
+incompatible = names(is_incompatible);
 end
 
 function [selections, forecast_artifacts, status] = local_load_artifacts(cfg)
@@ -152,8 +152,9 @@ stages         = ["development", "transfer", "refinement", "assessment"];
 not_executed   = repmat("not_executed", num_configs, 1);
 status         = table(configurations(:, 1), configurations(:, 2), not_executed, strings(num_configs, 1), strings(num_configs, 1), not_executed, not_executed, not_executed, not_executed, 'VariableNames', {'Model', 'ExoMode', 'SelectionOutcome', 'FailedStage', 'SelectionId', 'Development', 'Transfer', 'Refinement', 'Assessment'});
 
-selections         = cell(0, 1);
-forecast_artifacts = cell(0, 1);
+forecast_stages    = ["transfer", "assessment"];
+selections         = cell(num_configs, 1);
+forecast_artifacts = cell(numel(forecast_stages), num_configs);
 
 for c = 1:num_configs
     suffix = configurations(c, 1) + "_" + configurations(c, 2);
@@ -216,12 +217,12 @@ for c = 1:num_configs
             stage_status(k) = "completed";
         end
 
-        if any(stage == ["transfer", "assessment"])
-            forecast_artifacts{end + 1, 1} = artifacts.(stage);
+        if any(stage == forecast_stages)
+            forecast_artifacts{stage == forecast_stages, c} = artifacts.(stage);
         end
     end
 
-    selections{end + 1, 1} = struct('model_type', configurations(c, 1), 'exo_mode', configurations(c, 2), 'development', artifacts.development, 'refinement', artifacts.refinement);
+    selections{c} = struct('model_type', configurations(c, 1), 'exo_mode', configurations(c, 2), 'development', artifacts.development, 'refinement', artifacts.refinement);
 
     status.SelectionOutcome(c) = "selected";
 
@@ -233,37 +234,42 @@ for c = 1:num_configs
     status.SelectionId(c) = outcome.selection_id;
     status{c, ["Development", "Transfer", "Refinement", "Assessment"]} = stage_status;
 end
+
+selections         = selections(~cellfun(@isempty, selections));
+forecast_artifacts = forecast_artifacts(~cellfun(@isempty, forecast_artifacts));
 end
 
 function [window_scores, horizon_scores, interval_scores, i_projection_window_scores, i_projection_horizon_scores] = local_score_forecasts(forecast_artifacts, alphas)
 %LOCAL_SCORE_FORECASTS Score every forecast artifact and, once per stage, the persistence reference.
-window_blocks     = cell(0, 1);
-horizon_blocks    = cell(0, 1);
-interval_blocks   = cell(0, 1);
-projection_blocks = cell(0, 1);
-projection_h_blocks = cell(0, 1);
-reference_stages  = strings(0, 1);
+num_artifacts       = numel(forecast_artifacts);
+max_trajectories    = max(cellfun(@(artifact) numel(artifact.forecasts), forecast_artifacts));
+window_blocks       = cell(max_trajectories, 2, num_artifacts);
+horizon_blocks      = cell(max_trajectories, 2, num_artifacts);
+interval_blocks     = cell(max_trajectories, num_artifacts);
+projection_blocks   = cell(max_trajectories, num_artifacts);
+projection_h_blocks = cell(max_trajectories, num_artifacts);
+reference_stages    = strings(num_artifacts, 1);
 
-for a = 1:numel(forecast_artifacts)
+for a = 1:num_artifacts
     artifact = forecast_artifacts{a};
     meta     = struct('stage', artifact.stage, 'role', artifact.configuration_role, 'model', artifact.model_type, 'exo', artifact.exo_mode, 'configuration', string(mat2str(artifact.configuration)));
 
     for j = 1:numel(artifact.forecasts)
         forecast = artifact.forecasts(j);
 
-        [window_blocks{end + 1, 1}, horizon_blocks{end + 1, 1}, interval_blocks{end + 1, 1}] = local_score_trajectory(meta, forecast, alphas);
+        [window_blocks{j, 1, a}, horizon_blocks{j, 1, a}, interval_blocks{j, a}] = local_score_trajectory(meta, forecast, alphas);
 
         if artifact.stage == "assessment"
-            [projection_blocks{end + 1, 1}, projection_h_blocks{end + 1, 1}] = local_score_projection(meta, forecast);
+            [projection_blocks{j, a}, projection_h_blocks{j, a}] = local_score_projection(meta, forecast);
         end
     end
 
     if ~any(reference_stages == artifact.stage)
-        reference_stages(end + 1, 1) = artifact.stage;
-        reference_meta = struct('stage', artifact.stage, 'role', "reference", 'model', "Persistence", 'exo', "None", 'configuration', "R_T");
+        reference_stages(a) = artifact.stage;
+        reference_meta      = struct('stage', artifact.stage, 'role', "reference", 'model', "Persistence", 'exo', "None", 'configuration', "R_T");
 
         for j = 1:numel(artifact.forecasts)
-            [window_blocks{end + 1, 1}, horizon_blocks{end + 1, 1}] = local_score_trajectory(reference_meta, local_persistence_forecast(artifact.forecasts(j), numel(alphas)), alphas);
+            [window_blocks{j, 2, a}, horizon_blocks{j, 2, a}] = local_score_trajectory(reference_meta, local_persistence_forecast(artifact.forecasts(j), numel(alphas)), alphas);
         end
     end
 end
@@ -274,7 +280,7 @@ interval_scores            = vertcat(interval_blocks{:});
 i_projection_window_scores = vertcat(projection_blocks{:});
 i_projection_horizon_scores = vertcat(projection_h_blocks{:});
 
-if isempty(projection_blocks)
+if all(cellfun(@isempty, projection_blocks), 'all')
     i_projection_window_scores  = local_empty_projection_table(true);
     i_projection_horizon_scores = local_empty_projection_table(false);
 end
@@ -384,12 +390,13 @@ end
 
 function [candidate_tbl, summary_tbl, trajectory_tbl, feasibility_tbl] = local_selection_tables(selections)
 %LOCAL_SELECTION_TABLES Candidate, selection, trajectory, and feasibility evidence of both selection stages.
-candidate_blocks   = cell(0, 1);
-summary_blocks     = cell(0, 1);
-trajectory_blocks  = cell(0, 1);
-feasibility_blocks = cell(0, 1);
+num_selections     = numel(selections);
+candidate_blocks   = cell(2, num_selections);
+summary_blocks     = cell(2, num_selections);
+trajectory_blocks  = cell(2, 2, num_selections);
+feasibility_blocks = cell(2, num_selections);
 
-for s = 1:numel(selections)
+for s = 1:num_selections
     entry = selections{s};
 
     stages = struct('name', "development", 'evidence', entry.development, 'preliminary_index', entry.development.selection.selected_index);
@@ -403,16 +410,16 @@ for s = 1:numel(selections)
         preliminary_index = stages(k).preliminary_index;
         selected_index    = evidence.selection.selected_index;
 
-        candidate_blocks{end + 1, 1}   = local_candidate_table(entry.model_type, entry.exo_mode, stages(k).name, evidence, preliminary_index);
-        summary_blocks{end + 1, 1}     = local_selection_row(entry.model_type, entry.exo_mode, stages(k).name, evidence, preliminary_index);
-        feasibility_blocks{end + 1, 1} = local_selection_feasibility(entry.model_type, entry.exo_mode, stages(k).name, evidence);
+        candidate_blocks{k, s}   = local_candidate_table(entry.model_type, entry.exo_mode, stages(k).name, evidence, preliminary_index);
+        summary_blocks{k, s}     = local_selection_row(entry.model_type, entry.exo_mode, stages(k).name, evidence, preliminary_index);
+        feasibility_blocks{k, s} = local_selection_feasibility(entry.model_type, entry.exo_mode, stages(k).name, evidence);
 
         if ~isnan(preliminary_index)
-            trajectory_blocks{end + 1, 1} = local_selection_trajectories(entry.model_type, entry.exo_mode, stages(k).name, "preliminary", evidence, preliminary_index);
+            trajectory_blocks{1, k, s} = local_selection_trajectories(entry.model_type, entry.exo_mode, stages(k).name, "preliminary", evidence, preliminary_index);
         end
 
         if stages(k).name == "refinement" && ~isnan(selected_index)
-            trajectory_blocks{end + 1, 1} = local_selection_trajectories(entry.model_type, entry.exo_mode, stages(k).name, "final", evidence, selected_index);
+            trajectory_blocks{2, k, s} = local_selection_trajectories(entry.model_type, entry.exo_mode, stages(k).name, "final", evidence, selected_index);
         end
     end
 end
