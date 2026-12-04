@@ -1,0 +1,11 @@
+Timestamp	Step	Model	Exo	Status	LogFile	Details
+2026-12-04 11:03:00	truth	-	-	started	/home/kaahin/degree_project/hybrid-epidemic-forecasting/results/partA/logs/20261204_110255/partA_01_generate_truth.log	Generating or reusing Part A synthetic datasets
+2026-12-04 11:03:07	truth	-	-	completed	/home/kaahin/degree_project/hybrid-epidemic-forecasting/results/partA/logs/20261204_110255/partA_01_generate_truth.log	7s
+2026-12-04 11:03:07	model_selection	ARX	S	started	/home/kaahin/degree_project/hybrid-epidemic-forecasting/results/partA/logs/20261204_110255/ARX_S_model_selection.log	Selecting hyperparameters for ARX | S
+2026-12-04 11:25:21	model_selection	ARX	S	completed	/home/kaahin/degree_project/hybrid-epidemic-forecasting/results/partA/logs/20261204_110255/ARX_S_model_selection.log	1334s
+2026-12-04 11:25:21	forecast	ARX	S	started	/home/kaahin/degree_project/hybrid-epidemic-forecasting/results/partA/logs/20261204_110255/ARX_S_assessment.log	Running independent assessment forecasts for ARX | S
+2026-12-04 11:26:20	forecast	ARX	S	completed	/home/kaahin/degree_project/hybrid-epidemic-forecasting/results/partA/logs/20261204_110255/ARX_S_assessment.log	59s
+2026-12-04 11:26:20	evaluation	-	-	started	/home/kaahin/degree_project/hybrid-epidemic-forecasting/results/partA/logs/20261204_110255/partA_04_evaluate_forecasts.log	Evaluating accumulated Part A selection and forecast artifacts
+2026-12-04 11:26:33	evaluation	-	-	completed	/home/kaahin/degree_project/hybrid-epidemic-forecasting/results/partA/logs/20261204_110255/partA_04_evaluate_forecasts.log	13s
+2026-12-04 11:26:33	figures	-	-	started	/home/kaahin/degree_project/hybrid-epidemic-forecasting/results/partA/logs/20261204_110255/partA_05_generate_figures.log	Generating Part A thesis figures
+2026-12-04 11:27:18	figures	-	-	completed	/home/kaahin/degree_project/hybrid-epidemic-forecasting/results/partA/logs/20261204_110255/partA_05_generate_figures.log	45s

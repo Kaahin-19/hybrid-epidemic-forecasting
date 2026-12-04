@@ -138,7 +138,7 @@ cfg.run.num_workers = 4;
 % every draw individually (the reference path). This computational setting
 % is recorded in new artifacts but is not part of the compatibility
 % snapshots. PARTA_SIRS_BATCH_SIZE overrides it.
-cfg.run.sirs_batch_size = 0;
+cfg.run.sirs_batch_size = 60;
 
 cfg.run.valid_configurations = [
     "AR",    "None";
