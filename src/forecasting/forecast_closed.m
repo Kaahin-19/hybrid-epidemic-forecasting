@@ -8,29 +8,12 @@ function [ensemble_paths, fit_info] = forecast_closed(model_type, params, Rt_pas
 %           base_stepper, resample_seed, epidemic_base_seed, vary_epidemic_seed)
 %
 %   Description:
-%       Fits an ARX or state-space model with exogenous inputs to log(Rt_past),
-%       computes one-step prediction residuals using estimated initial
-%       conditions, maps the observed history to the forecast-origin state,
-%       resamples centred residuals as innovations under resample_seed, and
-%       propagates closed-loop bootstrap paths on the Rt scale. The last observed
-%       Rt drives the first SIRS step; each forecast Rt drives the following step.
-%       For state-space models, each advanced SIRS state supplies the exogenous
-%       covariate for the matching future output and state transition.
-%       The susceptible-domain threshold is enforced both on entry to sirs_step
-%       (before beta is computed) and after each advance to guard the returned
-%       state. Fails fast if the series is constant, the history is too short,
-%       any bootstrap draw produces a non-finite or non-positive Rt, or the
-%       forecasted SIRS state crosses the susceptible-domain threshold. Fit
-%       diagnostics are returned without affecting the forecast.
-%
-%       ARX draws are propagated together, lead by lead. The first SIRS
-%       advance is identical for all draws under the deterministic solver and
-%       is computed once; every later advance integrates the complete
-%       ensemble in one SIRS_STEP call. When any draw violates a forecast or
-%       susceptible-domain condition, the draws are propagated one at a time
-%       in draw order, so that the first failing draw determines the reported
-%       failure and no draw is affected by the integration of another.
-%       State-space draws are propagated individually.
+%       Fits ARX or state-space models with exogenous inputs to historical
+%       log-Rt observations and generates closed-loop bootstrap forecasts.
+%       Future exogenous inputs are obtained through recursive SIRS
+%       propagation, with vectorised deterministic ensemble integration
+%       for ARX models. Unsuitable histories and draws outside the valid Rt or
+%       susceptible domain raise an error.
 %
 %   Inputs:
 %       model_type         - "ARX", "N4SID", or "SSEST".
@@ -42,14 +25,11 @@ function [ensemble_paths, fit_info] = forecast_closed(model_type, params, Rt_pas
 %       num_draws          - Number of Monte Carlo draws.
 %       horizon            - Forecast horizon in steps.
 %       exo_mode           - "S", "I", or "Both" (controls covariate extraction).
-%       base_stepper       - Prebuilt SIRS stepper from sirs_init, reused across all
-%                            draws and windows (the caller builds it once, e.g. once
-%                            per parallel worker). Its model_params supplies pop_size
-%                            and min_susceptible for closed-loop propagation.
-%                            ARX models require the deterministic uds solver.
+%       base_stepper       - Reusable SIRS stepper from sirs_init; ARX ensembles
+%                            require the deterministic uds solver.
 %       resample_seed      - Integer seed for the residual resample RNG.
-%       epidemic_base_seed - Integer base seed for the per-draw SIRS epidemic seeds
-%                            of state-space models; not used by ARX models.
+%       epidemic_base_seed - Integer base seed for per-draw SIRS epidemic seeds;
+%                            used by state-space models only.
 %       vary_epidemic_seed - Logical; if true, each state-space draw receives a
 %                            distinct epidemic seed.
 %

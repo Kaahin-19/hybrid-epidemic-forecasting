@@ -7,14 +7,10 @@ function [ensemble_paths, fit_info] = forecast_open(model_type, params, Rt_past,
 %           Rt_past, num_draws, horizon, resample_seed)
 %
 %   Description:
-%       Fits an AR or output-only state-space model to log(Rt_past), computes
-%       one-step prediction residuals using estimated initial conditions,
-%       maps the observed history to the forecast-origin state, resamples
-%       centred residuals as innovations under resample_seed, and propagates
-%       horizon-step bootstrap paths on the Rt scale. Fails fast if the series
-%       is constant, the history is too short, or any bootstrap draw produces a
-%       non-finite or non-positive Rt. Fit diagnostics are returned without
-%       affecting the forecast.
+%       Fits AR or output-only state-space models to historical log-Rt
+%       observations and generates bootstrap forecasts by resampling the
+%       one-step prediction residuals. Unsuitable histories and invalid Rt draws
+%       raise an error.
 %
 %   Inputs:
 %       model_type    - "AR", "N4SID", or "SSEST".
@@ -40,7 +36,7 @@ function [ensemble_paths, fit_info] = forecast_open(model_type, params, Rt_past,
 %            PARTC_03_RUN_FORECASTS, FORECAST_CLOSED.
 %
 % A. M. Kaahin 2026-06-15
-% Modified: 2026-11-26
+% Modified: 2026-12-04
 
 %% 1. Forecast Setup
 y = log(Rt_past);

@@ -1,14 +1,10 @@
 %PARTB_04_GENERATE_FIGURES Generate Part B infectious-population forecasting figures.
 %
 %   Description:
-%       Generates the Part B thesis figures: persistence, oracle, AR, and ARX
-%       infectious-population trajectories at a representative origin,
-%       matched-window MAE by horizon for the primary (persistence, oracle,
-%       ARX) and extended (all four methods) matched sets, condition-level
-%       MAE and RMSE for both sets, the primary paired MAE improvement of ARX
-%       over persistence, the extended paired comparisons involving AR, and
-%       execution support. Withheld aggregates are marked and never drawn as
-%       zero.
+%       Exports thesis figures summarising representative infectious-population
+%       forecasts, matched-window errors by horizon and condition, paired method
+%       comparisons, and execution support. Withheld aggregates are marked and
+%       never drawn as zero.
 %
 %   Workflow:
 %       1. Initialize figure paths and shared styling.
@@ -19,7 +15,7 @@
 %            PLOT_DISTRIBUTION, APPLY_PANEL_STYLE.
 %
 % A. M. Kaahin 2026-07-18
-% Modified: 2026-11-25
+% Modified: 2026-12-04
 
 %% 1. Initialization
 clear; close all; clc;
@@ -159,7 +155,7 @@ close(fig);
 end
 
 function local_figure_horizon(horizon_summary, condition_summary, case_ids, case_labels, set_def, style, output_path)
-%LOCAL_FIGURE_HORIZON Matched-window infectious-population MAE by horizon for one matched set, one panel per condition.
+%LOCAL_FIGURE_HORIZON Matched-window MAE by horizon and condition for one matched set.
 method_ids = set_def.method_ids;
 [method_labels, method_colors] = local_method_style(method_ids);
 horizon_summary   = horizon_summary(horizon_summary.MatchedSet == set_def.set_id, :);
@@ -236,7 +232,7 @@ close(fig);
 end
 
 function local_figure_paired(paired_windows, paired_condition, set_id, comparison_ids, case_ids, case_labels, style, output_path)
-%LOCAL_FIGURE_PAIRED Distributions of paired window-level DeltaMAE = MAE_reference - MAE_candidate, one panel per comparison.
+%LOCAL_FIGURE_PAIRED Distributions of paired window-level MAE reductions of candidates relative to references.
 num_panels = numel(comparison_ids);
 num_cols   = min(num_panels, 2);
 num_rows   = ceil(num_panels / num_cols);
@@ -297,7 +293,7 @@ end
 end
 
 function local_figure_support(support_condition, case_ids, case_labels, method_ids, matched_sets, style, figure_dir)
-%LOCAL_FIGURE_SUPPORT Stacked status shares of all intended forecast windows per condition and method, plus matched-set shares.
+%LOCAL_FIGURE_SUPPORT Forecast-status and matched-set shares per condition and method.
 status_vars   = {'Ok', 'EstimationUnavailable', 'InsufficientHistory', 'DomainFailure', 'ForecastFailure', 'DatasetUnavailable'};
 status_labels = ["Valid forecast", "Estimation unavailable", "Insufficient history", "Domain failure", "Forecast failure", "Dataset unavailable"];
 status_colors = [0.000, 0.620, 0.451; 0.600, 0.600, 0.600; 0.800, 0.475, 0.655; 0.835, 0.369, 0.000; 0.902, 0.624, 0.000; 0.250, 0.250, 0.250];

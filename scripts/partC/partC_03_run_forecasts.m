@@ -1,14 +1,11 @@
 %PARTC_03_RUN_FORECASTS Generate held-out real-data Rt forecasts.
 %
 %   Description:
-%       Generates held-out forecasts of the operational Rt estimate for
-%       AR/None and ARX/I under three transfer strategies: globally selected
-%       online fitting, locally selected online fitting, and globally selected
-%       fixed calibration fitting. All strategies use the same held-out
-%       forecast origins and common random-number construction. Fixed strategies
-%       retain coefficients and residuals fitted only on the calibration block
-%       while updating the observed lag history and current SIRS proxy state at
-%       each origin.
+%       Generates held-out forecasts of the operational Rt estimate for AR/None
+%       and ARX/I under three transfer strategies: globally selected online
+%       fitting, locally selected online fitting, and globally selected fixed
+%       fitting on the calibration block. All strategies share the same forecast
+%       origins and random-number construction.
 %
 %   Workflow:
 %       1. Initialize the held-out forecasting paths and configuration.

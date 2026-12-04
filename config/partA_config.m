@@ -6,40 +6,9 @@ function cfg = partA_config()
 %       cfg = partA_config()
 %
 %   Description:
-%       Defines the synthetic-validation time grid, canonical effective-Rt
-%       scenarios, SIRS parameters, the role-separated synthetic dataset
-%       design, the active model configuration, the forecasting protocol and
-%       candidate grids, the one-SE selection rule, predictive interval
-%       settings, artifact snapshots, figure-generation scope, and output
-%       paths.
-%
-%       Synthetic dataset design: development trajectories are zero-mean
-%       periodic signals with exact extrema, trough = center - trough_depth
-%       and peak = center + peak_ratio * trough_depth. A peak_ratio within
-%       [1, 5/3] keeps one trough per cycle, and trough_depth <= 0.5 with
-%       peak_ratio <= 5/3 keeps Rt within [0.5, 1.84]. Refinement
-%       trajectories are the canonical scenarios plus random variants;
-%       assessment trajectories are further random variants. Variants keep
-%       the canonical family's net transmission budget: A1 keeps center 1, A2
-%       keeps its pre-intervention growth (high - 1) * t0 below the canonical
-%       value, and A3/A4 derive their baseline so that the mean Rt over the
-%       time grid equals the canonical mean. Each random trajectory draws its
-%       parameters, in a fixed order, from its own substream with index equal
-%       to its seed index.
-%
-%       Forecast infeasibility: errors listed in forecast.infeasibility_ids
-%       that are raised while generating a forecast, including the SIRS
-%       propagation of each closed-loop predictive path, are recorded as
-%       forecast infeasibility. Any other error, and any error during truth
-%       generation or the idealised projection, terminates the run.
-%
-%       Figure scope: configuration-specific figures (the representative
-%       forecasts) are drawn for every available forecast artifact ("all") or
-%       for the selected configurations ("selected"): the active run
-%       configuration, or the comma-separated Model/Exo list in
-%       PARTA_FIGURE_CONFIGURATIONS, which run_partA_pipeline.sh sets with
-%       PARTA_FIGURE_SCOPE to its selected combinations. Comparative figures
-%       always use all accumulated results.
+%       Defines the synthetic scenarios, epidemic parameters, experimental
+%       dataset design, model configurations, forecasting and selection
+%       protocols, artifact snapshots, and output settings for Part A.
 %
 %   Inputs:
 %       None.
@@ -51,16 +20,13 @@ function cfg = partA_config()
 %           .sirs       : SIRS parameters and stepping guard.
 %           .scenarios  : Canonical analytic effective-Rt scenarios A1-A4.
 %           .design     : Development, refinement, and assessment datasets.
-%           .run        : Active model, exogenous-input mode, valid
-%                         model/input configurations, seed, and workers.
+%           .run        : Active and valid model configurations, seed, and workers.
 %           .forecast   : Forecast windows, candidate grids, WIS levels,
-%                         recognised infeasibility identifiers, and plot
-%                         settings.
+%                         infeasibility identifiers, and plot settings.
 %           .selection  : One-SE threshold multipliers.
 %           .intervals  : Predictive interval simulation settings.
 %           .snapshot   : Artifact compatibility snapshots.
-%           .figures    : Scope and model/input configurations of the
-%                         configuration-specific figures.
+%           .figures    : Scope and configurations of the representative figures.
 %           .output     : Data, result, figure, and table paths.
 %
 %   See also PARTA_01_GENERATE_TRUTH, PARTA_02_SELECT_HYPERPARAMETERS,

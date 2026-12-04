@@ -6,20 +6,10 @@ function Rt = generate_rt_signal(signal_type, params, tspan)
 %       Rt = generate_rt_signal(signal_type, params, tspan)
 %
 %   Description:
-%       Evaluates an analytic effective-Rt signal on a time grid. Supported
-%       families are a zero-mean asymmetric periodic signal, seasonal
-%       forcing, a sigmoid policy intervention, and a sum of four Gaussian
-%       transmission waves. The function is deterministic and does not clip;
-%       callers check the result against their Rt bounds.
-%
-%       The periodic signal is
-%           Rt = center + a * (sin(theta) - rho * cos(2 * theta)),
-%           theta = 2 * pi * t / period + phase,
-%       with a = (peak - trough) / 2 and
-%       rho = (peak + trough - 2 * center) / (peak - trough).
-%       For 0 <= rho <= 1/4 each cycle has one trough, its maximum is
-%       exactly peak, its minimum is exactly trough, and its cycle mean is
-%       exactly center. Extrema outside this range are rejected.
+%       Evaluates an analytic periodic, seasonal, sigmoid-intervention, or
+%       multi-wave effective-Rt signal on a time grid. The signals are
+%       deterministic and are not clipped, so callers check them against their
+%       Rt bounds.
 %
 %   Inputs:
 %       signal_type - "periodic", "seasonal", "sigmoid", or "multi_wave".
@@ -28,7 +18,9 @@ function Rt = generate_rt_signal(signal_type, params, tspan)
 %                       seasonal   : center, amp, period, phase.
 %                       sigmoid    : high, low, t0, k.
 %                       multi_wave : baseline, mu1-mu4, A1-A4, denom.
-%                     Times are in days; phase is in radians.
+%                     Times are in days; phase is in radians. The periodic
+%                     mean is center, and the peak must lie 1 to 5/3 times as
+%                     far from it as the trough.
 %       tspan       - 1-by-T time grid (days).
 %
 %   Outputs:
@@ -37,6 +29,7 @@ function Rt = generate_rt_signal(signal_type, params, tspan)
 %   See also PARTA_01_GENERATE_TRUTH, PARTB_01_PREPARE_DATASETS.
 %
 % A. M. Kaahin 2026-11-26
+% Modified: 2026-12-04
 
 %% 1. Signal Evaluation
 t = tspan.';

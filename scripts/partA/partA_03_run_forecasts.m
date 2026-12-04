@@ -1,15 +1,11 @@
 %PARTA_03_RUN_FORECASTS Run the independent Part A assessment forecasts.
 %
 %   Description:
-%       Forecasts the final selected configuration of the active model/input
-%       configuration on the assessment trajectories, which no selection
-%       stage uses. Coefficients are re-estimated at every forecast origin,
-%       and recognised forecast infeasibility is recorded per origin. Each
-%       median Rt forecast and an origin-only Rt persistence driver are
-%       propagated through the deterministic SIRS model from the true origin
-%       state as an idealised infectious-population projection. When
-%       selection recorded that no candidate is feasible, the assessment is
-%       not applicable and no assessment artifact is produced.
+%       Generates independent expanding-window forecasts of the assessment
+%       trajectories using the selected model configuration and propagates
+%       forecast and persistence Rt drivers through the SIRS model. Exports
+%       probabilistic Rt forecasts and corresponding infectious-population
+%       projections.
 %
 %   Workflow:
 %       1. Initialize the configured assessment run.

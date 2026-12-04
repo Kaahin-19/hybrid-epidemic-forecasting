@@ -1,32 +1,12 @@
 %PARTA_02_SELECT_HYPERPARAMETERS Select Part A model hyperparameters.
 %
 %   Description:
-%       Selects the hyperparameters of the active model/input configuration
-%       in three stages. Preliminary identification evaluates the candidate
-%       grid on the periodic development trajectories. Cross-scenario
-%       validation forecasts the fixed preliminary configuration on the
-%       refinement trajectories of A1-A4. Final refinement evaluates the
-%       candidate grid on the refinement trajectories, reusing the validation
-%       forecasts of the preliminary configuration. Coefficients are
-%       re-estimated at every forecast origin, and each selection takes the
-%       simplest feasible candidate within one standard error of the minimum
-%       trajectory-level WIS.
-%
-%       Complexity counts estimated coefficients: AR p; ARX na + r*nb, where
-%       the input delay nk is not a coefficient; state space n*(2 + r) for an
-%       innovations-form model with D = 0 (A, B, and K in
-%       observability-canonical form). Ties are broken by the largest lag,
-%       then by WIS, then by grid order.
-%
-%       A candidate is feasible only when it forecasts every origin of every
-%       trajectory of the stage. When no candidate is feasible in preliminary
-%       identification or final refinement, the stage evidence is saved with
-%       an unsuccessful selection, the dependent stages are not applicable, and
-%       a no-feasible-candidate record takes the place of the final
-%       configuration handover. Artifacts of this configuration that belong to
-%       a superseded selection in a stage that is not applicable (and any
-%       earlier handover) are removed so that they cannot be reused; a
-%       successful selection removes an earlier no-feasible-candidate record.
+%       Selects model hyperparameters through preliminary identification,
+%       cross-scenario validation, and final refinement. Evaluates candidate
+%       configurations using expanding-window forecasts and selects the
+%       simplest feasible configuration under the one-standard-error rule.
+%       Exports selection diagnostics and either the final model configuration
+%       or a record that no candidate is feasible, replacing any earlier outcome.
 %
 %   Workflow:
 %       1. Initialize the configured selection run.
@@ -411,7 +391,7 @@ evidence = struct('dataset_ids', [trajectories.dataset_id]', 'families', [trajec
 end
 
 function selection = local_select_one_se(trajectory_scores, feasible, complexity, max_lag, strata, is_random, multipliers)
-%LOCAL_SELECT_ONE_SE Select the simplest feasible candidate within a multiple of one SE of the minimum WIS; indices are NaN without a feasible candidate.
+%LOCAL_SELECT_ONE_SE Select the simplest feasible candidate within a multiple of one SE of the minimum WIS.
 num_candidates = size(trajectory_scores, 1);
 num_strata     = numel(unique(strata));
 global_score   = nan(num_candidates, 1);
@@ -468,7 +448,7 @@ counts = accumarray(id_index, 1, [numel(ids), 1]);
 end
 
 function local_record_no_feasible_candidate(paths, failed_stage, not_applicable, evidence, stage_artifact)
-%LOCAL_RECORD_NO_FEASIBLE_CANDIDATE Remove superseded artifacts of the stages that are not applicable and save the no-feasible-candidate record.
+%LOCAL_RECORD_NO_FEASIBLE_CANDIDATE Save the no-feasible-candidate record and remove superseded artifacts.
 superseded = paths.handover;
 for stage = not_applicable.'
     superseded(end + 1, 1) = paths.(stage);

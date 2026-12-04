@@ -8,12 +8,10 @@ function stepper = seirs_init(model_params, sim_options, track_incidence)
 %
 %   Description:
 %       Builds and prepares the URDME SEIRS model once for repeated one-day
-%       effective-Rt-driven state advances. The exposed compartment adds an
-%       explicit latent stage to the SIRS structure. When xi is zero, the
-%       model reduces to SEIR because the R-to-S reaction has zero hazard.
-%
-%       With track_incidence true, a counter species C records the E-to-I
-%       onset events, so each step also returns the entries into I.
+%       effective-Rt-driven state advances. The exposed compartment adds a
+%       latent stage to the SIRS structure, and the model reduces to SEIR
+%       without immunity loss. Optional incidence tracking makes each step also
+%       return the entries into the infectious compartment.
 %
 %   Inputs:
 %       model_params - Structure with sigma, gamma, xi, pop_size, and the
@@ -27,7 +25,7 @@ function stepper = seirs_init(model_params, sim_options, track_incidence)
 %   See also PARTB_01_PREPARE_DATASETS, SEIRS_STEP.
 %
 % A. M. Kaahin 2026-08-20
-% Modified: 2026-11-18
+% Modified: 2026-12-04
 
 %% 1. Prepare Inputs
 if nargin < 3

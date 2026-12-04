@@ -7,31 +7,17 @@ function estimate = estimate_sirs_history_from_incidence(incidence, initial_stat
 %           initial_state, stepper, settings)
 %
 %   Description:
-%       Inverts the SIRS stepper day by day from a known initial state and
-%       known SIRS parameters. incidence(k+1) is the observed number of
-%       entries into I during [t_k, t_{k+1}]. Rt(k) is the value for which
-%       SIRS_STEP applied to the estimated state X_k reproduces incidence(k+1),
-%       and X_{k+1} is the state returned by that same step. Rt(k) therefore
-%       drives [t_k, t_{k+1}] and becomes available at index k+1.
-%
-%       The entry count f(R) is increasing in R. A fixed-point iteration
-%       R <- R * y / f(R), started from y / (gamma * I_k), is followed when
-%       needed by FZERO on log R inside a geometrically expanded bracket. A
-%       day is accepted when |f - y| <= max(rel_tol * y, abs_tol), the
-%       accuracy to which the uds stepper computes f.
-%
-%       A zero observation is not proof of zero transmission: Rt is not
-%       identifiable and is stored as NaN. By reconstruction convention the
-%       state continues with the exact SIRS solution for beta = 0, which is
-%       exact only for noise-free deterministic data.
-%
-%       The first genuine failure (inversion not accepted, invalid
-%       observation, invalid state, or an EPIDEMIC domain error) stops the
-%       recursion; earlier estimates are kept and later entries are NaN.
+%       Reconstructs historical SIRS states and effective Rt by causally
+%       inverting the SIRS stepper day by day from a known initial state, so that
+%       each step reproduces the observed incidence. On days without incidence,
+%       Rt is not identifiable and is recorded as NaN, while the state advances
+%       without new infections. The first estimation failure ends the
+%       reconstruction, and later entries remain NaN.
 %
 %   Inputs:
-%       incidence     - (K+1)-by-1 observed entries into I; incidence(1) is
-%                       unused.
+%       incidence     - (K+1)-by-1 observed entries into I, where
+%                       incidence(k+1) covers the step from k to k+1 and
+%                       incidence(1) is unused.
 %       initial_state - 3-by-1 known state [S; I; R_removed] at t_1.
 %       stepper       - SIRS stepper from SIRS_INIT with track_incidence.
 %       settings      - Structure with rel_tol, abs_tol,
@@ -43,11 +29,13 @@ function estimate = estimate_sirs_history_from_incidence(incidence, initial_stat
 %                  state_valid_mask, rt_valid_mask, reason (per-day
 %                  outcome), inversion_method, inversion_evaluations, and
 %                  inversion_residual, plus failure_idx (NaN if none),
-%                  failure_id, and failure_message.
+%                  failure_id, and failure_message. Rt(k) drives the step
+%                  from k to k+1.
 %
 %   See also PARTB_01_PREPARE_DATASETS, SIRS_INIT, SIRS_STEP.
 %
 % A. M. Kaahin 2026-11-18
+% Modified: 2026-12-04
 
 %% 1. Model Parameters
 params   = stepper.model_params;
@@ -91,7 +79,6 @@ for k = 1:(num_time - 1)
     end
 
     if y == 0
-        % Rt is unidentifiable from a zero count; the state follows the beta = 0 convention.
         next_state = local_zero_flux_step(state, gamma, xi, pop_size);
         estimate.reason(k)           = "unidentifiable_zero_incidence";
         estimate.inversion_method(k) = "zero_incidence";
@@ -251,7 +238,6 @@ end
 
 function next_state = local_zero_flux_step(state, gamma, xi, pop_size)
 %LOCAL_ZERO_FLUX_STEP Exact one-day SIRS solution with zero infection flux.
-% I' = -gamma I and R' = gamma I - xi R integrated over one day; S = N - I - R.
 I_next = state(2) * exp(-gamma);
 R_next = state(3) * exp(-xi) + gamma * state(2) * (exp(-xi) - exp(-gamma)) / (gamma - xi);
 next_state = [pop_size - I_next - R_next; I_next; R_next];

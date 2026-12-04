@@ -1,16 +1,11 @@
 %PARTB_01_PREPARE_DATASETS Generate synthetic truth, observations, and historical estimates.
 %
 %   Description:
-%       Generates one dataset per robustness condition, scenario, and
-%       replicate. Truth is simulated with the SIRS or SEIRS URDME stepper
-%       (uds or ssa) driven by the analytic Rt scenario. The observation
-%       incidence_observed(k+1) is the number of entries into I during
-%       [t_k, t_{k+1}]: infections (S to I) under SIRS and infectious onsets
-%       (E to I) under SEIRS. Noisy conditions observe an independent
-%       Poisson draw around that count. ESTIMATE_SIRS_HISTORY_FROM_INCIDENCE
-%       then reconstructs the historical SIRS state and Rt from the
-%       observations alone. Under SEIRS truth the SIRS estimator absorbs E
-%       into S and its Rt is a latent-period-lagged proxy for the driver.
+%       Generates one dataset per robustness condition, scenario, and replicate.
+%       Simulates latent truth with the SIRS or SEIRS model under the prescribed
+%       Rt signal and derives the observed daily incidence, with observation
+%       noise where configured. Historical SIRS states and Rt are reconstructed
+%       from the observed incidence and the known initial state.
 %
 %   Workflow:
 %       1. Initialize configuration, output paths, and generation status.
@@ -22,7 +17,7 @@
 %            ESTIMATE_SIRS_HISTORY_FROM_INCIDENCE.
 %
 % A. M. Kaahin 2026-06-30
-% Modified: 2026-11-26
+% Modified: 2026-12-04
 
 %% 1. Initialization
 clear; close all; clc;

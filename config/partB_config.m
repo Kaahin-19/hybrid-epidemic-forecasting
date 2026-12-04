@@ -6,15 +6,10 @@ function cfg = partB_config()
 %       cfg = partB_config()
 %
 %   Description:
-%       Extends the shared synthetic-validation configuration with five
-%       robustness conditions (clean baseline, observation noise, process
-%       noise, structural mismatch, combined stress), the SIRS-inversion
-%       estimation settings, the persistence/oracle/AR/ARX forecast methods,
-%       the primary and extended matched evaluation sets, the paired method
-%       comparisons, and the Part B output paths. Structural-mismatch truth
-%       preserves the shared immunity-waning assumption: SIR baselines use
-%       SEIR truth and SIRS baselines use SEIRS truth. Every forecast uses the
-%       SIRS model.
+%       Extends the Part A configuration with the robustness conditions,
+%       SEIR/SEIRS truth parameters, historical-estimation settings, forecast
+%       methods, matched evaluation sets, paired comparisons, and output
+%       settings for Part B. Every forecast uses the SIRS model.
 %
 %   Inputs:
 %       None.
@@ -41,7 +36,7 @@ function cfg = partB_config()
 %            ESTIMATE_SIRS_HISTORY_FROM_INCIDENCE.
 %
 % A. M. Kaahin 2026-06-30
-% Modified: 2026-11-25
+% Modified: 2026-12-04
 
 %% 1. Inherit Part A Configuration
 cfg = partA_config();
@@ -148,15 +143,11 @@ cfg.partB.arx.model_type         = "ARX";
 cfg.partB.arx.exo_mode           = "I";
 cfg.partB.arx.selection_artifact = fullfile(cfg.output.model_selection_dir, "partA_02_global_hyperparameters_ARX_I.mat");
 
-% Primary: the original persistence/oracle/ARX comparison. Extended: all four
-% methods valid, used for every comparison involving AR.
 cfg.partB.matched_sets = struct( ...
     "set_id",     {"primary"; "extended"}, ...
     "set_name",   {"Primary matched set"; "Extended matched set"}, ...
     "method_ids", {["persistence"; "oracle"; "arx"]; cfg.partB.method_ids});
 
-% DeltaMAE = MAE_reference - MAE_candidate; positive means the candidate is
-% more accurate.
 cfg.partB.paired_comparisons = [
     "primary",  "persistence", "arx";
     "primary",  "persistence", "oracle";

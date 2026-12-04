@@ -6,14 +6,10 @@ function Rt_estimated = estimate_rt_renewal(incidence, weights, min_infectiousne
 %       Rt_estimated = estimate_rt_renewal(incidence, weights, min_infectiousness)
 %
 %   Description:
-%       Estimates an operational effective reproduction-number series from
-%       incidence using
-%
-%           infectiousness(t) = sum_s weights(s) * incidence(t - s)
-%           Rt_estimated(t)   = incidence(t) / infectiousness(t).
-%
-%       Estimates begin only after the complete lag history is available.
-%       Entries with insufficient infectiousness remain NaN.
+%       Estimates an operational effective reproduction-number series as the
+%       ratio of incidence to the infectiousness implied by weighted past
+%       incidence. Estimates begin only after the complete lag history is
+%       available, and entries with insufficient infectiousness remain NaN.
 %
 %   Inputs:
 %       incidence          - T-by-1 nonnegative incidence.
@@ -26,7 +22,7 @@ function Rt_estimated = estimate_rt_renewal(incidence, weights, min_infectiousne
 %   See also PARTC_01_PREPARE_DATA, SERIAL_INTERVAL_WEIGHTS.
 %
 % A. M. Kaahin 2026-06-30
-% Modified: 2026-08-23
+% Modified: 2026-12-04
 
 %% 1. Parameter Domain
 if min_infectiousness < 0

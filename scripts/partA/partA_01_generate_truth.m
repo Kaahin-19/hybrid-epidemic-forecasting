@@ -1,14 +1,11 @@
 %PARTA_01_GENERATE_TRUTH Generate the role-separated Part A synthetic datasets.
 %
 %   Description:
-%       Generates the development, refinement, and assessment trajectories of
-%       the Part A design. Each effective-Rt signal is evaluated from
-%       canonical scenario parameters or from parameters drawn on the
-%       trajectory's own random substream, simulated with the deterministic
-%       SIRS stepper, checked for epidemiological feasibility, and saved in
-%       its role directory together with a dataset manifest. An existing
-%       dataset collection from the same design is reused; one from a
-%       different design is an error.
+%       Generates the development, refinement, and assessment trajectories used
+%       for model selection and evaluation. Simulates each prescribed
+%       effective-Rt signal with the deterministic SIRS model, checks its
+%       epidemiological feasibility, and exports the trajectories together with
+%       a dataset manifest. An existing collection of the same design is reused.
 %
 %   Workflow:
 %       1. Initialize the configured dataset design.
@@ -21,7 +18,7 @@
 %            GENERATE_RT_SIGNAL, SIRS_INIT, SIRS_STEP.
 %
 % A. M. Kaahin 2026-05-31
-% Modified: 2026-11-26
+% Modified: 2026-12-04
 
 %% 1. Initialization
 clear; close all; clc;

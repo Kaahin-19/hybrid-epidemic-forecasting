@@ -7,22 +7,15 @@ function [mean_value, se, stratum_mean, stratum_se] = compute_stratified_mean(sc
 %       [mean_value, se, stratum_mean, stratum_se] = compute_stratified_mean(...)
 %
 %   Description:
-%       Averages trajectory-level scores with equal weight per trajectory
-%       within each stratum and equal weight per stratum. Trajectories marked
-%       random are independent draws from their stratum's generating
-%       distribution; the others are fixed design points, such as canonical
-%       scenarios, that carry no sampling variance. For stratum s with n_s
-%       members, m_s of them random with sample variance v_s,
-%           se_s = (m_s / n_s) * sqrt(v_s / m_s),
-%       and over S strata
-%           mean_value = (1 / S) * sum_s mean_s,
-%           se         = (1 / S) * sqrt(sum_s se_s^2).
-%       Forecast leads and origins must already be averaged within each
-%       trajectory: overlapping origins are not independent samples. Every
-%       stratum needs at least two random members.
+%       Averages trajectory-level scores with equal weight per trajectory within
+%       each stratum and equal weight per stratum. The standard error reflects
+%       the trajectories marked random, whereas the others are fixed design
+%       points without sampling variance. Every stratum needs at least two
+%       random trajectories.
 %
 %   Inputs:
-%       scores    - N-by-1 trajectory-level scores.
+%       scores    - N-by-1 trajectory-level scores, already averaged over
+%                   forecast leads and origins.
 %       strata    - N-by-1 string stratum labels.
 %       is_random - N-by-1 logical; true for random trajectory draws.
 %
@@ -35,6 +28,7 @@ function [mean_value, se, stratum_mean, stratum_se] = compute_stratified_mean(sc
 %   See also PARTA_02_SELECT_HYPERPARAMETERS, PARTA_04_EVALUATE_FORECASTS.
 %
 % A. M. Kaahin 2026-11-26
+% Modified: 2026-12-04
 
 %% 1. Stratum Means and Standard Errors
 stratum_ids  = unique(strata, 'stable');

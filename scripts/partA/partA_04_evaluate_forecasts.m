@@ -1,25 +1,11 @@
 %PARTA_04_EVALUATE_FORECASTS Evaluate Part A selection and forecast evidence.
 %
 %   Description:
-%       Checks every Part A selection and forecast artifact against the
-%       current configuration and selection identities, then scores the
-%       cross-scenario transfer forecasts and the independent assessment
-%       forecasts with WIS, point errors, and interval diagnostics alongside
-%       the deterministic Rt persistence reference. Losses are aggregated
-%       from forecast lead to origin, trajectory, scenario family, and the
-%       equal-family global mean. The idealised infectious-population
-%       projections of the assessment stage are evaluated, and selection,
-%       candidate, trajectory, and feasibility diagnostics are exported.
-%
-%       Every valid configuration is classified by its recorded selection
-%       outcome: a final configuration handover (selected), a
-%       no-feasible-candidate record (no feasible candidate in preliminary
-%       identification or final refinement, with the dependent stages not
-%       applicable), or no artifacts (not executed). The candidate evidence of
-%       configurations without a feasible candidate is evaluated with the
-%       other selection evidence. Artifacts that record no unique outcome,
-%       belong to a stage that is not applicable, or come from different
-%       selection runs stop the evaluation.
+%       Evaluates the cross-scenario validation and independent assessment
+%       forecasts using WIS, point errors, and interval diagnostics alongside an
+%       Rt persistence reference. Aggregates the scores hierarchically, evaluates
+%       the infectious-population projections, and summarises the selection
+%       evidence, forecast feasibility, and status of every model configuration.
 %
 %   Workflow:
 %       1. Initialize the evaluation paths.
@@ -35,7 +21,7 @@
 %            COMPUTE_STRATIFIED_MEAN.
 %
 % A. M. Kaahin 2026-02-19
-% Modified: 2026-11-27
+% Modified: 2026-12-04
 
 %% 1. Initialization
 clear; close all; clc;
@@ -159,7 +145,7 @@ end
 end
 
 function [selections, forecast_artifacts, status] = local_load_artifacts(cfg)
-%LOCAL_LOAD_ARTIFACTS Classify each configuration by its recorded selection outcome and load its artifacts of that selection identity.
+%LOCAL_LOAD_ARTIFACTS Classify each configuration by its selection outcome and load its matching artifacts.
 configurations = cfg.run.valid_configurations;
 num_configs    = size(configurations, 1);
 stages         = ["development", "transfer", "refinement", "assessment"];

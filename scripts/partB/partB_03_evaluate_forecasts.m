@@ -1,25 +1,12 @@
 %PARTB_03_EVALUATE_FORECASTS Evaluate infectious-population forecasts against synthetic truth.
 %
 %   Description:
-%       Scores the persistence, oracle, AR, and ARX forecasts of I(T+h)
-%       against the latent I_true with COMPUTE_POINT_ERROR. Method
-%       comparisons use two matched sets, identified by the MatchedSet key:
-%           primary  : windows in which persistence, oracle, and ARX all
-%                      produced a valid forecast (the original three-method
-%                      comparison; AR validity does not affect it);
-%           extended : windows in which all four methods produced a valid
-%                      forecast (every comparison involving AR).
-%       Within each set, errors are aggregated with equal weights through
-%       horizon -> window -> replicate -> scenario -> condition -> method;
-%       RMSE is the square root of the averaged MSE. Condition aggregates are
-%       withheld when any scenario has no matched window. Paired comparisons
-%       report DeltaMAE = MAE_reference - MAE_candidate (positive: candidate
-%       more accurate), DeltaRMSE, the candidate win share, and the change of
-%       DeltaMAE relative to the clean baseline. The oracle uses the exact
-%       future Rt but the estimated state X_hat_T and the SIRS forecasting
-%       model, so it is not a guaranteed lower error bound. Degradation
-%       relative to the clean baseline, execution support for every intended
-%       window, and Rt-driver errors are also reported.
+%       Scores the infectious-population forecasts against synthetic truth and
+%       compares the methods on matched forecast windows, using equal-weight
+%       hierarchical aggregation. Summarises accuracy, paired method differences,
+%       degradation relative to the clean baseline, Rt-driver errors, and
+%       execution support. Aggregates without complete scenario coverage are
+%       withheld.
 %
 %   Workflow:
 %       1. Initialize evaluation paths and configuration.
@@ -33,7 +20,7 @@
 %            PARTB_04_GENERATE_FIGURES, COMPUTE_POINT_ERROR.
 %
 % A. M. Kaahin 2026-07-18
-% Modified: 2026-11-25
+% Modified: 2026-12-04
 
 %% 1. Initialization
 clear; close all; clc;
@@ -146,8 +133,6 @@ end
 
 function [window_tbl, horizon_tbl] = local_score_artifact(artifact, method_ids, matched_sets)
 %LOCAL_SCORE_ARTIFACT Score one forecast artifact; failed methods keep their status with NaN metrics.
-%   Matched_<set_id> marks the windows in which every method of that
-%   matched set produced a valid forecast.
 windows       = artifact.windows;
 num_methods   = numel(method_ids);
 num_sets      = numel(matched_sets);
@@ -222,8 +207,6 @@ end
 
 function support = local_support_summary(window_scores, forecast_status, method_ids, matched_sets, num_origins)
 %LOCAL_SUPPORT_SUMMARY Status counts of every intended window per condition, scenario, replicate, and method.
-%   Matched_<set_id> counts the windows of the dataset in that matched set;
-%   it is NaN for methods outside the set.
 num_rows = numel(forecast_status) * numel(method_ids);
 num_sets = numel(matched_sets);
 matched_names = cellstr("Matched_" + [matched_sets.set_id]);
@@ -288,7 +271,7 @@ replicate_summary.RMSE = sqrt(replicate_summary.MSE);
 end
 
 function scenario_summary = local_scenario_summary(replicate_summary, cfg)
-%LOCAL_SCENARIO_SUMMARY Equal-weight replicate means per matched set, condition, scenario, and method (all slots listed).
+%LOCAL_SCENARIO_SUMMARY Equal-weight replicate means per matched set, condition, scenario, and method.
 scored = local_aggregate(replicate_summary, {'MatchedSet', 'Case', 'Scenario', 'Method'}, { ...
     'NumReplicatesScored', @numel, 'MAE'; ...
     'NumMatchedWindows',   @sum,   'NumMatchedWindows'; ...
@@ -332,7 +315,7 @@ end
 end
 
 function method_summary = local_method_summary(condition_summary, num_conditions)
-%LOCAL_METHOD_SUMMARY Equal-weight condition means per matched set and method; withheld unless every condition is complete.
+%LOCAL_METHOD_SUMMARY Equal-weight condition means per matched set and method.
 method_summary = local_aggregate(condition_summary, {'MatchedSet', 'Method'}, { ...
     'NumConditionsComplete', @sum,  'Complete'; ...
     'MAE',                   @mean, 'MAE'; ...
@@ -356,10 +339,7 @@ end
 end
 
 function [paired_windows, paired_scenario, paired_condition] = local_paired_summary(matched_scores, cfg)
-%LOCAL_PAIRED_SUMMARY Paired reference-versus-candidate comparisons within each matched set.
-%   DeltaMAE = MAE_reference - MAE_candidate (positive: candidate more
-%   accurate). DeltaMAEChange is the scenario-level DeltaMAE minus its
-%   clean-baseline value.
+%LOCAL_PAIRED_SUMMARY Paired error reductions of each candidate relative to its reference method.
 comparisons = cfg.partB.paired_comparisons;
 window_keys = {'Case', 'Scenario', 'Replicate', 'WindowDay'};
 comparison_keys = {'MatchedSet', 'Comparison', 'Reference', 'Candidate'};

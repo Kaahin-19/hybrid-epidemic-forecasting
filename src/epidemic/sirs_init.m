@@ -8,13 +8,9 @@ function stepper = sirs_init(model_params, sim_options, track_incidence)
 %
 %   Description:
 %       Builds and prepares the URDME SIRS model once for repeated one-day
-%       effective-Rt-driven state advances. The returned stepper is intended
-%       for both truth simulation and closed-loop forecasting, where the
-%       model structure is fixed and only the current state and effective Rt
-%       change at each step.
-%
-%       With track_incidence true, a counter species C records the S-to-I
-%       infection events, so each step also returns the entries into I.
+%       effective-Rt-driven state advances in truth simulation, historical
+%       inversion, and forecasting. Optional incidence tracking makes each step
+%       also return the entries into the infectious compartment.
 %
 %   Inputs:
 %       model_params - Structure with gamma, xi, pop_size, and SIRS stepping
@@ -29,7 +25,7 @@ function stepper = sirs_init(model_params, sim_options, track_incidence)
 %            PARTC_02_SELECT_LOCAL_ORDERS, SIRS_STEP.
 %
 % A. M. Kaahin 2026-06-01
-% Modified: 2026-11-18
+% Modified: 2026-12-04
 
 %% 1. Prepare Inputs
 if nargin < 3

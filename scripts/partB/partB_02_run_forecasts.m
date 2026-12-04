@@ -1,27 +1,12 @@
 %PARTB_02_RUN_FORECASTS Generate persistence, oracle, AR, and ARX infectious-population forecasts.
 %
 %   Description:
-%       For every saved Part B dataset and every forecast origin T on the
-%       expanding-window grid, builds four future-Rt driver sequences and
-%       propagates each through the same SIRS stepper from the same
-%       estimated state X_hat_T. Rt_estimated(k) drives [t_k, t_{k+1}] and
-%       is available at index k+1, so at origin index iT the driver of
-%       [T, T+1] is unobserved and all H drivers are forecasts:
-%           persistence : last valid Rt_estimated at or before iT-1, held;
-%           oracle      : Rt_true(iT:iT+H-1), the prescribed driver (never
-%                         true S or I);
-%           AR          : bootstrap median of the Part A-selected AR/None
-%                         model (FORECAST_OPEN) refitted to the contiguous
-%                         valid estimates r0..iT-1 (at least min_window
-%                         values);
-%           ARX         : bootstrap median of the Part A-selected ARX/I model
-%                         refitted to the same estimates r0..iT-1.
-%                         FORECAST_CLOSED replays [T-1, T] from X_hat_{T-1},
-%                         which reproduces X_hat_T exactly.
-%       AR and ARX share the fit range, the window seed, and the number of
-%       bootstrap draws; their selected orders stay fixed. Unavailable or
-%       failed method forecasts are recorded per window and never replaced by
-%       another method.
+%       Forecasts the infectious population from the estimated SIRS state at
+%       every expanding-window origin. Future Rt is given by persistence, the
+%       exact future driver (oracle), and the Part A-selected AR/None and ARX/I
+%       models refitted to the historical estimates. All methods share the same
+%       SIRS propagation, and unavailable or failed forecasts are recorded per
+%       method without substitution.
 %
 %   Workflow:
 %       1. Initialize the forecast run and output paths.
@@ -35,7 +20,7 @@
 %            SIRS_STEP.
 %
 % A. M. Kaahin 2026-07-18
-% Modified: 2026-11-25
+% Modified: 2026-12-04
 
 %% 1. Initialization
 clear; close all; clc;
@@ -196,8 +181,6 @@ end
 
 function windows = local_forecast_dataset(dataset, cfg, selection, stepper, scenario_index)
 %LOCAL_FORECAST_DATASET Persistence, oracle, AR, and ARX forecasts at every origin of one dataset.
-%   drivers and I_pred are H-by-M and status and error_id are M-by-1, with
-%   columns ordered as cfg.partB.method_ids.
 method_ids  = cfg.partB.method_ids;
 M           = numel(method_ids);
 i_pers      = find(method_ids == "persistence");

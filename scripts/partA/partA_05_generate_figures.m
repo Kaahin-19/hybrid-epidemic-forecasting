@@ -1,27 +1,11 @@
 %PARTA_05_GENERATE_FIGURES Generate synthetic-validation thesis figures.
 %
 %   Description:
-%       Exports thesis figures from the saved Part A datasets, forecast
-%       artifacts, and evaluation artifact: the synthetic Rt trajectories of
-%       every dataset role, representative fixed-lead forecasts of the
-%       transfer and assessment stages, window-level and horizon-wise WIS,
-%       empirical interval coverage, infectious-population projection error
-%       relative to Rt persistence, model-selection diagnostics, preliminary
-%       versus final performance on the refinement data, and forecast
-%       feasibility. Evaluation figures use logarithmic WIS scales and a
-%       fixed model/input ordering, and are annotated with the configurations
-%       without a feasible candidate and when the evaluated configuration set
-%       is incomplete. Selection panels without a feasible candidate are drawn
-%       and labelled as such.
-%
-%       The representative forecast figures are configuration-specific and
-%       are drawn for the configurations of cfg.figures (all configurations,
-%       or the selected ones) from the forecast artifacts that the evaluation
-%       artifact records as completed; figures outside that scope, and stages
-%       that are not applicable, are left without a new figure. All other
-%       figures are comparative and always use every accumulated result.
-%       Plotting categories without data in a panel are not drawn, and shared
-%       legends list the categories drawn in any panel.
+%       Exports thesis figures summarising the synthetic Rt trajectories,
+%       representative forecasts, forecast accuracy and interval coverage,
+%       infectious-population projections, model selection, and feasibility.
+%       Comparative figures use all evaluated results, whereas representative
+%       forecasts follow the configured figure scope.
 %
 %   Workflow:
 %       1. Initialize figure paths, source artifacts, and shared styling.
@@ -34,7 +18,7 @@
 %            PLOT_DISTRIBUTION, APPLY_PANEL_STYLE.
 %
 % A. M. Kaahin 2026-06-01
-% Modified: 2026-11-27
+% Modified: 2026-12-04
 
 %% 1. Initialization
 clear; close all; clc;
@@ -655,7 +639,7 @@ series = series(arrayfun(@(s) ~isempty(s.x), series));
 end
 
 function [legend_handles, legend_labels] = local_merge_legend(legend_handles, legend_labels, handles, labels)
-%LOCAL_MERGE_LEGEND Add a panel's legend entries missing from the shared legend, after the entry preceding them in the panel.
+%LOCAL_MERGE_LEGEND Add a panel's missing entries to the shared legend in panel order.
 for k = 1:numel(labels)
     if ~any(legend_labels == labels(k))
         position = max([0; find(ismember(legend_labels, labels(1:k - 1)))]);
@@ -694,7 +678,7 @@ lg.Layout.Tile = 'north';
 end
 
 function note = local_status_note(configuration_status, is_complete)
-%LOCAL_STATUS_NOTE Note naming the configurations without a feasible candidate and stating the evaluated configurations when the set is incomplete.
+%LOCAL_STATUS_NOTE Figure note on infeasible configurations and incomplete evaluation.
 unsuccessful = configuration_status.SelectionOutcome == "no_feasible_candidate";
 note = "";
 

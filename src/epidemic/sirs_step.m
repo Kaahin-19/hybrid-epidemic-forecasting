@@ -6,41 +6,20 @@ function [next_state, stepper, step_incidence] = sirs_step(stepper, current_stat
 %       [next_state, stepper, step_incidence] = sirs_step(stepper, current_state, Rt_next)
 %
 %   Description:
-%       Advances the prepared URDME SIRS model by one effective-Rt-driven
-%       one-day interval. Each column of current_state is one epidemic
-%       realisation with its own effective reproduction number, from which
-%       the transmission rate is derived using the current susceptible state
-%       and the recovery rate.
-%
-%       All realisations are advanced in a single URDME call, each as one
-%       zero-diffusion voxel with the full population size as its volume, so
-%       that they are mathematically uncoupled. Deterministic (uds)
-%       integration uses ode23s with the default URDME tolerances. The
-%       adaptive step size is shared by the realisations of one call, and the
-%       block-diagonal sparsity pattern of the uncoupled system is supplied
-%       for the numerical Jacobian of multiple realisations.
-%
-%       Stochastic solvers advance a single realisation per call, with the
-%       random seed given by the stepper seed plus its call count. Multiple
-%       realisations require the deterministic solver.
-%
-%       The step fails when any realisation is at or below the susceptible
-%       threshold, has a non-positive or non-finite transmission rate, or
-%       reaches a non-finite state. A deterministic integration that stops
-%       before the end of the day is treated as a non-finite state, so that
-%       an incomplete state is never returned.
+%       Advances one or multiple independent SIRS realisations through the
+%       prepared URDME model using effective-Rt-derived transmission rates.
+%       Supports deterministic ensemble integration and individual stochastic
+%       simulation, with optional incidence tracking.
 %
 %   Inputs:
 %       stepper       - Reusable SIRS stepper returned by sirs_init.
-%       current_state - 3-by-B matrix of current [S; I; R] states, with one
-%                       column per realisation (3-by-1 for a single state).
-%       Rt_next       - 1-by-B effective reproduction numbers driving the
-%                       step (scalar for a single state).
+%       current_state - 3-by-B current [S; I; R] states, one column per
+%                       realisation; B > 1 requires the uds solver.
+%       Rt_next       - 1-by-B effective reproduction numbers for the step.
 %
 %   Outputs:
-%       next_state     - 3-by-B matrix of advanced [S; I; R] states.
-%       stepper        - Updated stepper with the call count incremented by
-%                        one per call.
+%       next_state     - 3-by-B advanced [S; I; R] states.
+%       stepper        - Updated stepper with incremented call count.
 %       step_incidence - 1-by-B entries into I during the step for a stepper
 %                        built with track_incidence; empty otherwise.
 %
