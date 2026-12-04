@@ -1,0 +1,16 @@
+[2026-12-04 14:45:40] Run ID: 20261204_144540
+[2026-12-04 14:45:40] Running Part A synthetic forecasting pipeline
+[2026-12-04 14:45:40] Pipeline started
+[2026-12-04 14:45:44] Starting Generating or reusing Part A synthetic datasets
+[2026-12-04 14:45:50] Completed Generating or reusing Part A synthetic datasets in 6s (completed)
+[2026-12-04 14:45:51] Starting Selecting hyperparameters for AR | None
+[2026-12-04 14:46:37] Completed Selecting hyperparameters for AR | None in 46s (completed)
+[2026-12-04 14:46:37] Starting Running independent assessment forecasts for AR | None
+[2026-12-04 14:47:06] Completed Running independent assessment forecasts for AR | None in 29s (completed)
+[2026-12-04 14:47:06] Starting Evaluating accumulated Part A selection and forecast artifacts
+[2026-12-04 14:47:20] Completed Evaluating accumulated Part A selection and forecast artifacts in 14s (completed)
+[2026-12-04 14:47:20] Starting Generating Part A thesis figures
+[2026-12-04 14:48:02] Completed Generating Part A thesis figures in 42s (completed)
+[2026-12-04 14:48:02] Part A synthetic forecasting pipeline completed successfully in 142s
+[2026-12-04 14:48:02] Thesis-level figures generated under: /home/kaahin/degree_project/hybrid-epidemic-forecasting/results/partA/figures
+[2026-12-04 14:48:02] Run logs saved to: /home/kaahin/degree_project/hybrid-epidemic-forecasting/results/partA/logs/20261204_144540

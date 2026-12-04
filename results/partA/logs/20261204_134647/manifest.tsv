@@ -1,0 +1,16 @@
+Timestamp	Step	Model	Exo	Status	LogFile	Details
+2026-12-04 13:46:47	selection	-	-	skipped	-	AR + S
+2026-12-04 13:46:51	truth	-	-	started	/home/kaahin/degree_project/hybrid-epidemic-forecasting/results/partA/logs/20261204_134647/partA_01_generate_truth.log	Generating or reusing Part A synthetic datasets
+2026-12-04 13:46:57	truth	-	-	completed	/home/kaahin/degree_project/hybrid-epidemic-forecasting/results/partA/logs/20261204_134647/partA_01_generate_truth.log	6s
+2026-12-04 13:46:57	model_selection	N4SID	S	started	/home/kaahin/degree_project/hybrid-epidemic-forecasting/results/partA/logs/20261204_134647/N4SID_S_model_selection.log	Selecting hyperparameters for N4SID | S
+2026-12-04 14:04:58	model_selection	N4SID	S	completed	/home/kaahin/degree_project/hybrid-epidemic-forecasting/results/partA/logs/20261204_134647/N4SID_S_model_selection.log	1080s
+2026-12-04 14:04:58	model_selection	SSEST	S	started	/home/kaahin/degree_project/hybrid-epidemic-forecasting/results/partA/logs/20261204_134647/SSEST_S_model_selection.log	Selecting hyperparameters for SSEST | S
+2026-12-04 14:27:05	model_selection	SSEST	S	completed	/home/kaahin/degree_project/hybrid-epidemic-forecasting/results/partA/logs/20261204_134647/SSEST_S_model_selection.log	1327s
+2026-12-04 14:27:05	forecast	N4SID	S	started	/home/kaahin/degree_project/hybrid-epidemic-forecasting/results/partA/logs/20261204_134647/N4SID_S_assessment.log	Running independent assessment forecasts for N4SID | S
+2026-12-04 14:34:11	forecast	N4SID	S	completed	/home/kaahin/degree_project/hybrid-epidemic-forecasting/results/partA/logs/20261204_134647/N4SID_S_assessment.log	426s
+2026-12-04 14:34:11	forecast	SSEST	S	started	/home/kaahin/degree_project/hybrid-epidemic-forecasting/results/partA/logs/20261204_134647/SSEST_S_assessment.log	Running independent assessment forecasts for SSEST | S
+2026-12-04 14:42:23	forecast	SSEST	S	completed	/home/kaahin/degree_project/hybrid-epidemic-forecasting/results/partA/logs/20261204_134647/SSEST_S_assessment.log	492s
+2026-12-04 14:42:23	evaluation	-	-	started	/home/kaahin/degree_project/hybrid-epidemic-forecasting/results/partA/logs/20261204_134647/partA_04_evaluate_forecasts.log	Evaluating accumulated Part A selection and forecast artifacts
+2026-12-04 14:42:36	evaluation	-	-	completed	/home/kaahin/degree_project/hybrid-epidemic-forecasting/results/partA/logs/20261204_134647/partA_04_evaluate_forecasts.log	13s
+2026-12-04 14:42:36	figures	-	-	started	/home/kaahin/degree_project/hybrid-epidemic-forecasting/results/partA/logs/20261204_134647/partA_05_generate_figures.log	Generating Part A thesis figures
+2026-12-04 14:43:20	figures	-	-	completed	/home/kaahin/degree_project/hybrid-epidemic-forecasting/results/partA/logs/20261204_134647/partA_05_generate_figures.log	44s

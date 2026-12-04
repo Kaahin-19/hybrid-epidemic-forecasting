@@ -24,7 +24,7 @@
 %            FORECAST_OPEN, FORECAST_CLOSED, SIRS_INIT, SIRS_STEP.
 %
 % A. M. Kaahin 2026-08-06
-% Modified: 2026-08-23
+% Modified: 2026-12-04
 
 %% 1. Initialization
 clear; close all; clc;
@@ -345,7 +345,7 @@ switch active_configuration.model_type
 
     case "ARX"
         U_past = prepared.I_fraction_proxy(history_indices);
-        sirs_state = [prepared.S_proxy(origin_index), prepared.I_proxy(origin_index), prepared.R_proxy(origin_index)];
+        sirs_state = [prepared.S_proxy(origin_index); prepared.I_proxy(origin_index); prepared.R_proxy(origin_index)];
         epidemic_seed = resample_seed + 1000000;
 
         if strategy.parameter_update_mode == "online"

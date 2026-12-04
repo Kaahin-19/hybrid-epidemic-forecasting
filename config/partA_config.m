@@ -13,6 +13,34 @@ function cfg = partA_config()
 %       settings, artifact snapshots, figure-generation scope, and output
 %       paths.
 %
+%       Synthetic dataset design: development trajectories are zero-mean
+%       periodic signals with exact extrema, trough = center - trough_depth
+%       and peak = center + peak_ratio * trough_depth. A peak_ratio within
+%       [1, 5/3] keeps one trough per cycle, and trough_depth <= 0.5 with
+%       peak_ratio <= 5/3 keeps Rt within [0.5, 1.84]. Refinement
+%       trajectories are the canonical scenarios plus random variants;
+%       assessment trajectories are further random variants. Variants keep
+%       the canonical family's net transmission budget: A1 keeps center 1, A2
+%       keeps its pre-intervention growth (high - 1) * t0 below the canonical
+%       value, and A3/A4 derive their baseline so that the mean Rt over the
+%       time grid equals the canonical mean. Each random trajectory draws its
+%       parameters, in a fixed order, from its own substream with index equal
+%       to its seed index.
+%
+%       Forecast infeasibility: errors listed in forecast.infeasibility_ids
+%       that are raised while generating a forecast, including the SIRS
+%       propagation of each closed-loop predictive path, are recorded as
+%       forecast infeasibility. Any other error, and any error during truth
+%       generation or the idealised projection, terminates the run.
+%
+%       Figure scope: configuration-specific figures (the representative
+%       forecasts) are drawn for every available forecast artifact ("all") or
+%       for the selected configurations ("selected"): the active run
+%       configuration, or the comma-separated Model/Exo list in
+%       PARTA_FIGURE_CONFIGURATIONS, which run_partA_pipeline.sh sets with
+%       PARTA_FIGURE_SCOPE to its selected combinations. Comparative figures
+%       always use all accumulated results.
+%
 %   Inputs:
 %       None.
 %
@@ -24,8 +52,7 @@ function cfg = partA_config()
 %           .scenarios  : Canonical analytic effective-Rt scenarios A1-A4.
 %           .design     : Development, refinement, and assessment datasets.
 %           .run        : Active model, exogenous-input mode, valid
-%                         model/input configurations, seed, workers, and
-%                         SIRS batch size of the ARX propagation.
+%                         model/input configurations, seed, and workers.
 %           .forecast   : Forecast windows, candidate grids, WIS levels,
 %                         recognised infeasibility identifiers, and plot
 %                         settings.
@@ -92,17 +119,6 @@ cfg.scenarios(4).signal_type = "multi_wave";
 cfg.scenarios(4).params      = struct("baseline", 0.90, "mu1", 1 * wave_space, "A1", wave_scale * 1.00, "mu2", 2 * wave_space, "A2", wave_scale * 1.05, "mu3", 3 * wave_space, "A3", wave_scale * 1.05^2, "mu4", 4 * wave_space, "A4", wave_scale * 1.05^3, "denom", wave_denom);
 
 %% 6. Synthetic Dataset Design
-% Development trajectories are zero-mean periodic signals with exact
-% extrema: trough = center - trough_depth and peak = center + peak_ratio *
-% trough_depth. A peak_ratio within [1, 5/3] keeps one trough per cycle, and
-% trough_depth <= 0.5 with peak_ratio <= 5/3 keeps Rt within [0.5, 1.84].
-% Refinement trajectories are the canonical scenarios plus random variants;
-% assessment trajectories are further random variants. Variants keep the
-% canonical family's net transmission budget: A1 keeps center 1, A2 keeps
-% its pre-intervention growth (high - 1) * t0 below the canonical value,
-% and A3/A4 derive their baseline so that the mean Rt over the time grid
-% equals the canonical mean. Each random trajectory draws its parameters, in
-% a fixed order, from its own substream with index equal to its seed index.
 cfg.design.seed        = 20261126;
 cfg.design.stream_type = "mrg32k3a";
 
@@ -134,12 +150,6 @@ cfg.design.variants.A4 = struct("spacing", [70, 80], "scale", [0.22, 0.27], "rat
 cfg.run.seed        = 23487;
 cfg.run.num_workers = 4;
 
-% Number of ARX bootstrap draws per batched SIRS integration; 0 propagates
-% every draw individually (the reference path). This computational setting
-% is recorded in new artifacts but is not part of the compatibility
-% snapshots. PARTA_SIRS_BATCH_SIZE overrides it.
-cfg.run.sirs_batch_size = 60;
-
 cfg.run.valid_configurations = [
     "AR",    "None";
     "ARX",   "S";
@@ -158,8 +168,6 @@ cfg.run.model_type = string(local_env_or_default('PARTA_MODEL_TYPE', 'ARX'));
 cfg.run.exo_mode   = string(local_env_or_default('PARTA_EXO_MODE', 'I'));
 cfg.run.exo_mode   = local_resolve_run_configuration(cfg.run.model_type, cfg.run.exo_mode, cfg.run.valid_configurations);
 
-cfg.run.sirs_batch_size = local_resolve_sirs_batch_size(cfg.run.sirs_batch_size, cfg.run.model_type);
-
 %% 8. Forecasting Protocol and Candidate Grids
 cfg.forecast.min_window = 49;
 cfg.forecast.step_size  = 7;
@@ -176,10 +184,6 @@ cfg.forecast.plot_lead_time = 7;
 
 cfg.forecast.seed_policy = "Origin w of the trajectory with seed index k uses seed run.seed + 10000*k + w for residual resampling and that seed + 1e6 as the SIRS epidemic seed, which is inert under the deterministic uds solver.";
 
-% Errors raised while generating a forecast, including the SIRS propagation
-% of each closed-loop predictive path, that are recorded as forecast
-% infeasibility. Any other error, and any error during truth generation or
-% the idealised projection, terminates the run.
 cfg.forecast.infeasibility_ids = [
     "FORECAST_OPEN:InvalidForecastDraw";
     "FORECAST_CLOSED:InvalidForecastDraw";
@@ -208,13 +212,7 @@ cfg.snapshot.selection = struct("model_type", cfg.run.model_type, "exo_mode", cf
 cfg.snapshot.forecast = struct("model_type", cfg.run.model_type, "exo_mode", cfg.run.exo_mode, "seed", cfg.run.seed, "min_window", cfg.forecast.min_window, "step_size", cfg.forecast.step_size, "horizon", cfg.forecast.horizon, "wis_alphas", cfg.forecast.wis_alphas, "infeasibility_ids", cfg.forecast.infeasibility_ids, "num_draws", cfg.intervals.num_draws, "include_epidemic_seed_variation", cfg.intervals.include_epidemic_seed_variation, "sirs", cfg.sirs, "design", cfg.snapshot.design);
 
 %% 12. Figure Generation Scope
-% Configuration-specific figures (the representative forecasts) are drawn
-% for every available forecast artifact ("all") or for the selected
-% configurations ("selected"): the active run configuration, or the
-% comma-separated Model/Exo list in PARTA_FIGURE_CONFIGURATIONS, which
-% run_partA_pipeline.sh sets with PARTA_FIGURE_SCOPE to its selected
-% combinations. Comparative figures always use all accumulated results.
-cfg.figures.scope = string(local_env_or_default('PARTA_FIGURE_SCOPE', 'all'));  % "all" or "selected"
+cfg.figures.scope = string(local_env_or_default('PARTA_FIGURE_SCOPE', 'all'));
 cfg.figures.configurations = local_resolve_figure_configurations(cfg.figures.scope, cfg.run.model_type + "/" + cfg.run.exo_mode, cfg.run.valid_configurations);
 
 %% 13. Output Paths
@@ -261,19 +259,6 @@ end
 
 if ~any(valid_configurations(:, 1) == model_type & valid_configurations(:, 2) == exo_mode)
     error('CFG:InvalidRunCombination', '%s does not support EXO_MODE %s.', model_type, exo_mode);
-end
-end
-
-function batch_size = local_resolve_sirs_batch_size(default_value, model_type)
-%LOCAL_RESOLVE_SIRS_BATCH_SIZE Resolve the SIRS batch size, which applies to ARX only.
-batch_size = str2double(local_env_or_default('PARTA_SIRS_BATCH_SIZE', string(default_value)));
-
-if ~(batch_size >= 0 && isfinite(batch_size) && batch_size == round(batch_size))
-    error('CFG:InvalidSirsBatchSize', 'PARTA_SIRS_BATCH_SIZE must be a non-negative integer, not %s.', getenv('PARTA_SIRS_BATCH_SIZE'));
-end
-
-if model_type ~= "ARX"
-    batch_size = 0;
 end
 end
 

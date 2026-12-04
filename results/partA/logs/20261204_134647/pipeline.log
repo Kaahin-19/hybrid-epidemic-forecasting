@@ -1,0 +1,20 @@
+[2026-12-04 13:46:47] Run ID: 20261204_134647
+[2026-12-04 13:46:47] Running Part A synthetic forecasting pipeline
+[2026-12-04 13:46:47] Pipeline started
+[2026-12-04 13:46:51] Starting Generating or reusing Part A synthetic datasets
+[2026-12-04 13:46:57] Completed Generating or reusing Part A synthetic datasets in 6s (completed)
+[2026-12-04 13:46:57] Starting Selecting hyperparameters for N4SID | S
+[2026-12-04 14:04:58] Completed Selecting hyperparameters for N4SID | S in 1080s (completed)
+[2026-12-04 14:04:58] Starting Selecting hyperparameters for SSEST | S
+[2026-12-04 14:27:05] Completed Selecting hyperparameters for SSEST | S in 1327s (completed)
+[2026-12-04 14:27:05] Starting Running independent assessment forecasts for N4SID | S
+[2026-12-04 14:34:11] Completed Running independent assessment forecasts for N4SID | S in 426s (completed)
+[2026-12-04 14:34:11] Starting Running independent assessment forecasts for SSEST | S
+[2026-12-04 14:42:23] Completed Running independent assessment forecasts for SSEST | S in 492s (completed)
+[2026-12-04 14:42:23] Starting Evaluating accumulated Part A selection and forecast artifacts
+[2026-12-04 14:42:36] Completed Evaluating accumulated Part A selection and forecast artifacts in 13s (completed)
+[2026-12-04 14:42:36] Starting Generating Part A thesis figures
+[2026-12-04 14:43:20] Completed Generating Part A thesis figures in 44s (completed)
+[2026-12-04 14:43:20] Part A synthetic forecasting pipeline completed successfully in 3393s
+[2026-12-04 14:43:20] Thesis-level figures generated under: /home/kaahin/degree_project/hybrid-epidemic-forecasting/results/partA/figures
+[2026-12-04 14:43:20] Run logs saved to: /home/kaahin/degree_project/hybrid-epidemic-forecasting/results/partA/logs/20261204_134647

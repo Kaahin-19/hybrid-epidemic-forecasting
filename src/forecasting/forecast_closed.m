@@ -1,4 +1,4 @@
-function [ensemble_paths, fit_info] = forecast_closed(model_type, params, Rt_past, U_past, sirs_state, num_exo, num_draws, horizon, exo_mode, base_stepper, resample_seed, epidemic_base_seed, vary_epidemic_seed, sirs_batch_size)
+function [ensemble_paths, fit_info] = forecast_closed(model_type, params, Rt_past, U_past, sirs_state, num_exo, num_draws, horizon, exo_mode, base_stepper, resample_seed, epidemic_base_seed, vary_epidemic_seed)
 
 %FORECAST_CLOSED Bootstrap forecast ensemble for models with exogenous inputs (num_exo > 0).
 %
@@ -6,8 +6,6 @@ function [ensemble_paths, fit_info] = forecast_closed(model_type, params, Rt_pas
 %       [ensemble_paths, fit_info] = forecast_closed(model_type, params,
 %           Rt_past, U_past, sirs_state, num_exo, num_draws, horizon, exo_mode,
 %           base_stepper, resample_seed, epidemic_base_seed, vary_epidemic_seed)
-%       [ensemble_paths, fit_info] = forecast_closed(..., vary_epidemic_seed,
-%           sirs_batch_size)
 %
 %   Description:
 %       Fits an ARX or state-space model with exogenous inputs to log(Rt_past),
@@ -25,21 +23,21 @@ function [ensemble_paths, fit_info] = forecast_closed(model_type, params, Rt_pas
 %       forecasted SIRS state crosses the susceptible-domain threshold. Fit
 %       diagnostics are returned without affecting the forecast.
 %
-%       By default every draw is propagated individually. With a positive
-%       sirs_batch_size, ARX draws are propagated together: the first SIRS
-%       advance, which is identical for all draws under the deterministic
-%       solver, is computed once, and the later advances are integrated in
-%       batches of independent epidemic realisations. An origin at which the
-%       batched propagation violates any forecast or susceptible-domain
-%       condition is propagated again draw by draw, and only that individual
-%       propagation determines whether and why the forecast fails.
+%       ARX draws are propagated together, lead by lead. The first SIRS
+%       advance is identical for all draws under the deterministic solver and
+%       is computed once; every later advance integrates the complete
+%       ensemble in one SIRS_STEP call. When any draw violates a forecast or
+%       susceptible-domain condition, the draws are propagated one at a time
+%       in draw order, so that the first failing draw determines the reported
+%       failure and no draw is affected by the integration of another.
+%       State-space draws are propagated individually.
 %
 %   Inputs:
 %       model_type         - "ARX", "N4SID", or "SSEST".
 %       params             - [na, nb, nk] for ARX; [n] for state-space.
 %       Rt_past            - T×1 historical Rt values.
 %       U_past             - T×num_exo historical exogenous covariate matrix.
-%       sirs_state         - [S, I, R] epidemic state at the forecast origin.
+%       sirs_state         - 3×1 [S; I; R] epidemic state at the forecast origin.
 %       num_exo            - Number of exogenous inputs (> 0).
 %       num_draws          - Number of Monte Carlo draws.
 %       horizon            - Forecast horizon in steps.
@@ -48,13 +46,12 @@ function [ensemble_paths, fit_info] = forecast_closed(model_type, params, Rt_pas
 %                            draws and windows (the caller builds it once, e.g. once
 %                            per parallel worker). Its model_params supplies pop_size
 %                            and min_susceptible for closed-loop propagation.
+%                            ARX models require the deterministic uds solver.
 %       resample_seed      - Integer seed for the residual resample RNG.
-%       epidemic_base_seed - Integer base seed for per-draw SIRS epidemic seeds.
-%       vary_epidemic_seed - Logical; if true, each draw receives a distinct seed.
-%       sirs_batch_size    - Optional number of ARX draws per batched SIRS
-%                            integration; requires the deterministic uds
-%                            solver. 0 (default) propagates every draw
-%                            individually. Not used by state-space models.
+%       epidemic_base_seed - Integer base seed for the per-draw SIRS epidemic seeds
+%                            of state-space models; not used by ARX models.
+%       vary_epidemic_seed - Logical; if true, each state-space draw receives a
+%                            distinct epidemic seed.
 %
 %   Outputs:
 %       ensemble_paths - horizon×num_draws matrix of finite Rt bootstrap draws.
@@ -69,24 +66,19 @@ function [ensemble_paths, fit_info] = forecast_closed(model_type, params, Rt_pas
 %
 %   See also PARTA_02_SELECT_HYPERPARAMETERS, PARTA_03_RUN_FORECASTS,
 %            PARTB_02_RUN_FORECASTS, PARTC_02_SELECT_LOCAL_ORDERS,
-%            PARTC_03_RUN_FORECASTS, FORECAST_OPEN, SIRS_STEP,
-%            SIRS_STEP_BATCH.
+%            PARTC_03_RUN_FORECASTS, FORECAST_OPEN, SIRS_STEP.
 %
 % A. M. Kaahin 2026-06-15
 % Modified: 2026-12-04
 
 %% 1. Forecast Setup
-if nargin < 14
-    sirs_batch_size = 0;
-end
-
 y = log(Rt_past);
 Rt_origin_driver = Rt_past(end);
 
 %% 2. Model-Specific Forecast
 switch model_type
     case "ARX"
-        [ensemble_paths, fit_info] = local_arx(y, U_past, params, num_exo, num_draws, horizon, exo_mode, base_stepper, sirs_state, Rt_origin_driver, resample_seed, epidemic_base_seed, vary_epidemic_seed, sirs_batch_size);
+        [ensemble_paths, fit_info] = local_arx(y, U_past, params, num_exo, num_draws, horizon, exo_mode, base_stepper, sirs_state, Rt_origin_driver, resample_seed);
     case {"N4SID", "SSEST"}
         [ensemble_paths, fit_info] = local_ss_closed(model_type, y, U_past, params(1), num_exo, num_draws, horizon, exo_mode, base_stepper, sirs_state, Rt_origin_driver, resample_seed, epidemic_base_seed, vary_epidemic_seed);
     otherwise
@@ -97,8 +89,7 @@ end
 %% 3. Local Functions
 
 function [ensemble, fit_info] = local_arx(y, U_past, params, num_exo, num_draws, ...
-    horizon, exo_mode, base_stepper, sirs_state, Rt_origin_driver, ...
-    resample_seed, epidemic_base_seed, vary_epidemic_seed, sirs_batch_size)
+    horizon, exo_mode, base_stepper, sirs_state, Rt_origin_driver, resample_seed)
 %LOCAL_ARX Closed-loop ARX bootstrap ensemble on the log scale.
 na = params(1);
 nb = params(2);
@@ -128,46 +119,19 @@ if numel(residuals) < 2
     error('FORECAST_CLOSED:InsufficientResiduals', 'Fewer than two finite ARX residuals available.');
 end
 
-innovations     = local_resample(residuals, horizon, num_draws, resample_seed);
-pop_size        = base_stepper.model_params.pop_size;
-min_susceptible = base_stepper.model_params.min_susceptible;
+innovations = local_resample(residuals, horizon, num_draws, resample_seed);
 
-if sirs_batch_size > 0
-    [ensemble, completed] = local_arx_batched(a_vals, b_vals, na, nb, nk, max_lag, y, U_past, innovations, exo_mode, base_stepper, sirs_state, Rt_origin_driver, sirs_batch_size);
-    if completed
-        return;
+try
+    ensemble = local_propagate_arx(a_vals, b_vals, nk, max_lag, y, U_past, innovations, 1:num_draws, exo_mode, base_stepper, sirs_state, Rt_origin_driver);
+catch ME
+    propagation_failures = ["FORECAST_CLOSED:InvalidForecastDraw", "EPIDEMIC:SusceptibleBelowThreshold", "EPIDEMIC:InvalidBeta", "EPIDEMIC:InvalidState"];
+    if ~any(ME.identifier == propagation_failures)
+        rethrow(ME);
     end
-end
 
-rolling_y = [y;      zeros(horizon, 1)];
-rolling_U = [U_past; zeros(horizon, num_exo)];
-
-ensemble = zeros(horizon, num_draws);
-for d = 1:num_draws
-    draw_seed          = local_draw_seed(epidemic_base_seed, d, horizon, vary_epidemic_seed);
-    stepper            = base_stepper;
-    stepper.seed       = draw_seed;
-    stepper.call_count = 0;
-    state              = sirs_state;
-    Rt_driver          = Rt_origin_driver;
-    roll_y             = rolling_y;
-    roll_U             = rolling_U;
-    for h = 1:horizon
-        y_hat   = local_arx_step(a_vals, b_vals, na, nb, nk, ...
-            roll_y(1:T+h-1), roll_U(1:T+h-1, :));
-        y_next  = y_hat + innovations(h, d);
-        Rt_next = exp(y_next);
-        if ~isfinite(Rt_next) || Rt_next <= 0
-            error('FORECAST_CLOSED:InvalidForecastDraw', 'Bootstrap draw %d produced a non-finite or non-positive Rt at lead %d.', d, h);
-        end
-        [state, stepper] = sirs_step(stepper, state, Rt_driver);
-        if state(1) <= min_susceptible
-            error('EPIDEMIC:SusceptibleBelowThreshold', 'Forecasted SIRS state of draw %d crossed the susceptible-domain threshold at lead %d.', d, h);
-        end
-        ensemble(h, d)   = Rt_next;
-        roll_y(T + h)    = y_next;
-        roll_U(T + h, :) = local_exo_row(state, exo_mode, pop_size);
-        Rt_driver        = Rt_next;
+    ensemble = zeros(horizon, num_draws);
+    for d = 1:num_draws
+        ensemble(:, d) = local_propagate_arx(a_vals, b_vals, nk, max_lag, y, U_past, innovations(:, d), d, exo_mode, base_stepper, sirs_state, Rt_origin_driver);
     end
 end
 end
@@ -188,51 +152,49 @@ end
 residuals = y(max_lag + 1 : T) - y_hat;
 end
 
-function [ensemble, completed] = local_arx_batched(a_vals, b_vals, na, nb, nk, max_lag, y, U_past, ...
-    innovations, exo_mode, base_stepper, sirs_state, Rt_origin_driver, sirs_batch_size)
-%LOCAL_ARX_BATCHED Propagate all ARX draws lead by lead; not completed when any draw violates a forecast condition.
-[horizon, num_draws] = size(innovations);
+function ensemble = local_propagate_arx(a_vals, b_vals, nk, max_lag, y, U_past, ...
+    innovations, draw_indices, exo_mode, base_stepper, sirs_state, Rt_origin_driver)
+%LOCAL_PROPAGATE_ARX Propagate the closed-loop ARX paths of the given draws together, lead by lead.
+[horizon, num_paths] = size(innovations);
+na              = numel(a_vals);
+nb              = numel(b_vals{1});
 num_exo         = size(U_past, 2);
 pop_size        = base_stepper.model_params.pop_size;
 min_susceptible = base_stepper.model_params.min_susceptible;
 
-% Histories hold the last max_lag observations and the forecast leads of
-% every draw; row max_lag + h corresponds to lead h.
-history_y = [repmat(y(end - max_lag + 1 : end), 1, num_draws); zeros(horizon, num_draws)];
-history_U = [repmat(permute(U_past(end - max_lag + 1 : end, :), [1, 3, 2]), 1, num_draws); zeros(horizon, num_draws, num_exo)];
+history_y = [repmat(y(end - max_lag + 1 : end), 1, num_paths); zeros(horizon, num_paths)];
+history_U = [repmat(permute(U_past(end - max_lag + 1 : end, :), [1, 3, 2]), 1, num_paths); zeros(horizon, num_paths, num_exo)];
 
-ensemble  = zeros(horizon, num_draws);
-completed = false;
+ensemble = zeros(horizon, num_paths);
 for h = 1:horizon
     row   = max_lag + h;
-    y_hat = zeros(1, num_draws);
+    y_hat = zeros(1, num_paths);
     for lag = 1:na
         y_hat = y_hat - a_vals(lag) * history_y(row - lag, :);
     end
     for j = 1:num_exo
         for k = 1:nb
-            y_hat = y_hat + b_vals{j}(k) * history_U(row - (nk + k - 1), :, j);
+            input_lag = nk + k - 1;
+            y_hat = y_hat + b_vals{j}(k) * history_U(row - input_lag, :, j);
         end
     end
     y_next  = y_hat + innovations(h, :);
     Rt_next = exp(y_next);
-    if any(~isfinite(Rt_next) | Rt_next <= 0)
-        return;
+
+    invalid_path = find(~isfinite(Rt_next) | Rt_next <= 0, 1);
+    if ~isempty(invalid_path)
+        error('FORECAST_CLOSED:InvalidForecastDraw', 'Bootstrap draw %d produced a non-finite or non-positive Rt at lead %d.', draw_indices(invalid_path), h);
     end
 
     if h == 1
-        states = repmat(sirs_step(base_stepper, sirs_state, Rt_origin_driver), 1, num_draws);
+        states = repmat(sirs_step(base_stepper, sirs_state, Rt_origin_driver), 1, num_paths);
     else
-        for first = 1:sirs_batch_size:num_draws
-            batch = first:min(first + sirs_batch_size - 1, num_draws);
-            [states(:, batch), batch_completed] = sirs_step_batch(base_stepper, states(:, batch), Rt_driver(batch));
-            if ~batch_completed
-                return;
-            end
-        end
+        states = sirs_step(base_stepper, states, Rt_driver);
     end
-    if any(states(1, :) <= min_susceptible)
-        return;
+
+    crossed_path = find(states(1, :) <= min_susceptible, 1);
+    if ~isempty(crossed_path)
+        error('EPIDEMIC:SusceptibleBelowThreshold', 'Forecasted SIRS state of draw %d crossed the susceptible-domain threshold at lead %d.', draw_indices(crossed_path), h);
     end
 
     ensemble(h, :)    = Rt_next;
@@ -244,7 +206,6 @@ for h = 1:horizon
     end
     Rt_driver = Rt_next;
 end
-completed = true;
 end
 
 function [ensemble, fit_info] = local_ss_closed(model_type, y, U_past, n, ~, ...
@@ -332,30 +293,6 @@ else
     for j = 1:num_exo
         b_vals{j} = B_property(j, nk + 1 : nk + nb);
     end
-end
-end
-
-function y_hat = local_arx_step(a_vals, b_vals, na, nb, nk, log_hist, U_hist)
-%LOCAL_ARX_STEP One-step ARX prediction from rolling log and exogenous history.
-T     = numel(log_hist);
-y_hat = 0;
-for lag = 1:na
-    y_hat = y_hat - a_vals(lag) * log_hist(T + 1 - lag);
-end
-for j = 1:numel(b_vals)
-    for k = 1:nb
-        input_lag = nk + k - 1;
-        y_hat = y_hat + b_vals{j}(k) * U_hist(T + 1 - input_lag, j);
-    end
-end
-end
-
-function u = local_exo_row(state, exo_mode, pop_size)
-%LOCAL_EXO_ROW Row-vector exogenous covariate from epidemic state.
-switch exo_mode
-    case "S";    u = state(1) / pop_size;
-    case "I";    u = state(2) / pop_size;
-    case "Both"; u = [state(1), state(2)] / pop_size;
 end
 end
 

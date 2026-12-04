@@ -21,7 +21,7 @@
 %            SIRS_INIT, COMPUTE_WIS.
 %
 % A. M. Kaahin 2026-07-28
-% Modified: 2026-09-27
+% Modified: 2026-12-04
 
 %% 1. Initialization
 clear; close all; clc;
@@ -295,7 +295,7 @@ for origin_position = 1:numel(forecast_origin_indices)
 
             case "ARX"
                 training_U = calibration.I_fraction_proxy(1:origin_index);
-                origin_state = [calibration.S_proxy(origin_index), calibration.I_proxy(origin_index), calibration.R_proxy(origin_index)];
+                origin_state = [calibration.S_proxy(origin_index); calibration.I_proxy(origin_index); calibration.R_proxy(origin_index)];
                 epidemic_seed = cfg.local_selection.seed + 1000000 + 100000 * candidate_index + origin_index;
 
                 ensemble_paths = forecast_closed("ARX", candidate_configuration, training_Rt, training_U, origin_state, 1, cfg.local_selection.num_draws, horizon, "I", base_stepper, resample_seed, epidemic_seed, cfg.local_selection.include_epidemic_seed_variation);

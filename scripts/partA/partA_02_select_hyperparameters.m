@@ -12,6 +12,12 @@
 %       simplest feasible candidate within one standard error of the minimum
 %       trajectory-level WIS.
 %
+%       Complexity counts estimated coefficients: AR p; ARX na + r*nb, where
+%       the input delay nk is not a coefficient; state space n*(2 + r) for an
+%       innovations-form model with D = 0 (A, B, and K in
+%       observability-canonical form). Ties are broken by the largest lag,
+%       then by WIS, then by grid order.
+%
 %       A candidate is feasible only when it forecasts every origin of every
 %       trajectory of the stage. When no candidate is feasible in preliminary
 %       identification or final refinement, the stage evidence is saved with
@@ -21,7 +27,6 @@
 %       a superseded selection in a stage that is not applicable (and any
 %       earlier handover) are removed so that they cannot be reused; a
 %       successful selection removes an earlier no-feasible-candidate record.
-%       Every saved artifact records the SIRS batch size of its run.
 %
 %   Workflow:
 %       1. Initialize the configured selection run.
@@ -48,7 +53,7 @@ cfg        = partA_config();
 model_type = cfg.run.model_type;
 exo_mode   = cfg.run.exo_mode;
 
-fprintf('Configuration: Model = %s | Exogenous Mode = %s | SIRS batch size = %d\n', model_type, exo_mode, cfg.run.sirs_batch_size);
+fprintf('Configuration: Model = %s | Exogenous Mode = %s\n', model_type, exo_mode);
 
 selection_dir = cfg.output.model_selection_dir;
 forecast_dir  = cfg.output.forecast_dir;
@@ -63,7 +68,7 @@ multipliers  = [cfg.selection.se_multiplier; cfg.selection.sensitivity_multiplie
 
 paths = struct('development', fullfile(selection_dir, "partA_02_development_" + file_suffix + ".mat"), 'transfer', fullfile(forecast_dir, "partA_02_forecast_transfer_" + file_suffix + ".mat"), 'refinement', fullfile(selection_dir, "partA_02_refinement_" + file_suffix + ".mat"), 'handover', fullfile(selection_dir, "partA_02_global_hyperparameters_" + file_suffix + ".mat"), 'no_feasible', fullfile(selection_dir, "partA_02_no_feasible_candidate_" + file_suffix + ".mat"), 'assessment', fullfile(forecast_dir, "partA_03_forecast_assessment_" + file_suffix + ".mat"));
 
-protocol = struct('model_type', model_type, 'exo_mode', exo_mode, 'horizon', cfg.forecast.horizon, 'num_draws', cfg.intervals.num_draws, 'wis_alphas', cfg.forecast.wis_alphas, 'base_seed', cfg.run.seed, 'vary_epidemic_seed', cfg.intervals.include_epidemic_seed_variation, 'infeasibility_ids', cfg.forecast.infeasibility_ids, 'sirs_batch_size', cfg.run.sirs_batch_size);
+protocol = struct('model_type', model_type, 'exo_mode', exo_mode, 'horizon', cfg.forecast.horizon, 'num_draws', cfg.intervals.num_draws, 'wis_alphas', cfg.forecast.wis_alphas, 'base_seed', cfg.run.seed, 'vary_epidemic_seed', cfg.intervals.include_epidemic_seed_variation, 'infeasibility_ids', cfg.forecast.infeasibility_ids);
 
 %% 2. Development Dataset Preparation
 if exist(cfg.output.dataset_manifest, 'file') ~= 2
@@ -80,10 +85,6 @@ development = local_load_role(cfg, manifest.datasets, "development", exo_mode);
 num_exo     = development(1).num_exo;
 
 %% 3. Candidate Grid
-% Complexity counts estimated coefficients: AR p; ARX na + r*nb, where the
-% input delay nk is not a coefficient; state space n*(2 + r) for an
-% innovations-form model with D = 0 (A, B, and K in observability-canonical
-% form). Ties are broken by the largest lag, then by WIS, then by grid order.
 switch model_type
     case "AR"
         candidate_grid = (1:cfg.forecast.max_ar_order)';
@@ -136,7 +137,6 @@ development_artifact.exo_mode                  = exo_mode;
 development_artifact.selection_id              = selection_id;
 development_artifact.preliminary_configuration = preliminary_configuration;
 development_artifact.snapshot                  = cfg.snapshot.selection;
-development_artifact.sirs_batch_size           = protocol.sirs_batch_size;
 development_artifact.created                   = created;
 
 save(paths.development, '-struct', 'development_artifact');
@@ -167,7 +167,7 @@ end
 
 transfer_forecasts = vertcat(transfer_cells{:});
 
-transfer_artifact = struct('stage', "transfer", 'model_type', model_type, 'exo_mode', exo_mode, 'configuration', preliminary_configuration, 'configuration_role', "preliminary", 'selection_id', selection_id, 'wis_alphas', cfg.forecast.wis_alphas, 'horizon', cfg.forecast.horizon, 'seed_policy', cfg.forecast.seed_policy, 'dataset_ids', [refinement.dataset_id]', 'forecasts', transfer_forecasts, 'snapshot', cfg.snapshot.forecast, 'sirs_batch_size', protocol.sirs_batch_size, 'created', created);
+transfer_artifact = struct('stage', "transfer", 'model_type', model_type, 'exo_mode', exo_mode, 'configuration', preliminary_configuration, 'configuration_role', "preliminary", 'selection_id', selection_id, 'wis_alphas', cfg.forecast.wis_alphas, 'horizon', cfg.forecast.horizon, 'seed_policy', cfg.forecast.seed_policy, 'dataset_ids', [refinement.dataset_id]', 'forecasts', transfer_forecasts, 'snapshot', cfg.snapshot.forecast, 'created', created);
 
 save(paths.transfer, '-struct', 'transfer_artifact');
 
@@ -207,7 +207,6 @@ refinement_artifact.preliminary_source        = "Stage 2 transfer forecasts (ide
 refinement_artifact.final_configuration       = final_configuration;
 refinement_artifact.comparison                = comparison;
 refinement_artifact.snapshot                  = cfg.snapshot.selection;
-refinement_artifact.sirs_batch_size           = protocol.sirs_batch_size;
 refinement_artifact.created                   = created;
 
 save(paths.refinement, '-struct', 'refinement_artifact');
@@ -222,7 +221,7 @@ if isnan(final_index)
 end
 
 [~, refinement_name, refinement_ext] = fileparts(paths.refinement);
-handover = struct('selected_configuration', final_configuration, 'snapshot', cfg.snapshot.selection, 'model_type', model_type, 'exo_mode', exo_mode, 'preliminary_configuration', preliminary_configuration, 'selection_stage', "refinement", 'selection_id', selection_id, 'source_artifact', refinement_name + refinement_ext, 'sirs_batch_size', protocol.sirs_batch_size, 'created', created);
+handover = struct('selected_configuration', final_configuration, 'snapshot', cfg.snapshot.selection, 'model_type', model_type, 'exo_mode', exo_mode, 'preliminary_configuration', preliminary_configuration, 'selection_stage', "refinement", 'selection_id', selection_id, 'source_artifact', refinement_name + refinement_ext, 'created', created);
 
 save(paths.handover, '-struct', 'handover');
 local_remove_superseded(paths.no_feasible);
@@ -343,7 +342,7 @@ for w = 1:num_windows
         if isempty(win.U_past)
             [ensemble, fit_info] = forecast_open(protocol.model_type, params, win.Rt_past, protocol.num_draws, H, window_seed);
         else
-            [ensemble, fit_info] = forecast_closed(protocol.model_type, params, win.Rt_past, win.U_past, win.sirs_state, size(win.U_past, 2), protocol.num_draws, H, protocol.exo_mode, stepper, window_seed, window_seed + 1000000, protocol.vary_epidemic_seed, protocol.sirs_batch_size);
+            [ensemble, fit_info] = forecast_closed(protocol.model_type, params, win.Rt_past, win.U_past, win.sirs_state, size(win.U_past, 2), protocol.num_draws, H, protocol.exo_mode, stepper, window_seed, window_seed + 1000000, protocol.vary_epidemic_seed);
         end
     catch ME
         if ~any(ME.identifier == protocol.infeasibility_ids)
@@ -479,7 +478,7 @@ local_remove_superseded(superseded);
 [ids, counts]  = local_infeasibility_counts(evidence.evaluation);
 [~, name, ext] = fileparts(paths.(failed_stage));
 
-record = struct('outcome', "no_feasible_candidate", 'failed_stage', failed_stage, 'not_applicable_stages', not_applicable, 'model_type', stage_artifact.model_type, 'exo_mode', stage_artifact.exo_mode, 'selection_id', stage_artifact.selection_id, 'source_artifact', name + ext, 'num_candidates', numel(evidence.feasible), 'infeasibility_ids', ids, 'infeasibility_counts', counts, 'snapshot', stage_artifact.snapshot, 'sirs_batch_size', stage_artifact.sirs_batch_size, 'created', stage_artifact.created);
+record = struct('outcome', "no_feasible_candidate", 'failed_stage', failed_stage, 'not_applicable_stages', not_applicable, 'model_type', stage_artifact.model_type, 'exo_mode', stage_artifact.exo_mode, 'selection_id', stage_artifact.selection_id, 'source_artifact', name + ext, 'num_candidates', numel(evidence.feasible), 'infeasibility_ids', ids, 'infeasibility_counts', counts, 'snapshot', stage_artifact.snapshot, 'created', stage_artifact.created);
 save(paths.no_feasible, '-struct', 'record');
 
 fprintf('Selection outcome: no feasible candidate in %s; not applicable: %s\n', failed_stage, strjoin(not_applicable, ', '));
