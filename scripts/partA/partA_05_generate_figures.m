@@ -18,7 +18,7 @@
 %            PLOT_DISTRIBUTION, APPLY_PANEL_STYLE.
 %
 % A. M. Kaahin 2026-06-01
-% Modified: 2026-12-04
+% Modified: 2026-12-08
 
 %% 1. Initialization
 clear; close all; clc;
@@ -122,8 +122,8 @@ else
         title(ax, sprintf('(%c) %s', 'a' + p - 1, strata_names(p)), 'Interpreter', 'tex', 'FontName', style.font_name, 'FontSize', style.axis_font_size, 'FontWeight', 'normal');
     end
 
-    xlabel(tl, "Time, {\it t} (days)", 'Interpreter', 'tex', 'FontName', style.font_name, 'FontSize', style.axis_font_size);
-    ylabel(tl, "Effective reproduction number, {\it R}_t", 'Interpreter', 'tex', 'FontName', style.font_name, 'FontSize', style.axis_font_size);
+    xlabel(tl, "Time, {\itt} (days)", 'Interpreter', 'tex', 'FontName', style.font_name, 'FontSize', style.axis_font_size);
+    ylabel(tl, "Effective reproduction number, {\itR}_t", 'Interpreter', 'tex', 'FontName', style.font_name, 'FontSize', style.axis_font_size);
     local_tile_legend(legend_handles(legend_found), kinds(legend_found), style);
 
     exportgraphics(fig, fullfile(figure_dir, 'partA_05_rt_scenarios.pdf'), 'ContentType', 'vector');
@@ -171,11 +171,11 @@ else
             [h, labels] = plot_series(ax, spec);
             [legend_handles, legend_labels] = local_merge_legend(legend_handles, legend_labels, h, labels);
 
-            title(ax, sprintf('(%c) %s (%s)', 'a' + p - 1, family_names(p), strrep(forecast.dataset_id, "_", "\_")), 'Interpreter', 'tex', 'FontName', style.font_name, 'FontSize', style.axis_font_size, 'FontWeight', 'normal');
+            title(ax, sprintf('(%c) %s', 'a' + p - 1, family_names(p)), 'Interpreter', 'tex', 'FontName', style.font_name, 'FontSize', style.axis_font_size, 'FontWeight', 'normal');
         end
 
-        xlabel(tl, "Time, {\it t} (days)", 'Interpreter', 'tex', 'FontName', style.font_name, 'FontSize', style.axis_font_size);
-        ylabel(tl, "Effective reproduction number, {\it R}_t", 'Interpreter', 'tex', 'FontName', style.font_name, 'FontSize', style.axis_font_size);
+        xlabel(tl, "Time, {\itt} (days)", 'Interpreter', 'tex', 'FontName', style.font_name, 'FontSize', style.axis_font_size);
+        ylabel(tl, "Effective reproduction number, {\itR}_t", 'Interpreter', 'tex', 'FontName', style.font_name, 'FontSize', style.axis_font_size);
         local_tile_legend(legend_handles, legend_labels, style);
 
         plot_name = sprintf('partA_05_forecast_comparison_%s_%s_%s.pdf', loaded.stage, loaded.model_type, loaded.exo_mode);
@@ -191,7 +191,6 @@ else
     fprintf('Drawing evaluation figures from partA_04 artifact...\n');
 
     summaries = evaluation.summaries;
-    note      = local_status_note(configuration_status, evaluation.is_complete);
 
     for s = 1:numel(stages)
         window_scores = evaluation.window_scores(evaluation.window_scores.Stage == stages(s) & evaluation.window_scores.Status == "ok", :);
@@ -200,12 +199,11 @@ else
             continue;
         end
 
-        num_zero          = nnz(window_scores.WindowWIS == 0);
-        window_scores     = window_scores(window_scores.WindowWIS > 0, :);
-        distribution_note = note;
+        num_zero      = nnz(window_scores.WindowWIS == 0);
+        window_scores = window_scores(window_scores.WindowWIS > 0, :);
 
         if num_zero > 0
-            distribution_note = strtrim(sprintf("%d origins with zero WIS (exact persistence) omitted from the log scale. %s", num_zero, note));
+            fprintf('The %s window-WIS distribution omits %d forecast origins with zero WIS from the log scale.\n', stages(s), num_zero);
         end
 
         [~, family_pos] = ismember(window_scores.Family, family_ids);
@@ -219,7 +217,6 @@ else
 
         [h, labels] = plot_distribution(ax, dist_spec);
         set(ax, 'YScale', 'log', 'YMinorGrid', 'off');
-        xlabel(ax, local_noted_label("Model / exogenous mode", distribution_note), 'Interpreter', 'tex', 'FontName', style.font_name, 'FontSize', style.axis_font_size);
         local_apply_legend(ax, h, labels, style, 2);
 
         exportgraphics(fig, fullfile(figure_dir, "partA_05_model_wis_distribution_" + stages(s) + ".pdf"), 'ContentType', 'vector');
@@ -230,11 +227,10 @@ else
         fig = figure('Visible', 'off', 'Units', 'centimeters', 'Position', [2, 2, 17.0, 9.0], 'Color', 'w');
         ax  = axes('Parent', fig);
 
-        spec = struct('series', local_grouped_line_series(horizon_summary, 'HorizonIdx', 'MeanWIS', style), 'style', struct('x_label', "Forecast horizon, {\it h} (days)", 'y_label', "Mean WIS (log scale)", 'grid', true, 'axis_font_size', style.axis_font_size, 'tick_font_size', style.tick_font_size, 'font_name', style.font_name));
+        spec = struct('series', local_grouped_line_series(horizon_summary, 'HorizonIdx', 'MeanWIS', style), 'style', struct('x_label', "Forecast horizon, {\ith} (days)", 'y_label', "Mean WIS (log scale)", 'grid', true, 'axis_font_size', style.axis_font_size, 'tick_font_size', style.tick_font_size, 'font_name', style.font_name));
 
         [h, labels] = plot_series(ax, spec);
         set(ax, 'YScale', 'log', 'YMinorGrid', 'off');
-        xlabel(ax, local_noted_label("Forecast horizon, {\it h} (days)", note), 'Interpreter', 'tex', 'FontName', style.font_name, 'FontSize', style.axis_font_size);
         local_apply_legend(ax, h, labels, style, 4);
 
         exportgraphics(fig, fullfile(figure_dir, "partA_05_mean_wis_by_horizon_" + stages(s) + ".pdf"), 'ContentType', 'vector');
@@ -257,7 +253,6 @@ else
         spec = struct('series', [local_grouped_line_series(interval_summary, 'NominalCoverage', 'MeanCoverage', style); reference], 'style', struct('x_label', "Nominal coverage", 'y_label', "Empirical coverage", 'x_limits', [0, 1], 'y_limits', [0, 1], 'grid', true, 'axis_font_size', style.axis_font_size, 'tick_font_size', style.tick_font_size, 'font_name', style.font_name));
 
         [h, labels] = plot_series(ax, spec);
-        xlabel(ax, local_noted_label("Nominal coverage", note), 'Interpreter', 'tex', 'FontName', style.font_name, 'FontSize', style.axis_font_size);
         local_apply_legend(ax, h, labels, style, 4);
 
         exportgraphics(fig, fullfile(figure_dir, "partA_05_coverage_summary_" + stages(s) + ".pdf"), 'ContentType', 'vector');
@@ -287,8 +282,8 @@ else
             title(ax, projection_groups(i), 'Interpreter', 'none', 'FontName', style.font_name, 'FontSize', style.axis_font_size, 'FontWeight', 'normal');
         end
 
-        xlabel(tl, local_noted_label("Forecast horizon, {\it h} (days)", note), 'Interpreter', 'tex', 'FontName', style.font_name, 'FontSize', style.axis_font_size);
-        ylabel(tl, "Mean absolute error in infected population, {\it I}(t)", 'Interpreter', 'tex', 'FontName', style.font_name, 'FontSize', style.axis_font_size);
+        xlabel(tl, "Forecast horizon, {\ith} (days)", 'Interpreter', 'tex', 'FontName', style.font_name, 'FontSize', style.axis_font_size);
+        ylabel(tl, "Mean absolute error of {\itI} (persons)", 'Interpreter', 'tex', 'FontName', style.font_name, 'FontSize', style.axis_font_size);
         local_tile_legend(h, labels, style);
 
         exportgraphics(fig, fullfile(figure_dir, 'partA_05_infected_projection_mae_by_horizon.pdf'), 'ContentType', 'vector');
@@ -333,13 +328,13 @@ else
             else
                 apply_panel_style(ax, panel_style);
                 set(ax, 'YTick', []);
-                text(ax, 0.5, 0.5, sprintf('No feasible candidate (0/%d)', height(group_candidates)), 'Units', 'normalized', 'HorizontalAlignment', 'center', 'FontName', style.font_name, 'FontSize', style.tick_font_size);
+                text(ax, 0.5, 0.5, ["No feasible"; sprintf("candidate (0/%d)", height(group_candidates))], 'Units', 'normalized', 'HorizontalAlignment', 'center', 'FontName', style.font_name, 'FontSize', style.tick_font_size);
             end
 
             title(ax, groups(i), 'Interpreter', 'none', 'FontName', style.font_name, 'FontSize', style.axis_font_size, 'FontWeight', 'normal');
         end
 
-        xlabel(tl, local_noted_label("Candidate complexity (estimated coefficients)", note), 'Interpreter', 'tex', 'FontName', style.font_name, 'FontSize', style.axis_font_size);
+        xlabel(tl, "Candidate complexity (estimated coefficients)", 'Interpreter', 'tex', 'FontName', style.font_name, 'FontSize', style.axis_font_size);
         ylabel(tl, "Global mean WIS (log scale)", 'Interpreter', 'tex', 'FontName', style.font_name, 'FontSize', style.axis_font_size);
 
         if ~isempty(legend_labels)
@@ -394,14 +389,13 @@ else
         end
 
         infeasible = evaluation.selection_summary(evaluation.selection_summary.SelectionStage == "refinement" & isnan(evaluation.selection_summary.PreliminaryWIS), :);
-        comparison_note = note;
 
         if ~isempty(infeasible)
-            comparison_note = strtrim(sprintf("Preliminary configuration infeasible on the refinement data (means over available origins): %s. %s", strjoin(local_configuration_label(infeasible.Model, infeasible.ExoMode), ", "), note));
+            fprintf('Preliminary configurations infeasible on the refinement data, shown as means over available origins: %s.\n', strjoin(local_configuration_label(infeasible.Model, infeasible.ExoMode), ", "));
         end
 
         set(ax, 'XTickLabel', groups, 'XTickLabelRotation', 30);
-        xlabel(tl, local_noted_label("Model / exogenous mode", comparison_note), 'Interpreter', 'tex', 'FontName', style.font_name, 'FontSize', style.axis_font_size);
+        xlabel(tl, "Model / exogenous mode", 'Interpreter', 'tex', 'FontName', style.font_name, 'FontSize', style.axis_font_size);
         ylabel(tl, "Mean WIS on the refinement data (log scale)", 'Interpreter', 'tex', 'FontName', style.font_name, 'FontSize', style.axis_font_size);
         local_tile_legend(legend_handles, legend_labels, style);
 
@@ -437,11 +431,10 @@ else
     fig = figure('Visible', 'off', 'Units', 'centimeters', 'Position', [2, 2, 17.0, 9.5], 'Color', 'w');
     ax  = axes('Parent', fig);
 
-    spec = struct('series', local_series_with_data(series), 'style', struct('x_label', "Model / exogenous mode", 'y_label', "Fraction",'x_limits', [0.5, numel(groups) + 0.5], 'y_limits', [0, 1.05], 'grid', true, 'axis_font_size', style.axis_font_size, 'tick_font_size', style.tick_font_size, 'font_name', style.font_name));
+    spec = struct('series', local_series_with_data(series), 'style', struct('x_label', "Model / exogenous mode", 'y_label', "Fraction", 'x_limits', [0.5, numel(groups) + 0.5], 'y_limits', [0, 1.05], 'grid', true, 'axis_font_size', style.axis_font_size, 'tick_font_size', style.tick_font_size, 'font_name', style.font_name));
 
     [h, labels] = plot_series(ax, spec);
     set(ax, 'XTick', 1:numel(groups), 'XTickLabel', groups, 'XTickLabelRotation', 30);
-    xlabel(ax, local_noted_label("Model / exogenous mode", note), 'Interpreter', 'tex', 'FontName', style.font_name, 'FontSize', style.axis_font_size);
     local_apply_legend(ax, h, labels, style, 2);
 
     exportgraphics(fig, fullfile(figure_dir, 'partA_05_feasibility_summary.pdf'), 'ContentType', 'vector');
@@ -566,7 +559,7 @@ end
 
 function labels = local_configuration_label(models, exo_modes)
 %LOCAL_CONFIGURATION_LABEL Model/input label; the persistence reference carries no input mode.
-labels = models + " / " + exo_modes;
+labels = models + "/" + exo_modes;
 labels(models == "Persistence") = "Persistence";
 end
 
@@ -605,7 +598,7 @@ series(2).line_style  = "--";
 series(2).line_width  = style.line_width;
 series(2).marker      = "s";
 series(2).marker_size = style.marker_size;
-series(2).label       = "Persistence-{\it R}_t projection";
+series(2).label       = "Persistence-{\itR}_t projection";
 end
 
 function series = local_series_template()
@@ -675,25 +668,4 @@ lg.Box         = 'off';
 lg.Orientation = 'horizontal';
 lg.NumColumns  = min(numel(labels), 4);
 lg.Layout.Tile = 'north';
-end
-
-function note = local_status_note(configuration_status, is_complete)
-%LOCAL_STATUS_NOTE Figure note on infeasible configurations and incomplete evaluation.
-unsuccessful = configuration_status.SelectionOutcome == "no_feasible_candidate";
-note = "";
-
-if ~is_complete || any(unsuccessful)
-    note = sprintf("Evaluated configurations: selection %d/%d, transfer %d/%d, assessment %d/%d.", nnz(configuration_status.SelectionOutcome ~= "not_executed"), height(configuration_status), nnz(configuration_status.Transfer == "completed"), height(configuration_status), nnz(configuration_status.Assessment == "completed"), height(configuration_status));
-end
-
-if any(unsuccessful)
-    note = note + " No feasible candidate: " + strjoin(local_configuration_label(configuration_status.Model(unsuccessful), configuration_status.ExoMode(unsuccessful)) + " (" + configuration_status.FailedStage(unsuccessful) + ")", ", ") + ".";
-end
-end
-
-function label = local_noted_label(label, note)
-%LOCAL_NOTED_LABEL Append a note as a small second line of an axis label.
-if strlength(note) > 0
-    label = [label; "\fontsize{7}" + note];
-end
 end

@@ -15,7 +15,7 @@
 %            PLOT_DISTRIBUTION, APPLY_PANEL_STYLE.
 %
 % A. M. Kaahin 2026-07-18
-% Modified: 2026-12-04
+% Modified: 2026-12-08
 
 %% 1. Initialization
 clear; close all; clc;
@@ -93,7 +93,6 @@ scenarios = cfg.scenarios;
 n_rows    = numel(vis.trajectory_cases);
 n_cols    = numel(scenarios);
 [method_labels, method_colors] = local_method_style(cfg.partB.method_ids);
-method_labels = method_labels + " forecast";
 
 fig = figure('Visible', 'off', 'Units', 'centimeters', 'Position', [2, 2, 17.5, 4.6 * n_rows + 1.5], 'Color', 'w');
 tl  = tiledlayout(fig, n_rows, n_cols, 'Padding', 'compact', 'TileSpacing', 'compact');
@@ -109,7 +108,13 @@ for r = 1:n_rows
         dataset_id    = case_id + "_" + scenarios(c).id + "_" + vis.trajectory_replicate;
         dataset_path  = fullfile(cfg.partB.output.data_dir, "partB_01_dataset_" + dataset_id + ".mat");
         forecast_path = fullfile(cfg.partB.output.forecast_dir, "partB_02_forecast_" + dataset_id + ".mat");
-        title(ax, case_def.case_name + " | " + scenarios(c).id, 'FontName', style.font_name, 'FontSize', style.panel_font_size, 'FontWeight', 'normal', 'Interpreter', 'tex');
+
+        if r == 1
+            title(ax, scenarios(c).name, 'FontName', style.font_name, 'FontSize', style.panel_font_size, 'FontWeight', 'normal', 'Interpreter', 'tex');
+        end
+        if c == 1
+            ylabel(ax, case_def.case_name, 'FontName', style.font_name, 'FontSize', style.panel_font_size, 'FontWeight', 'bold', 'Interpreter', 'tex');
+        end
 
         if exist(dataset_path, 'file') ~= 2 || exist(forecast_path, 'file') ~= 2
             text(ax, 0.5, 0.5, 'Dataset unavailable', 'Units', 'normalized', 'HorizontalAlignment', 'center', 'FontName', style.font_name, 'FontSize', style.tick_font_size);
@@ -150,16 +155,15 @@ for r = 1:n_rows
         for k = 1:numel(available_methods)
             m = available_methods(k);
             s = local_series_template();
-            s.x = dataset.tspan(future); s.y = [win.X_hat_T(2); win.I_pred(:, m)]; s.color = method_colors(m, :); s.line_width = style.line_width; s.label = method_labels(m);
+            s.x = dataset.tspan(future); s.y = [win.X_hat_T(2); win.I_pred(:, m)]; s.color = method_colors(m, :); s.line_width = style.line_width; s.label = method_labels(m) + " forecast";
             series(2 + k) = s;
         end
 
-        [h, labels] = plot_series(ax, struct('series', series, 'style', struct('x_label', "Day", 'y_label', "Infectious population", 'grid', true, 'font_name', style.font_name, 'axis_font_size', style.axis_font_size, 'tick_font_size', style.tick_font_size)));
+        [h, labels] = plot_series(ax, struct('series', series, 'style', struct('grid', true, 'font_name', style.font_name, 'axis_font_size', style.axis_font_size, 'tick_font_size', style.tick_font_size)));
         xline(ax, dataset.tspan(iT), ':', 'Color', [0.3, 0.3, 0.3], 'HandleVisibility', 'off');
 
         if ~isempty(unavailable_methods)
-            unavailable = forecast.method_ids(unavailable_methods) + ": " + strrep(win.status(unavailable_methods), "_", " ");
-            text(ax, 0.02, 0.04, strjoin(unavailable, newline), 'Units', 'normalized', 'VerticalAlignment', 'bottom', 'FontName', style.font_name, 'FontSize', style.tick_font_size - 1, 'Color', style.unavailable_color, 'Interpreter', 'none');
+            text(ax, 0.03, 0.04, "No forecast: " + strjoin(method_labels(unavailable_methods), ", "), 'Units', 'normalized', 'VerticalAlignment', 'bottom', 'FontName', style.font_name, 'FontSize', style.tick_font_size - 1, 'Color', style.unavailable_color, 'Interpreter', 'none');
         end
 
         if numel(labels) > numel(legend_labels)
@@ -173,6 +177,8 @@ if ~isempty(legend_handles)
     lg = legend(legend_handles, legend_labels, 'Interpreter', 'tex', 'FontName', style.font_name, 'FontSize', style.legend_font_size, 'Box', 'off', 'Orientation', 'horizontal', 'NumColumns', 3);
     lg.Layout.Tile = 'north';
 end
+xlabel(tl, "Time, {\itt} (days)", 'Interpreter', 'tex', 'FontName', style.font_name, 'FontSize', style.axis_font_size);
+ylabel(tl, "Infectious population, {\itI} (persons)", 'Interpreter', 'tex', 'FontName', style.font_name, 'FontSize', style.axis_font_size);
 
 exportgraphics(fig, fullfile(figure_dir, 'partB_04_infectious_trajectories.pdf'), 'ContentType', 'vector');
 close(fig);
@@ -200,12 +206,12 @@ for i = 1:numel(case_ids)
         series(m) = s;
     end
 
-    [h, ~] = plot_series(ax, struct('series', series, 'style', struct('x_label', "Forecast horizon {\ith} (days)", 'y_label', "MAE of {\itI} (persons)", 'grid', true, 'font_name', style.font_name, 'axis_font_size', style.axis_font_size, 'tick_font_size', style.tick_font_size)));
+    [h, ~] = plot_series(ax, struct('series', series, 'style', struct('grid', true, 'font_name', style.font_name, 'axis_font_size', style.axis_font_size, 'tick_font_size', style.tick_font_size)));
     ylim(ax, [0, Inf]);
     title(ax, case_labels(i), 'FontName', style.font_name, 'FontSize', style.panel_font_size, 'FontWeight', 'normal', 'Interpreter', 'tex');
 
     if ~complete
-        text(ax, 0.5, 0.5, 'Withheld: incomplete scenario coverage', 'Units', 'normalized', 'HorizontalAlignment', 'center', 'FontName', style.font_name, 'FontSize', style.tick_font_size, 'Color', style.unavailable_color);
+        text(ax, 0.5, 0.5, ["Withheld:"; "incomplete scenario coverage"], 'Units', 'normalized', 'HorizontalAlignment', 'center', 'FontName', style.font_name, 'FontSize', style.tick_font_size, 'Color', style.unavailable_color);
     elseif isempty(legend_handles)
         legend_handles = h;
     end
@@ -216,6 +222,8 @@ if ~isempty(legend_handles)
     lg.Layout.Tile = 'north';
 end
 title(tl, set_def.set_name, 'FontName', style.font_name, 'FontSize', style.panel_font_size, 'FontWeight', 'normal');
+xlabel(tl, "Forecast horizon, {\ith} (days)", 'Interpreter', 'tex', 'FontName', style.font_name, 'FontSize', style.axis_font_size);
+ylabel(tl, "MAE of {\itI} (persons)", 'Interpreter', 'tex', 'FontName', style.font_name, 'FontSize', style.axis_font_size);
 
 exportgraphics(fig, output_path, 'ContentType', 'vector');
 close(fig);
@@ -228,6 +236,8 @@ tl  = tiledlayout(fig, numel(matched_sets), 2, 'Padding', 'compact', 'TileSpacin
 metrics = ["MAE", "RMSE"];
 y_labels = ["MAE of {\itI} (persons)", "RMSE of {\itI} (persons)"];
 panel = 0;
+legend_handles = [];
+legend_labels  = strings(0, 1);
 
 for r = 1:numel(matched_sets)
     set_def = matched_sets(r);
@@ -245,11 +255,17 @@ for r = 1:numel(matched_sets)
             ylim(ax, [0, 1.15 * max(matrix(isfinite(matrix)))]);
         end
         local_mark_incomplete(ax, h, complete_matrix, style);
-        local_apply_legend(ax, h, method_labels, style, numel(set_def.method_ids));
-        title(ax, set_def.set_name, 'FontName', style.font_name, 'FontSize', style.panel_font_size, 'FontWeight', 'normal', 'Interpreter', 'tex');
-        local_panel_label(ax, "(" + char('a' + panel - 1) + ")", style);
+        title(ax, "(" + char('a' + panel - 1) + ") " + set_def.set_name, 'FontName', style.font_name, 'FontSize', style.panel_font_size, 'FontWeight', 'normal', 'Interpreter', 'tex');
+    end
+
+    if numel(method_labels) > numel(legend_labels)
+        legend_handles = h;
+        legend_labels  = method_labels;
     end
 end
+
+lg = legend(legend_handles, legend_labels, 'Interpreter', 'tex', 'FontName', style.font_name, 'FontSize', style.legend_font_size, 'Box', 'off', 'Orientation', 'horizontal');
+lg.Layout.Tile = 'north';
 
 exportgraphics(fig, fullfile(figure_dir, 'partB_04_condition_comparison.pdf'), 'ContentType', 'vector');
 close(fig);
@@ -276,12 +292,13 @@ for p = 1:num_panels
         x_labels(rows.Case == case_ids(i)) = case_labels(i);
     end
 
-    plot_distribution(ax, struct('x', categorical(x_labels, case_labels(present)), 'y', rows.DeltaMAE, 'group', [], 'style', struct('y_label', "{\Delta}MAE (persons)", 'grid', true, 'font_name', style.font_name, 'axis_font_size', style.axis_font_size, 'tick_font_size', style.tick_font_size)));
+    plot_distribution(ax, struct('x', categorical(x_labels, case_labels(present)), 'y', rows.DeltaMAE, 'group', [], 'style', struct('grid', true, 'font_name', style.font_name, 'axis_font_size', style.axis_font_size, 'tick_font_size', style.tick_font_size)));
     yline(ax, 0, '--', 'Color', [0, 0, 0], 'LineWidth', 1.0, 'HandleVisibility', 'off');
+    ax.XGrid = 'off';
     if num_panels > 1
         ax.XTickLabelRotation = 35;
     end
-    title(ax, "{\Delta}MAE = MAE_{" + reference_label + "} - MAE_{" + candidate_label + "}", 'FontName', style.font_name, 'FontSize', style.panel_font_size, 'FontWeight', 'normal', 'Interpreter', 'tex');
+    title(ax, "{\Delta}MAE = MAE_{" + reference_label + "} " + char(8722) + " MAE_{" + candidate_label + "}", 'FontName', style.font_name, 'FontSize', style.panel_font_size, 'FontWeight', 'normal', 'Interpreter', 'tex');
 
     drawnow;
     y_limits = ylim(ax);
@@ -289,12 +306,13 @@ for p = 1:num_panels
     ylim(ax, y_limits);
     present_ids = case_ids(present);
     for i = 1:numel(present_ids)
-        row   = condition_rows(condition_rows.Case == present_ids(i), :);
-        n     = sum(rows.Case == present_ids(i));
-        share = mean(rows.CandidateBetter(rows.Case == present_ids(i)));
-        text(ax, i, y_limits(2), [sprintf('{\\itn} = %d', n), sprintf('%s better: %.0f%%', candidate_label, 100 * share) + string(local_incomplete_tag(row.Complete))], 'HorizontalAlignment', 'center', 'VerticalAlignment', 'top', 'FontName', style.font_name, 'FontSize', style.tick_font_size - 1, 'Interpreter', 'tex');
+        row       = condition_rows(condition_rows.Case == present_ids(i), :);
+        box_label = [sprintf("{\\itn} = %d", sum(rows.Case == present_ids(i))); sprintf("%.0f%%", 100 * mean(rows.CandidateBetter(rows.Case == present_ids(i))))];
+        if ~row.Complete
+            box_label(end + 1) = "(incomplete)";
+        end
+        text(ax, i, y_limits(2) - 0.03 * diff(y_limits), box_label, 'HorizontalAlignment', 'center', 'VerticalAlignment', 'top', 'FontName', style.font_name, 'FontSize', style.tick_font_size - 1, 'Interpreter', 'tex');
     end
-    text(ax, 0.01, 0.02, sprintf('Positive values: %s more accurate than %s', candidate_label, reference_label), 'Units', 'normalized', 'VerticalAlignment', 'bottom', 'FontName', style.font_name, 'FontSize', style.tick_font_size - 1);
 end
 
 set_name = "Primary matched set";
@@ -302,18 +320,10 @@ if set_id == "extended"
     set_name = "Extended matched set";
 end
 title(tl, set_name, 'FontName', style.font_name, 'FontSize', style.panel_font_size, 'FontWeight', 'normal');
+ylabel(tl, "{\Delta}MAE (persons)", 'Interpreter', 'tex', 'FontName', style.font_name, 'FontSize', style.axis_font_size);
 
 exportgraphics(fig, output_path, 'ContentType', 'vector');
 close(fig);
-end
-
-function tag = local_incomplete_tag(complete)
-%LOCAL_INCOMPLETE_TAG Annotation suffix for conditions with incomplete scenario coverage.
-if complete
-    tag = "";
-else
-    tag = " (incomplete)";
-end
 end
 
 function local_figure_support(support_condition, case_ids, case_labels, method_ids, matched_sets, style, figure_dir)
@@ -344,10 +354,10 @@ for m = 1:numel(method_ids)
         b(j).EdgeColor = 'none';
     end
     for i = 1:numel(case_ids)
-        text(ax, i, 1.02, sprintf('{\\itN} = %d', intended(i)), 'HorizontalAlignment', 'center', 'VerticalAlignment', 'bottom', 'FontName', style.font_name, 'FontSize', style.tick_font_size - 1, 'Interpreter', 'tex');
+        text(ax, i, 1.02, sprintf('%d', intended(i)), 'HorizontalAlignment', 'center', 'VerticalAlignment', 'bottom', 'FontName', style.font_name, 'FontSize', style.tick_font_size - 1, 'Interpreter', 'tex');
     end
 
-    local_style_bar_axis(ax, (1:numel(case_ids))', case_labels, "Share of intended forecast windows", style);
+    local_style_bar_axis(ax, (1:numel(case_ids))', case_labels, "", style);
     ax.XTickLabelRotation = 35;
     ylim(ax, [0, 1.12]);
     title(ax, method_labels(m), 'FontName', style.font_name, 'FontSize', style.panel_font_size, 'FontWeight', 'normal', 'Interpreter', 'tex');
@@ -368,16 +378,18 @@ end
 
 ax = nexttile(tl);
 b  = bar(ax, (1:numel(case_ids))', matched_shares);
-set_colors = [0.350, 0.350, 0.350; 0.700, 0.700, 0.700];
+set_colors = [0.000, 0.447, 0.698; 0.337, 0.706, 0.914];
 for k = 1:numel(b)
     b(k).FaceColor = set_colors(k, :);
     b(k).EdgeColor = 'none';
 end
-local_style_bar_axis(ax, (1:numel(case_ids))', case_labels, "Share of intended forecast windows", style);
+local_style_bar_axis(ax, (1:numel(case_ids))', case_labels, "", style);
 ax.XTickLabelRotation = 35;
 ylim(ax, [0, 1.12]);
 title(ax, "Matched sets", 'FontName', style.font_name, 'FontSize', style.panel_font_size, 'FontWeight', 'normal', 'Interpreter', 'tex');
-local_apply_legend(ax, b, [matched_sets.set_name], style, 1);
+lg = legend(ax, b, [matched_sets.set_name], 'Interpreter', 'tex', 'FontName', style.font_name, 'FontSize', style.legend_font_size, 'Box', 'off');
+lg.Layout.Tile = numel(method_ids) + 2;
+ylabel(tl, "Share of intended forecast windows", 'Interpreter', 'tex', 'FontName', style.font_name, 'FontSize', style.axis_font_size);
 
 exportgraphics(fig, fullfile(figure_dir, 'partB_04_execution_support.pdf'), 'ContentType', 'vector');
 close(fig);
@@ -461,21 +473,4 @@ style.line_width        = 1.2;
 style.truth_line_width  = 1.3;
 style.marker_size       = 3.5;
 style.unavailable_color = [0.835, 0.369, 0.000];
-end
-
-function local_apply_legend(ax, handles, labels, style, num_columns)
-%LOCAL_APPLY_LEGEND Attach a horizontal legend above an axes.
-lg = legend(ax, handles, labels);
-lg.Interpreter = 'tex';
-lg.FontName    = style.font_name;
-lg.FontSize    = style.legend_font_size;
-lg.Box         = 'off';
-lg.Location    = 'northoutside';
-lg.Orientation = 'horizontal';
-lg.NumColumns  = num_columns;
-end
-
-function local_panel_label(ax, label_text, style)
-%LOCAL_PANEL_LABEL Place a bold panel label in the top-left corner.
-text(ax, 0.04, 0.94, label_text, 'Units', 'normalized', 'FontName', style.font_name, 'FontSize', style.panel_font_size, 'FontWeight', 'bold', 'Interpreter', 'tex', 'HorizontalAlignment', 'left', 'VerticalAlignment', 'top');
 end
