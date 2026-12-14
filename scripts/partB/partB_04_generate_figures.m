@@ -15,7 +15,7 @@
 %            PLOT_DISTRIBUTION, APPLY_PANEL_STYLE.
 %
 % A. M. Kaahin 2026-07-18
-% Modified: 2026-12-08
+% Modified: 2026-12-14
 
 %% 1. Initialization
 clear; close all; clc;
@@ -42,7 +42,7 @@ local_require_current_selection(evaluation.selection, pb);
 summaries = evaluation.summaries;
 
 case_ids    = [pb.robustness_cases.case_id]';
-case_labels = [pb.robustness_cases.case_name]';
+case_labels = local_case_labels(pb.robustness_cases);
 
 primary  = pb.matched_sets([pb.matched_sets.set_id] == "primary");
 extended = pb.matched_sets([pb.matched_sets.set_id] == "extended");
@@ -113,7 +113,7 @@ for r = 1:n_rows
             title(ax, scenarios(c).name, 'FontName', style.font_name, 'FontSize', style.panel_font_size, 'FontWeight', 'normal', 'Interpreter', 'tex');
         end
         if c == 1
-            ylabel(ax, case_def.case_name, 'FontName', style.font_name, 'FontSize', style.panel_font_size, 'FontWeight', 'bold', 'Interpreter', 'tex');
+            ylabel(ax, local_case_labels(case_def), 'FontName', style.font_name, 'FontSize', style.panel_font_size, 'FontWeight', 'bold', 'Interpreter', 'tex');
         end
 
         if exist(dataset_path, 'file') ~= 2 || exist(forecast_path, 'file') ~= 2
@@ -393,6 +393,12 @@ ylabel(tl, "Share of intended forecast windows", 'Interpreter', 'tex', 'FontName
 
 exportgraphics(fig, fullfile(figure_dir, 'partB_04_execution_support.pdf'), 'ContentType', 'vector');
 close(fig);
+end
+
+function labels = local_case_labels(robustness_cases)
+%LOCAL_CASE_LABELS Display labels (C-by-1) for the robustness cases.
+labels = [robustness_cases.case_name]';
+labels([robustness_cases.case_id]' == "clean_baseline") = "Baseline";
 end
 
 function [labels, colors] = local_method_style(method_ids)
