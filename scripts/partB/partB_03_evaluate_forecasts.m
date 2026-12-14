@@ -10,7 +10,7 @@
 %
 %   Workflow:
 %       1. Initialize evaluation paths and configuration.
-%       2. Load and validate the statuses and their Part A selections.
+%       2. Load the generation and forecast statuses.
 %       3. Score every saved forecast artifact.
 %       4. Build support, accuracy, paired, and degradation summaries.
 %       5. Save the evaluation artifact.
@@ -20,7 +20,7 @@
 %            PARTB_04_GENERATE_FIGURES, COMPUTE_POINT_ERROR.
 %
 % A. M. Kaahin 2026-07-18
-% Modified: 2026-12-04
+% Modified: 2026-12-14
 
 %% 1. Initialization
 clear; close all; clc;
@@ -32,30 +32,19 @@ pb             = cfg.partB;
 forecast_dir   = pb.output.forecast_dir;
 evaluation_dir = pb.output.evaluation_dir;
 table_dir      = pb.output.table_dir;
-snapshot       = pb.snapshot;
 method_ids     = pb.method_ids;
 matched_sets   = pb.matched_sets;
 matched_names  = cellstr("Matched_" + [matched_sets.set_id]);
-num_origins    = numel(cfg.forecast.min_window:cfg.forecast.step_size:(cfg.time.T_end - cfg.forecast.horizon));
+origin_days    = cfg.forecast.min_window:cfg.forecast.step_size:(cfg.time.T_end - cfg.forecast.horizon);
 
-if ~exist(evaluation_dir, 'dir'), mkdir(evaluation_dir); end
-if ~exist(table_dir, 'dir'), mkdir(table_dir); end
-
-%% 2. Load and Validate Statuses
-generation = load(fullfile(pb.output.data_dir, 'partB_01_generation_status.mat'));
-local_require_snapshot(generation.snapshot, snapshot, 'Generation status');
+%% 2. Generation and Forecast Statuses
+generation = load(fullfile(pb.output.data_dir, 'partB_01_generation_status.mat'), 'generation_status', 'run_completed');
 
 if ~generation.run_completed
     error('PARTB_03:GenerationIncomplete', 'Part B dataset generation did not complete (run_completed is false).');
 end
 
-status_path = fullfile(forecast_dir, 'partB_02_forecast_status.mat');
-if ~exist(status_path, 'file')
-    error('PARTB_03:MissingForecastStatus', 'Missing Part B forecast status: %s. Run partB_02 first.', status_path);
-end
-
-status = load(status_path);
-local_require_snapshot(status.snapshot, snapshot, 'Forecast status');
+status = load(fullfile(forecast_dir, 'partB_02_forecast_status.mat'));
 
 if ~status.run_completed
     error('PARTB_03:ForecastIncomplete', 'Part B forecasting did not complete (run_completed is false).');
@@ -63,10 +52,12 @@ end
 
 forecast_status = status.forecast_status;
 selection       = status.selection;
-local_require_current_selection(selection, pb);
+snapshot        = status.snapshot;
+snapshot.matched_sets       = matched_sets;
+snapshot.paired_comparisons = pb.paired_comparisons;
 
 %% 3. Score Saved Forecast Artifacts
-[window_scores, horizon_scores] = local_score_all(forecast_status, forecast_dir, snapshot, selection, method_ids, matched_sets);
+[window_scores, horizon_scores] = local_score_all(forecast_status, forecast_dir, method_ids, matched_sets, origin_days, cfg.forecast.horizon);
 fprintf('Scored %d window-method rows.\n', height(window_scores));
 for k = 1:numel(matched_sets)
     fprintf('  %s: %d matched windows.\n', matched_sets(k).set_name, sum(window_scores.(matched_names{k})) / numel(method_ids));
@@ -77,7 +68,7 @@ matched_horizon = local_matched_rows(horizon_scores, matched_sets);
 
 %% 4. Summaries
 summaries = struct();
-summaries.support_summary    = local_support_summary(window_scores, forecast_status, method_ids, matched_sets, num_origins);
+summaries.support_summary    = local_support_summary(window_scores, forecast_status, method_ids, matched_sets, numel(origin_days));
 support_counts               = [{'IntendedWindows', 'Ok'}, matched_names, {'EstimationUnavailable', 'InsufficientHistory', 'DomainFailure', 'ForecastFailure', 'DatasetUnavailable'}]';
 summaries.support_condition  = local_aggregate(summaries.support_summary, {'Case', 'Method'}, [support_counts, repmat({@sum}, numel(support_counts), 1), support_counts]);
 summaries.estimation_summary = local_estimation_summary(generation.generation_status);
@@ -114,44 +105,17 @@ local_write_table(table_dir, 'partB_03_degradation_summary.csv', summaries.degra
 fprintf('=== Part B Forecast Evaluation Complete ===\n\n');
 
 %% 7. Local Functions
-function local_require_snapshot(found, expected, label)
-%LOCAL_REQUIRE_SNAPSHOT Reject an input produced under a different Part B configuration.
-if ~isequal(found, expected)
-    error('PARTB_03:IncompatibleArtifact', '%s was produced under a different Part B configuration. Rerun with ./run_partB_pipeline.sh --fresh.', label);
-end
-end
-
-function local_require_current_selection(selection, pb)
-%LOCAL_REQUIRE_CURRENT_SELECTION Reject forecasts of a Part A selection that is no longer current.
-recorded   = [selection.ar, selection.arx];
-references = [pb.ar, pb.arx];
-
-for k = 1:numel(recorded)
-    is_current = isfile(references(k).selection_artifact);
-
-    if is_current
-        handover   = load(references(k).selection_artifact);
-        is_current = isequal(handover.selection_id, recorded(k).selection_id) && isequal(handover.selected_configuration, recorded(k).selected_configuration);
-    end
-
-    if ~is_current
-        error('PARTB_03:SupersededSelection', 'The Part B forecasts use the %s/%s selection %s, which is not the current Part A selection in %s. Rerun partB_02 and the later stages.', recorded(k).model_type, recorded(k).exo_mode, recorded(k).selection_id, references(k).selection_artifact);
-    end
-end
-end
-
-function [window_scores, horizon_scores] = local_score_all(forecast_status, forecast_dir, snapshot, selection, method_ids, matched_sets)
+function [window_scores, horizon_scores] = local_score_all(forecast_status, forecast_dir, method_ids, matched_sets, origin_days, horizon)
 %LOCAL_SCORE_ALL Window- and horizon-level infectious-population errors for every saved artifact.
 saved = forecast_status([forecast_status.status] == "saved");
 window_parts  = cell(numel(saved), 1);
 horizon_parts = cell(numel(saved), 1);
 
 for i = 1:numel(saved)
-    artifact = load(fullfile(forecast_dir, saved(i).output_filename));
-    local_require_snapshot(artifact.snapshot, snapshot, saved(i).output_filename);
-
-    if ~isequal(artifact.selection, selection)
-        error('PARTB_03:InconsistentSelection', '%s was generated from other Part A selections than the forecast status records. Rerun partB_02.', saved(i).output_filename);
+    artifact = load(fullfile(forecast_dir, saved(i).output_filename), 'case_id', 'scenario_id', 'replicate_id', 'method_ids', 'windows');
+    if ~isequal(artifact.method_ids, method_ids) || ~isequal([artifact.windows.window_day], origin_days) || ...
+            any(arrayfun(@(win) numel(win.truth_I) ~= horizon, artifact.windows))
+        error('PARTB_03:ForecastGridMismatch', 'Forecast methods, origins, or horizons differ from the evaluation design in %s.', saved(i).output_filename);
     end
 
     [window_parts{i}, horizon_parts{i}] = local_score_artifact(artifact, method_ids, matched_sets);

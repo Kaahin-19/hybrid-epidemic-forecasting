@@ -18,7 +18,7 @@
 %            PLOT_DISTRIBUTION, APPLY_PANEL_STYLE.
 %
 % A. M. Kaahin 2026-06-01
-% Modified: 2026-12-08
+% Modified: 2026-12-14
 
 %% 1. Initialization
 clear; close all; clc;
@@ -30,8 +30,6 @@ cfg = partA_config();
 forecast_dir   = cfg.output.forecast_dir;
 evaluation_dir = cfg.output.score_dir;
 figure_dir     = cfg.output.fig_dir;
-
-if ~exist(figure_dir, 'dir'), mkdir(figure_dir); end
 
 style     = local_style();
 rt_bounds = cfg.Rt.bounds;

@@ -18,7 +18,7 @@
 %            PLOT_DISTRIBUTION.
 %
 % A. M. Kaahin 2026-08-06
-% Modified: 2026-10-13
+% Modified: 2026-12-14
 
 %% 1. Initialization
 clear; close all; clc;
@@ -26,10 +26,6 @@ clear; close all; clc;
 fprintf('=== Part C Thesis Figure Generation ===\n');
 
 cfg = partC_config();
-
-if ~exist(cfg.output.figure_dir, 'dir')
-    mkdir(cfg.output.figure_dir);
-end
 
 canonical_names = [
     "partC_05_data_overview.pdf"
@@ -46,9 +42,9 @@ canonical_paths = fullfile(cfg.output.figure_dir, canonical_names);
 style = local_style();
 
 %% 2. Source Artifacts
-prepared = local_load_prepared_artifact(cfg);
+prepared = load(cfg.output.prepared_artifact_path, 'dates', 'incidence_observed', 'Rt_estimated', 'S_proxy', 'I_fraction_proxy', 'R_proxy');
 artifacts = local_load_forecast_artifacts(cfg);
-evaluation = local_load_evaluation_artifact(cfg);
+evaluation = load(fullfile(cfg.output.evaluation_dir, "partC_04_evaluation_results.mat"), 'origin_scores', 'summaries', 'pairwise_comparisons', 'online_equivalence');
 
 fprintf('Prepared, forecast, and evaluation artifacts loaded.\n');
 
@@ -91,19 +87,6 @@ end
 fprintf('=== Part C Thesis Figure Generation Complete ===\n\n');
 
 %% 5. Local Functions
-function prepared = local_load_prepared_artifact(cfg)
-%LOCAL_LOAD_PREPARED_ARTIFACT Load the Script 1 prepared data.
-
-artifact_path = cfg.output.prepared_artifact_path;
-
-if ~isfile(artifact_path)
-    error('PARTC_05:MissingPreparedArtifact', 'Missing prepared Part C artifact: %s. Run Part C Script 1 first.', artifact_path);
-end
-
-prepared = load(artifact_path, 'dates', 'incidence_observed', 'Rt_estimated', 'S_proxy', 'I_fraction_proxy', 'R_proxy');
-
-end
-
 function artifacts = local_load_forecast_artifacts(cfg)
 %LOCAL_LOAD_FORECAST_ARTIFACTS Load the six Script 3 forecast artifacts.
 
@@ -111,27 +94,8 @@ artifact_paths = cfg.evaluation.expected_forecast_artifact_paths;
 artifacts = cell(numel(artifact_paths), 1);
 
 for artifact_index = 1:numel(artifact_paths)
-    artifact_path = artifact_paths(artifact_index);
-
-    if ~isfile(artifact_path)
-        error('PARTC_05:MissingForecastArtifact', 'Missing required forecast artifact: %s. Run Part C Script 3 first.', artifact_path);
-    end
-
-    artifacts{artifact_index} = load(artifact_path, 'model_type', 'exo_mode', 'strategy', 'forecast_configuration', 'wis_alphas', 'results');
+    artifacts{artifact_index} = load(artifact_paths(artifact_index), 'model_type', 'exo_mode', 'strategy', 'forecast_configuration', 'wis_alphas', 'results');
 end
-
-end
-
-function evaluation = local_load_evaluation_artifact(cfg)
-%LOCAL_LOAD_EVALUATION_ARTIFACT Load the Script 4 evaluation artifact.
-
-artifact_path = fullfile(cfg.output.evaluation_dir, "partC_04_evaluation_results.mat");
-
-if ~isfile(artifact_path)
-    error('PARTC_05:MissingEvaluationArtifact', 'Missing evaluation artifact: %s. Run Part C Script 4 first.', artifact_path);
-end
-
-evaluation = load(artifact_path, 'origin_scores', 'summaries', 'pairwise_comparisons', 'online_equivalence');
 
 end
 

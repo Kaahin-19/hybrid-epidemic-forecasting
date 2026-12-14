@@ -31,18 +31,17 @@ Description:
        data, cross-scenario validation on A1-A4, and final refinement.
     3. For each selected valid Model/Exo combination, run the independent
        assessment forecasts of the final configuration.
-    4. Evaluate all accumulated compatible artifacts.
+    4. Evaluate the accumulated selection and forecast artifacts.
     5. Generate Part A thesis figures: comparative figures from all
-       accumulated compatible results, and configuration-specific
+       the accumulated results, and configuration-specific
        (representative forecast) figures for the selected combinations
        only. Configuration-specific figures of other combinations are
        kept as they are.
 
   Selection for every requested combination completes before any
   independent assessment starts. Artifacts of combinations from earlier
-  runs are kept and evaluated together with the new ones when they were
-  produced under the same configuration; incompatible artifacts stop the
-  evaluation stage.
+  runs are kept and evaluated with the new ones on a common dataset design,
+  forecast grid, and set of interval levels.
 
   When no candidate of a combination is feasible in preliminary
   identification or final refinement, its selection stage records a
@@ -58,8 +57,8 @@ Description:
   The folder contains the pipeline log, per-stage MATLAB logs, and a
   manifest file.
 
-  The terminal shows one compact row per stage. Long-running stages update
-  their progress in place while full MATLAB output remains in the stage logs.
+  The terminal reports stage starts and outcomes. Full MATLAB output is
+  recorded in the stage logs.
 
 Model Type Options:
   1 = AR
@@ -104,9 +103,8 @@ Options:
                   that already have a recorded selection outcome (a final
                   configuration handover or a no-feasible-candidate record)
                   and run the later stages from it; combinations without one
-                  are selected as usual. The assessment and evaluation stages
-                  check that the reused artifacts are consistent and match
-                  the current configuration. Cannot be combined with --fresh.
+                  are selected as usual. After changing the selection protocol,
+                  run model selection again. Cannot be combined with --fresh.
   --help, -h      Show this help message.
 EOF
 }
@@ -173,27 +171,6 @@ append_manifest() {
     "$details" >> "$MANIFEST_FILE"
 }
 
-sanitize_name() {
-  local value="$1"
-
-  value="${value// /_}"
-  value="${value//|/_}"
-  value="${value//[^A-Za-z0-9._-]/_}"
-
-  printf '%s' "$value"
-}
-
-create_partA_directories() {
-  mkdir -p \
-    "$REPO_ROOT/data/partA" \
-    "$REPO_ROOT/results/partA/model_selection" \
-    "$REPO_ROOT/results/partA/forecasts" \
-    "$REPO_ROOT/results/partA/evaluation" \
-    "$REPO_ROOT/results/partA/tables" \
-    "$REPO_ROOT/results/partA/figures" \
-    "$REPO_ROOT/results/partA/logs"
-}
-
 # Deletes data/partA and the generated results/partA subdirectories below the
 # resolved repository root, keeping results/partA/logs, and refuses symlinks
 # and any target that resolves outside the repository.
@@ -224,8 +201,6 @@ remove_partA_contents() {
   for target in "${targets[@]}"; do
     rm -rf -- "$target"
   done
-
-  create_partA_directories
 }
 
 model_name_from_id() {
@@ -312,87 +287,6 @@ collect_option_value() {
   printf '%s\n%s\n' "$collected" "$idx"
 }
 
-render_stage() {
-  local stage_index="$1"
-  local total_stages="$2"
-  local label="$3"
-  local progress="$4"
-  local state="$5"
-
-  printf '\r\033[2K[%d/%d] %-34s %-22s %s' \
-    "$stage_index" \
-    "$total_stages" \
-    "$label" \
-    "$progress" \
-    "$state"
-}
-
-current_stage_progress() {
-  local step_name="$1"
-  local log_path="$2"
-  local completed
-  local line
-
-  case "$step_name" in
-    truth)
-      if grep -Eq '^Datasets: reused' "$log_path" 2>/dev/null; then
-        printf 'datasets reused'
-        return 0
-      fi
-
-      line="$(grep -E '^Generating [0-9]+ trajectories' "$log_path" 2>/dev/null | tail -n 1 || true)"
-      completed="$(grep -Ec '^  - Generating ' "$log_path" 2>/dev/null || true)"
-
-      if [[ "$line" =~ Generating[[:space:]]+([0-9]+)[[:space:]]+trajectories ]]; then
-        printf '%d/%s trajectories' "$completed" "${BASH_REMATCH[1]}"
-      fi
-      ;;
-
-    model_selection)
-      # Stage k of partA_02 announces its task count (first number on its
-      # header line); candidates or trajectories completed since then are
-      # counted from the worker output.
-      awk '
-        /^Stage [123]:/ {
-          stage = substr($2, 1, 1); total = ""; done = 0
-          for (i = 3; i <= NF; i++) if (total == "" && $i ~ /^[0-9]+$/) total = $i
-        }
-        /^Evaluated candidate / || /^Forecast trajectory / { done++ }
-        END { if (stage != "") printf "stage %s/3 %d/%s", stage, done, total }
-      ' "$log_path" 2>/dev/null || true
-      ;;
-
-    forecast)
-      line="$(grep -E '^Processing trajectory [0-9]+/[0-9]+' "$log_path" 2>/dev/null | tail -n 1 || true)"
-
-      if [[ "$line" =~ Processing[[:space:]]+trajectory[[:space:]]+([0-9]+)/([0-9]+) ]]; then
-        printf '%s/%s trajectories' "${BASH_REMATCH[1]}" "${BASH_REMATCH[2]}"
-      fi
-      ;;
-  esac
-}
-
-final_stage_progress() {
-  local step_name="$1"
-  local log_path="$2"
-
-  case "$(stage_outcome "$step_name" "$log_path")" in
-    no_feasible_candidate)
-      printf 'no feasible candidate'
-      ;;
-    not_applicable)
-      printf 'not applicable'
-      ;;
-    *)
-      case "$step_name" in
-        truth|model_selection|forecast)
-          current_stage_progress "$step_name" "$log_path"
-          ;;
-      esac
-      ;;
-  esac
-}
-
 # Prints the manifest status of a completed stage: partA_02 records a
 # selection without a feasible candidate, and partA_03 reports the
 # assessment of such a selection as not applicable.
@@ -432,47 +326,26 @@ run_matlab_code() {
   local matlab_code
   local start_epoch
   local elapsed_secs
-  local matlab_pid
   local exit_code
-  local progress=""
+  local outcome
 
-  matlab_code="warning('off', 'backtrace'); run('startup.m'); addpath(genpath('third_party')); ${matlab_body}"
+  matlab_code="addpath(genpath('third_party')); startup; ${matlab_body}"
 
   log_status "Starting ${description}"
   append_manifest "$step_name" "$model_name" "$exo_name" "started" "$log_path" "$description"
 
-  : > "$log_path"
   start_epoch="$(date +%s)"
+  printf '[%d/%d] %s\n' "$stage_index" "$total_stages" "$label"
 
-  render_stage "$stage_index" "$total_stages" "$label" "" "running"
-
-  "$MATLAB_BIN" -batch "$matlab_code" > "$log_path" 2>&1 &
-  matlab_pid=$!
-
-  while kill -0 "$matlab_pid" 2>/dev/null; do
-    progress="$(current_stage_progress "$step_name" "$log_path")"
-    render_stage "$stage_index" "$total_stages" "$label" "$progress" "running"
-    sleep 1
-  done
-
-  set +e
-  wait "$matlab_pid"
-  exit_code=$?
-  set -e
-
-  elapsed_secs=$(( $(date +%s) - start_epoch ))
-
-  if [[ "$exit_code" -eq 0 ]]; then
-    progress="$(final_stage_progress "$step_name" "$log_path")"
-    render_stage "$stage_index" "$total_stages" "$label" "$progress" "✓ $(format_duration "$elapsed_secs")"
-    printf '\n'
-
-    log_status "Completed ${description} in ${elapsed_secs}s ($(stage_outcome "$step_name" "$log_path"))"
-    append_manifest "$step_name" "$model_name" "$exo_name" "$(stage_outcome "$step_name" "$log_path")" "$log_path" "${elapsed_secs}s"
+  if "$MATLAB_BIN" -batch "$matlab_code" > "$log_path" 2>&1; then
+    elapsed_secs=$(( $(date +%s) - start_epoch ))
+    outcome="$(stage_outcome "$step_name" "$log_path")"
+    printf '  %s (%s)\n' "${outcome//_/ }" "$(format_duration "$elapsed_secs")"
+    log_status "Completed ${description} in ${elapsed_secs}s ($outcome)"
+    append_manifest "$step_name" "$model_name" "$exo_name" "$outcome" "$log_path" "${elapsed_secs}s"
   else
-    render_stage "$stage_index" "$total_stages" "$label" "$progress" "✗ failed"
-    printf '\n'
-
+    exit_code=$?
+    elapsed_secs=$(( $(date +%s) - start_epoch ))
     log_status "Failed ${description} after ${elapsed_secs}s (exit ${exit_code}). Log: ${log_path}"
     append_manifest "$step_name" "$model_name" "$exo_name" "failed" "$log_path" "exit=${exit_code}; elapsed=${elapsed_secs}s"
 
@@ -493,7 +366,7 @@ run_matlab_script() {
   local label="$4"
   local description="$5"
   local log_path="$6"
-  local script_path="$7"
+  local script_name="$7"
 
   run_matlab_code \
     "$stage_index" \
@@ -504,7 +377,7 @@ run_matlab_script() {
     "-" \
     "-" \
     "$log_path" \
-    "run('${script_path}');"
+    "${script_name};"
 }
 
 # Prints Git provenance for the launch state. Called before --fresh so the
@@ -700,8 +573,6 @@ cd "$REPO_ROOT"
 
 if [[ "$fresh_run" -eq 1 ]]; then
   remove_partA_contents
-else
-  create_partA_directories
 fi
 
 initialize_run_logging
@@ -742,7 +613,7 @@ run_matlab_script \
   "Generate synthetic datasets" \
   "Generating or reusing Part A synthetic datasets" \
   "$RUN_LOG_DIR/partA_01_generate_truth.log" \
-  "scripts/partA/partA_01_generate_truth.m"
+  "partA_01_generate_truth"
 
 stage_index=$((stage_index + 1))
 
@@ -751,8 +622,6 @@ declare -a no_feasible_combos=()
 for idx in "${!combo_models[@]}"; do
   model_name="${combo_models[$idx]}"
   exo_name="${combo_exos[$idx]}"
-  safe_model="$(sanitize_name "$model_name")"
-  safe_exo="$(sanitize_name "$exo_name")"
 
   if [[ "$reuse_selection" -eq 1 ]] && selection_outcome_recorded "$model_name" "$exo_name"; then
     if [[ -f "$REPO_ROOT/results/partA/model_selection/partA_02_no_feasible_candidate_${model_name}_${exo_name}.mat" ]]; then
@@ -762,8 +631,7 @@ for idx in "${!combo_models[@]}"; do
       selection_state="reused"
     fi
 
-    render_stage "$stage_index" "$TOTAL_STAGES" "Select ${model_name} | ${exo_name}" "" "$selection_state"
-    printf '\n'
+    printf '[%d/%d] Select %s | %s (%s)\n' "$stage_index" "$TOTAL_STAGES" "$model_name" "$exo_name" "$selection_state"
 
     log_status "Reusing the recorded selection outcome of ${model_name} | ${exo_name} (${selection_state})"
     append_manifest "model_selection" "$model_name" "$exo_name" "reused" "-" "$selection_state"
@@ -772,7 +640,7 @@ for idx in "${!combo_models[@]}"; do
     continue
   fi
 
-  selection_log="$RUN_LOG_DIR/${safe_model}_${safe_exo}_model_selection.log"
+  selection_log="$RUN_LOG_DIR/${model_name}_${exo_name}_model_selection.log"
 
   PARTA_MODEL_TYPE="$model_name" \
   PARTA_EXO_MODE="$exo_name" \
@@ -785,7 +653,7 @@ for idx in "${!combo_models[@]}"; do
     "$model_name" \
     "$exo_name" \
     "$selection_log" \
-    "run('scripts/partA/partA_02_select_hyperparameters.m');"
+    "partA_02_select_hyperparameters;"
 
   if [[ "$(stage_outcome "model_selection" "$selection_log")" == "no_feasible_candidate" ]]; then
     no_feasible_combos+=("${model_name} | ${exo_name}")
@@ -797,8 +665,6 @@ done
 for idx in "${!combo_models[@]}"; do
   model_name="${combo_models[$idx]}"
   exo_name="${combo_exos[$idx]}"
-  safe_model="$(sanitize_name "$model_name")"
-  safe_exo="$(sanitize_name "$exo_name")"
 
   PARTA_MODEL_TYPE="$model_name" \
   PARTA_EXO_MODE="$exo_name" \
@@ -810,8 +676,8 @@ for idx in "${!combo_models[@]}"; do
     "Running independent assessment forecasts for ${model_name} | ${exo_name}" \
     "$model_name" \
     "$exo_name" \
-    "$RUN_LOG_DIR/${safe_model}_${safe_exo}_assessment.log" \
-    "run('scripts/partA/partA_03_run_forecasts.m');"
+    "$RUN_LOG_DIR/${model_name}_${exo_name}_assessment.log" \
+    "partA_03_run_forecasts;"
 
   stage_index=$((stage_index + 1))
 done
@@ -823,7 +689,7 @@ run_matlab_script \
   "Evaluate artifacts" \
   "Evaluating accumulated Part A selection and forecast artifacts" \
   "$RUN_LOG_DIR/partA_04_evaluate_forecasts.log" \
-  "scripts/partA/partA_04_evaluate_forecasts.m"
+  "partA_04_evaluate_forecasts"
 
 stage_index=$((stage_index + 1))
 
@@ -843,7 +709,7 @@ run_matlab_script \
   "Generate thesis figures" \
   "Generating Part A thesis figures" \
   "$RUN_LOG_DIR/partA_05_generate_figures.log" \
-  "scripts/partA/partA_05_generate_figures.m"
+  "partA_05_generate_figures"
 
 PIPELINE_FINISHED_AT="$(timestamp_now)"
 PIPELINE_ELAPSED_SECS=$(( $(date +%s) - PIPELINE_STARTED_EPOCH ))

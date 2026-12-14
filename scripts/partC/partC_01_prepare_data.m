@@ -18,7 +18,7 @@
 %            RECONSTRUCT_SIRS_STATES_FROM_INCIDENCE.
 %
 % A. M. Kaahin 2026-07-27
-% Modified: 2026-09-26
+% Modified: 2026-12-14
 
 %% 1. Initialization
 clear; close all; clc;
@@ -27,10 +27,6 @@ fprintf('=== Part C Observed-Incidence and State Preparation ===\n');
 
 cfg = partC_config();
 source_file = cfg.source.file;
-
-if ~isfile(source_file)
-    error('PARTC_01:MissingSourceFile', 'Configured source file does not exist: %s.', source_file);
-end
 
 %% 2. Observed-Data Ingestion
 import_options = detectImportOptions(source_file, 'FileType', 'text', 'VariableNamingRule', 'preserve');
@@ -107,10 +103,6 @@ Rt_valid_mask = isfinite(Rt_estimated) & Rt_estimated > 0;
 I_fraction_proxy = I_proxy / cfg.state_reconstruction.effective_population;
 
 %% 5. Persistence
-if ~exist(cfg.output.prepared_artifact_dir, 'dir')
-    mkdir(cfg.output.prepared_artifact_dir);
-end
-
 artifact = struct("dates", dates, "incidence_observed", incidence_observed, "Rt_estimated", Rt_estimated, "Rt_valid_mask", Rt_valid_mask, "S_proxy", S_proxy, "I_proxy", I_proxy, "R_proxy", R_proxy, "I_fraction_proxy", I_fraction_proxy);
 
 save(cfg.output.prepared_artifact_path, '-struct', 'artifact');

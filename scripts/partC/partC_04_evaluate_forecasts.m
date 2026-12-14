@@ -22,7 +22,7 @@
 %            COMPUTE_INTERVAL_DIAGNOSTICS.
 %
 % A. M. Kaahin 2026-08-06
-% Modified: 2026-08-23
+% Modified: 2026-12-14
 
 %% 1. Initialization
 clear; close all; clc;
@@ -62,14 +62,6 @@ evaluation_payload.pairwise_comparisons = pairwise_comparisons;
 evaluation_payload.online_equivalence = online_equivalence;
 
 %% 6. Persistence
-if ~exist(cfg.output.evaluation_dir, 'dir')
-    mkdir(cfg.output.evaluation_dir);
-end
-
-if ~exist(cfg.output.table_dir, 'dir')
-    mkdir(cfg.output.table_dir);
-end
-
 evaluation_artifact_path = fullfile(cfg.output.evaluation_dir, "partC_04_evaluation_results.mat");
 
 save(evaluation_artifact_path, '-struct', 'evaluation_payload');
@@ -119,32 +111,10 @@ function artifacts = local_load_forecast_artifacts(cfg)
 %LOCAL_LOAD_FORECAST_ARTIFACTS Load the six Script 3 artifacts.
 
 artifact_paths = cfg.evaluation.expected_forecast_artifact_paths;
-configurations = cfg.final_forecast.configurations;
-strategies = cfg.final_forecast.strategies;
-
-num_strategies = numel(strategies);
 artifacts = cell(numel(artifact_paths), 1);
 
 for artifact_index = 1:numel(artifact_paths)
-    artifact_path = artifact_paths(artifact_index);
-
-    if ~isfile(artifact_path)
-        error('PARTC_04:MissingForecastArtifact', 'Missing required forecast artifact: %s. Run Part C Script 3 first.', artifact_path);
-    end
-
-    pair_index = ceil(artifact_index / num_strategies);
-    strategy_index = mod(artifact_index - 1, num_strategies) + 1;
-
-    expected_configuration = configurations(pair_index);
-    expected_strategy = strategies(strategy_index);
-
-    artifact = load(artifact_path);
-
-    if artifact.model_type ~= expected_configuration.model_type || artifact.exo_mode ~= expected_configuration.exo_mode || artifact.strategy ~= expected_strategy.identifier
-        error('PARTC_04:ForecastIdentityMismatch', 'Forecast artifact identity does not match its configured model and strategy.');
-    end
-
-    artifacts{artifact_index} = artifact;
+    artifacts{artifact_index} = load(artifact_paths(artifact_index));
 end
 
 local_validate_common_forecast_grid(artifacts, cfg);

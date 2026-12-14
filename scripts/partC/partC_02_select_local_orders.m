@@ -21,7 +21,7 @@
 %            SIRS_INIT, COMPUTE_WIS.
 %
 % A. M. Kaahin 2026-07-28
-% Modified: 2026-12-04
+% Modified: 2026-12-14
 
 %% 1. Initialization
 clear; close all; clc;
@@ -30,10 +30,6 @@ fprintf('=== Part C Local Configuration Selection ===\n');
 
 cfg = partC_config();
 configurations = cfg.local_selection.configurations;
-
-if ~exist(cfg.output.model_selection_dir, 'dir')
-    mkdir(cfg.output.model_selection_dir);
-end
 
 %% 2. Calibration Data
 calibration = local_load_calibration_data(cfg);
@@ -52,7 +48,8 @@ for configuration_index = 1:numel(configurations)
 
     fprintf('\nModel: %s | Exogenous mode: %s\n', model_type, exo_mode);
 
-    partA_selected_configuration = local_load_partA_baseline(active_configuration);
+    partA_selection = load(active_configuration.partA_selection_artifact_path, 'selected_configuration');
+    partA_selected_configuration = partA_selection.selected_configuration;
     candidate_configurations = local_construct_candidate_grid(partA_selected_configuration, model_type, cfg.local_selection.order_radius);
     candidate_complexity = sum(candidate_configurations, 2);
 
@@ -140,13 +137,7 @@ fprintf('\n=== Part C Local Configuration Selection Complete ===\n\n');
 function calibration = local_load_calibration_data(cfg)
 %LOCAL_LOAD_CALIBRATION_DATA Load the prepared chronological calibration block.
 
-artifact_path = cfg.output.prepared_artifact_path;
-
-if ~isfile(artifact_path)
-    error('PARTC_02:MissingPreparedArtifact', 'Missing prepared Part C artifact: %s. Run Part C Script 1 first.', artifact_path);
-end
-
-prepared = load(artifact_path, 'dates', 'Rt_estimated', 'Rt_valid_mask', 'I_fraction_proxy', 'S_proxy', 'I_proxy', 'R_proxy');
+prepared = load(cfg.output.prepared_artifact_path, 'dates', 'Rt_estimated', 'Rt_valid_mask', 'I_fraction_proxy', 'S_proxy', 'I_proxy', 'R_proxy');
 
 calibration_end_index = find(prepared.dates == cfg.validation.calibration_end_date, 1);
 
@@ -192,20 +183,6 @@ if isempty(forecast_origin_indices)
 end
 
 forecast_origin_dates = calibration_dates(forecast_origin_indices);
-
-end
-
-function selected_configuration = local_load_partA_baseline(active_configuration)
-%LOCAL_LOAD_PARTA_BASELINE Load the globally selected configuration.
-
-artifact_path = active_configuration.partA_selection_artifact_path;
-
-if ~isfile(artifact_path)
-    error('PARTC_02:MissingPartABaseline', 'Missing Part A %s/%s selection artifact: %s.', active_configuration.model_type, active_configuration.exo_mode, artifact_path);
-end
-
-selection = load(artifact_path, 'selected_configuration');
-selected_configuration = selection.selected_configuration;
 
 end
 

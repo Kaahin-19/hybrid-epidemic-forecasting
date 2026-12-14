@@ -10,7 +10,7 @@
 %
 %   Workflow:
 %       1. Initialize the forecast run and output paths.
-%       2. Load and validate the final Part A AR/None and ARX/I selections.
+%       2. Load the final Part A AR/None and ARX/I selections.
 %       3. Load the Part B generation status.
 %       4. Forecast each saved dataset and checkpoint every attempt.
 %       5. Verify completion and persist the final forecast status.
@@ -20,7 +20,7 @@
 %            SIRS_STEP.
 %
 % A. M. Kaahin 2026-07-18
-% Modified: 2026-12-04
+% Modified: 2026-12-14
 
 %% 1. Initialization
 clear; close all; clc;
@@ -33,26 +33,17 @@ data_dir     = pb.output.data_dir;
 forecast_dir = pb.output.forecast_dir;
 snapshot     = pb.snapshot;
 
-if ~exist(forecast_dir, 'dir')
-    mkdir(forecast_dir);
-end
-
 status_path = fullfile(forecast_dir, 'partB_02_forecast_status.mat');
 
 %% 2. Load Part A AR/None and ARX/I Selections
-selection = struct('ar', local_load_selection(pb.ar), 'arx', local_load_selection(pb.arx));
+selection = struct('ar', local_load_selection(pb.ar.selection_artifact), 'arx', local_load_selection(pb.arx.selection_artifact));
 for ref = [selection.ar, selection.arx]
     fprintf('Using %s / %s selected configuration %s from %s (selection %s, stage %s)\n', ref.model_type, ref.exo_mode, mat2str(ref.selected_configuration), ref.artifact_name, ref.selection_id, ref.selection_stage);
 end
 
 %% 3. Load Part B Generation Status
 generation_path = fullfile(data_dir, 'partB_01_generation_status.mat');
-if ~exist(generation_path, 'file')
-    error('PARTB_02:MissingGenerationStatus', 'Missing Part B generation status: %s. Run partB_01 first.', generation_path);
-end
-
-generation = load(generation_path);
-local_require_snapshot(generation.snapshot, snapshot, generation_path);
+generation      = load(generation_path, 'generation_status', 'run_completed');
 
 if ~generation.run_completed
     error('PARTB_02:GenerationIncomplete', 'Part B dataset generation did not complete (run_completed is false).');
@@ -82,7 +73,6 @@ for di = 1:numel(generation_status)
     fprintf('Dataset %d/%d (%s)\n', saved_index, num_saved, entry.dataset_id);
 
     dataset = load(fullfile(data_dir, entry.output_filename));
-    local_require_snapshot(dataset.snapshot, snapshot, entry.output_filename);
 
     scenario_index = find(scenario_ids == dataset.scenario_id);
     windows = local_forecast_dataset(dataset, cfg, selection, forecast_stepper, scenario_index);
@@ -122,46 +112,11 @@ fprintf('Saved forecast status to: %s\n', status_path);
 fprintf('=== Part B Forecast Generation Complete ===\n\n');
 
 %% 6. Local Functions
-function local_require_snapshot(found, expected, label)
-%LOCAL_REQUIRE_SNAPSHOT Reject an input produced under a different Part B configuration.
-if ~isequal(found, expected)
-    error('PARTB_02:IncompatibleArtifact', '%s was produced under a different Part B configuration. Rerun with ./run_partB_pipeline.sh --fresh.', label);
-end
-end
-
-function selection = local_load_selection(reference)
-%LOCAL_LOAD_SELECTION Load one final Part A selection and require a compatible selection protocol.
-artifact_path = reference.selection_artifact;
-
-if ~isfile(artifact_path)
-    error('PARTB_02:MissingSelection', 'Part A has no final %s/%s configuration: %s does not exist. Its selection has not completed or found no feasible candidate.', reference.model_type, reference.exo_mode, artifact_path);
-end
-
-loaded = load(artifact_path);
-
-if ~local_selection_snapshot_compatible(loaded.snapshot, reference.selection_snapshot)
-    error('PARTB_02:IncompatibleSelection', 'Part A selection artifact %s does not match the current %s/%s selection protocol.', artifact_path, reference.model_type, reference.exo_mode);
-end
-
-identity_fields = {'model_type', 'exo_mode', 'selection_stage', 'selection_id'};
-if ~all(isfield(loaded, identity_fields)) || loaded.model_type ~= reference.model_type || loaded.exo_mode ~= reference.exo_mode || loaded.selection_stage ~= "refinement" || ~(strlength(loaded.selection_id) > 0)
-    error('PARTB_02:InvalidSelection', 'Part A selection artifact %s does not identify a final %s/%s refinement selection.', artifact_path, reference.model_type, reference.exo_mode);
-end
-
+function selection = local_load_selection(artifact_path)
+%LOCAL_LOAD_SELECTION Record the selected Part A configuration and its provenance.
+loaded = load(artifact_path, 'model_type', 'exo_mode', 'selected_configuration', 'selection_id', 'selection_stage');
 [~, name, ext] = fileparts(artifact_path);
 selection = struct('model_type', loaded.model_type, 'exo_mode', loaded.exo_mode, 'selected_configuration', loaded.selected_configuration, 'artifact_name', name + ext, 'selection_id', loaded.selection_id, 'selection_stage', loaded.selection_stage);
-end
-
-function compatible = local_selection_snapshot_compatible(saved, expected)
-%LOCAL_SELECTION_SNAPSHOT_COMPATIBLE Compare the selection settings relevant to the model type only.
-irrelevant_fields = {'max_state_order'};
-if expected.model_type == "AR"
-    irrelevant_fields = [irrelevant_fields, {'max_exo_order', 'max_exo_delay'}];
-end
-for i = 1:numel(irrelevant_fields)
-    saved.(irrelevant_fields{i}) = expected.(irrelevant_fields{i});
-end
-compatible = isequaln(saved, expected);
 end
 
 function forecast_status = local_init_forecast_status(generation_status)
@@ -193,6 +148,7 @@ H           = cfg.forecast.horizon;
 pop_size    = cfg.sirs.pop_size;
 min_history = cfg.forecast.min_window;
 origin_days = cfg.forecast.min_window:cfg.forecast.step_size:(cfg.time.T_end - H);
+infeasibility_ids = [cfg.forecast.infeasibility_ids; "EPIDEMIC:InvalidBeta"];
 rt_valid    = dataset.estimation_valid_mask;
 state_valid = dataset.state_valid_mask;
 X_hat       = [dataset.S_estimated, dataset.I_estimated, dataset.R_removed_estimated]';
@@ -249,13 +205,13 @@ for w = 1:numel(origin_days)
                 ensemble = forecast_open(selection.ar.model_type, selection.ar.selected_configuration, dataset.Rt_estimated(r0:iT - 1), cfg.intervals.num_draws, H, window_seed);
                 drivers(:, is_ar) = median(ensemble, 2);
             catch ME
-                [status(is_ar), error_id(is_ar)] = local_classify_failure(ME);
+                [status(is_ar), error_id(is_ar)] = local_classify_failure(ME, infeasibility_ids);
             end
             try
                 ensemble = forecast_closed(selection.arx.model_type, selection.arx.selected_configuration, dataset.Rt_estimated(r0:iT - 1), dataset.I_estimated(r0:iT - 1) / pop_size, X_hat(:, iT - 1), 1, cfg.intervals.num_draws, H, selection.arx.exo_mode, stepper, window_seed, window_seed + 1000000, cfg.intervals.include_epidemic_seed_variation);
                 drivers(:, is_arx) = median(ensemble, 2);
             catch ME
-                [status(is_arx), error_id(is_arx)] = local_classify_failure(ME);
+                [status(is_arx), error_id(is_arx)] = local_classify_failure(ME, infeasibility_ids);
             end
         end
     end
@@ -270,7 +226,7 @@ for w = 1:numel(origin_days)
         try
             I_pred(:, m) = local_project_infectious(stepper, X_hat(:, iT), drivers(:, m));
         catch ME
-            [status(m), error_id(m)] = local_classify_failure(ME);
+            [status(m), error_id(m)] = local_classify_failure(ME, infeasibility_ids);
         end
     end
 
@@ -281,15 +237,15 @@ for w = 1:numel(origin_days)
 end
 end
 
-function [status, error_id] = local_classify_failure(ME)
+function [status, error_id] = local_classify_failure(ME, infeasibility_ids)
 %LOCAL_CLASSIFY_FAILURE Map documented forecasting failures to statuses; rethrow anything else.
 error_id = string(ME.identifier);
-if startsWith(error_id, "EPIDEMIC:")
-    status = "domain_failure";
-elseif startsWith(error_id, "FORECAST_OPEN:") || startsWith(error_id, "FORECAST_CLOSED:")
-    status = "forecast_failure";
-else
+if ~any(error_id == infeasibility_ids)
     rethrow(ME);
+elseif startsWith(error_id, "EPIDEMIC:")
+    status = "domain_failure";
+else
+    status = "forecast_failure";
 end
 end
 

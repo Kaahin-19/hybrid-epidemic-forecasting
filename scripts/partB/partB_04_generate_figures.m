@@ -8,7 +8,7 @@
 %
 %   Workflow:
 %       1. Initialize figure paths and shared styling.
-%       2. Load and validate the evaluation artifact.
+%       2. Load the evaluation artifact.
 %       3. Generate the figures.
 %
 %   See also PARTB_CONFIG, PARTB_03_EVALUATE_FORECASTS, PLOT_SERIES,
@@ -25,21 +25,12 @@ fprintf('=== Part B Figure Generation ===\n');
 cfg        = partB_config();
 pb         = cfg.partB;
 figure_dir = pb.output.fig_dir;
-snapshot   = pb.snapshot;
 style      = local_style();
 
-if ~exist(figure_dir, 'dir'), mkdir(figure_dir); end
-
-%% 2. Load and Validate Evaluation Artifact
+%% 2. Evaluation Artifact
 evaluation_artifact = fullfile(pb.output.evaluation_dir, 'partB_03_evaluation_results.mat');
-if ~exist(evaluation_artifact, 'file')
-    error('PARTB_04:MissingEvaluationArtifact', 'Missing Part B evaluation artifact: %s. Run partB_03 first.', evaluation_artifact);
-end
-
-evaluation = load(evaluation_artifact);
-local_require_snapshot(evaluation.snapshot, snapshot, 'Evaluation artifact');
-local_require_current_selection(evaluation.selection, pb);
-summaries = evaluation.summaries;
+evaluation          = load(evaluation_artifact, 'summaries', 'paired_windows');
+summaries           = evaluation.summaries;
 
 case_ids    = [pb.robustness_cases.case_id]';
 case_labels = local_case_labels(pb.robustness_cases);
@@ -48,7 +39,7 @@ primary  = pb.matched_sets([pb.matched_sets.set_id] == "primary");
 extended = pb.matched_sets([pb.matched_sets.set_id] == "extended");
 
 %% 3. Figures
-local_figure_trajectories(cfg, snapshot, evaluation.selection, style, figure_dir);
+local_figure_trajectories(cfg, summaries.support_summary, style, figure_dir);
 local_figure_horizon(summaries.horizon_summary, summaries.condition_summary, case_ids, case_labels, primary, style, fullfile(figure_dir, 'partB_04_mae_by_horizon.pdf'));
 local_figure_horizon(summaries.horizon_summary, summaries.condition_summary, case_ids, case_labels, extended, style, fullfile(figure_dir, 'partB_04_mae_by_horizon_extended.pdf'));
 local_figure_conditions(summaries.condition_summary, case_ids, case_labels, pb.matched_sets, style, figure_dir);
@@ -60,33 +51,7 @@ fprintf('Figures saved to: %s\n', figure_dir);
 fprintf('=== Part B Figure Generation Complete ===\n\n');
 
 %% 4. Local Functions
-function local_require_snapshot(found, expected, label)
-%LOCAL_REQUIRE_SNAPSHOT Reject an input produced under a different Part B configuration.
-if ~isequal(found, expected)
-    error('PARTB_04:IncompatibleArtifact', '%s was produced under a different Part B configuration. Rerun with ./run_partB_pipeline.sh --fresh.', label);
-end
-end
-
-function local_require_current_selection(selection, pb)
-%LOCAL_REQUIRE_CURRENT_SELECTION Reject evaluation results of a Part A selection that is no longer current.
-recorded   = [selection.ar, selection.arx];
-references = [pb.ar, pb.arx];
-
-for k = 1:numel(recorded)
-    is_current = isfile(references(k).selection_artifact);
-
-    if is_current
-        handover   = load(references(k).selection_artifact);
-        is_current = isequal(handover.selection_id, recorded(k).selection_id) && isequal(handover.selected_configuration, recorded(k).selected_configuration);
-    end
-
-    if ~is_current
-        error('PARTB_04:SupersededSelection', 'The Part B evaluation results use the %s/%s selection %s, which is not the current Part A selection in %s. Rerun partB_02 and the later stages.', recorded(k).model_type, recorded(k).exo_mode, recorded(k).selection_id, references(k).selection_artifact);
-    end
-end
-end
-
-function local_figure_trajectories(cfg, snapshot, selection, style, figure_dir)
+function local_figure_trajectories(cfg, support, style, figure_dir)
 %LOCAL_FIGURE_TRAJECTORIES Truth, estimated history, and every method forecast at a representative origin.
 vis       = cfg.partB.visualization;
 scenarios = cfg.scenarios;
@@ -116,7 +81,8 @@ for r = 1:n_rows
             ylabel(ax, local_case_labels(case_def), 'FontName', style.font_name, 'FontSize', style.panel_font_size, 'FontWeight', 'bold', 'Interpreter', 'tex');
         end
 
-        if exist(dataset_path, 'file') ~= 2 || exist(forecast_path, 'file') ~= 2
+        is_dataset = support.Case == case_id & support.Scenario == scenarios(c).id & support.Replicate == vis.trajectory_replicate;
+        if any(support.DatasetStatus(is_dataset) == "dataset_unavailable")
             text(ax, 0.5, 0.5, 'Dataset unavailable', 'Units', 'normalized', 'HorizontalAlignment', 'center', 'FontName', style.font_name, 'FontSize', style.tick_font_size);
             apply_panel_style(ax, struct('font_name', style.font_name));
             continue;
@@ -124,13 +90,6 @@ for r = 1:n_rows
 
         dataset  = load(dataset_path);
         forecast = load(forecast_path);
-        local_require_snapshot(dataset.snapshot, snapshot, dataset_id + " dataset");
-        local_require_snapshot(forecast.snapshot, snapshot, dataset_id + " forecast");
-
-        if ~isequal(forecast.selection, selection)
-            error('PARTB_04:InconsistentSelection', 'The %s forecast was generated from other Part A selections than the evaluation artifact records. Rerun partB_02 and the later stages.', dataset_id);
-        end
-
         win = forecast.windows([forecast.windows.window_day] == vis.trajectory_origin_day);
         if isempty(win)
             error('PARTB_04:TrajectoryOriginUnavailable', 'Origin day %d is not on the forecast grid.', vis.trajectory_origin_day);
@@ -139,6 +98,11 @@ for r = 1:n_rows
         iT       = win.window_day_idx;
         history  = (max(1, iT - vis.history_days):iT)';
         future   = (iT:iT + numel(win.truth_I))';
+
+        if ~isequal(forecast.method_ids, cfg.partB.method_ids) || dataset.tspan(iT) ~= win.window_day || ...
+                ~isequal(dataset.I_true(future(2:end)), win.truth_I)
+            error('PARTB_04:TrajectoryComparisonMismatch', 'Forecast methods or truth do not match the trajectory panel for %s.', dataset_id);
+        end
 
         available_methods   = find(win.status == "ok");
         unavailable_methods = find(win.status ~= "ok");

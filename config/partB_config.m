@@ -36,7 +36,7 @@ function cfg = partB_config()
 %            ESTIMATE_SIRS_HISTORY_FROM_INCIDENCE.
 %
 % A. M. Kaahin 2026-06-30
-% Modified: 2026-12-04
+% Modified: 2026-12-14
 
 %% 1. Inherit Part A Configuration
 cfg = partA_config();
@@ -135,19 +135,8 @@ cfg.partB.estimation.conservation_tolerance     = 1e-8 * cfg.sirs.pop_size;
 %% 8. Forecast Methods, Selection References, and Evaluation Sets
 cfg.partB.method_ids = ["persistence"; "oracle"; "ar"; "arx"];
 
-cfg.partB.ar.model_type         = "AR";
-cfg.partB.ar.exo_mode           = "None";
-cfg.partB.ar.selection_artifact = fullfile(cfg.output.model_selection_dir, "partA_02_global_hyperparameters_AR_None.mat");
-cfg.partB.ar.selection_snapshot = cfg.snapshot.selection;
-cfg.partB.ar.selection_snapshot.model_type = cfg.partB.ar.model_type;
-cfg.partB.ar.selection_snapshot.exo_mode   = cfg.partB.ar.exo_mode;
-
-cfg.partB.arx.model_type         = "ARX";
-cfg.partB.arx.exo_mode           = "I";
+cfg.partB.ar.selection_artifact  = fullfile(cfg.output.model_selection_dir, "partA_02_global_hyperparameters_AR_None.mat");
 cfg.partB.arx.selection_artifact = fullfile(cfg.output.model_selection_dir, "partA_02_global_hyperparameters_ARX_I.mat");
-cfg.partB.arx.selection_snapshot = cfg.snapshot.selection;
-cfg.partB.arx.selection_snapshot.model_type = cfg.partB.arx.model_type;
-cfg.partB.arx.selection_snapshot.exo_mode   = cfg.partB.arx.exo_mode;
 
 cfg.partB.matched_sets = struct( ...
     "set_id",     {"primary"; "extended"}, ...
@@ -196,8 +185,12 @@ cfg.partB.snapshot.process_noise    = cfg.partB.process_noise;
 cfg.partB.snapshot.estimation       = cfg.partB.estimation;
 cfg.partB.snapshot.forecast         = struct("min_window", cfg.forecast.min_window, "step_size", cfg.forecast.step_size, "horizon", cfg.forecast.horizon, "num_draws", cfg.intervals.num_draws, "include_epidemic_seed_variation", cfg.intervals.include_epidemic_seed_variation, "run_seed", cfg.run.seed);
 cfg.partB.snapshot.method_ids       = cfg.partB.method_ids;
-cfg.partB.snapshot.ar               = struct("model_type", cfg.partB.ar.model_type, "exo_mode", cfg.partB.ar.exo_mode, "selection_snapshot", cfg.partB.ar.selection_snapshot);
-cfg.partB.snapshot.arx              = struct("model_type", cfg.partB.arx.model_type, "exo_mode", cfg.partB.arx.exo_mode, "selection_snapshot", cfg.partB.arx.selection_snapshot);
+cfg.partB.snapshot.ar               = struct("model_type", "AR", "exo_mode", "None", "selection_snapshot", cfg.snapshot.selection);
+cfg.partB.snapshot.arx              = struct("model_type", "ARX", "exo_mode", "I", "selection_snapshot", cfg.snapshot.selection);
+cfg.partB.snapshot.ar.selection_snapshot.model_type  = "AR";
+cfg.partB.snapshot.ar.selection_snapshot.exo_mode    = "None";
+cfg.partB.snapshot.arx.selection_snapshot.model_type = "ARX";
+cfg.partB.snapshot.arx.selection_snapshot.exo_mode   = "I";
 cfg.partB.snapshot.matched_sets       = cfg.partB.matched_sets;
 cfg.partB.snapshot.paired_comparisons = cfg.partB.paired_comparisons;
 

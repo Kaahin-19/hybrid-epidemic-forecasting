@@ -18,7 +18,7 @@
 %            GENERATE_RT_SIGNAL, SIRS_INIT, SIRS_STEP.
 %
 % A. M. Kaahin 2026-05-31
-% Modified: 2026-12-04
+% Modified: 2026-12-14
 
 %% 1. Initialization
 clear; close all; clc;
@@ -39,12 +39,6 @@ if exist(manifest_path, 'file') == 2
 
     if ~isequaln(existing.snapshot, design_snapshot)
         error('PARTA_01:DesignChanged', 'The dataset manifest %s was generated under a different Part A dataset design. Rerun with ./run_partA_pipeline.sh --fresh.', manifest_path);
-    end
-
-    missing_files = existing.datasets.File(~isfile(fullfile(data_dir, existing.datasets.File)));
-
-    if ~isempty(missing_files)
-        error('PARTA_01:MissingDatasets', 'The dataset manifest lists %d missing trajectory files, e.g. %s. Rerun with ./run_partA_pipeline.sh --fresh.', numel(missing_files), missing_files(1));
     end
 
     fprintf('Datasets: reused %d trajectories listed in %s\n', height(existing.datasets), manifest_path);

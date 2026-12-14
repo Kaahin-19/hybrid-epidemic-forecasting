@@ -17,7 +17,7 @@
 %            ESTIMATE_SIRS_HISTORY_FROM_INCIDENCE.
 %
 % A. M. Kaahin 2026-06-30
-% Modified: 2026-12-04
+% Modified: 2026-12-14
 
 %% 1. Initialization
 clear; close all; clc;
@@ -30,10 +30,6 @@ tspan    = cfg.time.tspan;
 rtBounds = cfg.Rt.bounds;
 dataDir  = pb.output.data_dir;
 snapshot = pb.snapshot;
-
-if ~exist(dataDir, 'dir')
-    mkdir(dataDir);
-end
 
 statusPath = fullfile(dataDir, 'partB_01_generation_status.mat');
 generation_status = local_initialize_generation_status(cfg);
@@ -97,7 +93,6 @@ for ci = 1:numel(pb.robustness_cases)
                     continue;
                 end
 
-                save(statusPath, 'generation_status', 'run_completed', 'snapshot');
                 rethrow(ME);
             end
 

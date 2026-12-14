@@ -21,7 +21,7 @@
 %            FORECAST_OPEN, FORECAST_CLOSED, SIRS_INIT, SIRS_STEP.
 %
 % A. M. Kaahin 2026-08-06
-% Modified: 2026-12-04
+% Modified: 2026-12-14
 
 %% 1. Initialization
 clear; close all; clc;
@@ -47,7 +47,7 @@ num_configurations = numel(forecast_configurations);
 selections = cell(num_configurations, 1);
 
 for configuration_index = 1:num_configurations
-    selections{configuration_index} = local_load_selection_artifact(forecast_configurations(configuration_index));
+    selections{configuration_index} = load(forecast_configurations(configuration_index).selection_artifact_path, 'partA_selected_configuration', 'selected_configuration');
 end
 
 %% 4. Closed-Loop SIRS Stepper
@@ -96,10 +96,6 @@ for configuration_index = 1:num_configurations
 end
 
 %% 7. Persistence
-if ~exist(cfg.output.forecast_dir, 'dir')
-    mkdir(cfg.output.forecast_dir);
-end
-
 for configuration_index = 1:num_configurations
     active_configuration = forecast_configurations(configuration_index);
 
@@ -120,13 +116,7 @@ fprintf('\n=== Part C Held-Out Forecast Generation Complete ===\n\n');
 function prepared = local_load_prepared_data(cfg)
 %LOCAL_LOAD_PREPARED_DATA Load the Script 1 prepared data.
 
-artifact_path = cfg.output.prepared_artifact_path;
-
-if ~isfile(artifact_path)
-    error('PARTC_03:MissingPreparedArtifact', 'Missing prepared Part C artifact: %s. Run Part C Script 1 first.', artifact_path);
-end
-
-prepared = load(artifact_path, 'dates', 'Rt_estimated', 'Rt_valid_mask', 'I_fraction_proxy', 'S_proxy', 'I_proxy', 'R_proxy');
+prepared = load(cfg.output.prepared_artifact_path, 'dates', 'Rt_estimated', 'Rt_valid_mask', 'I_fraction_proxy', 'S_proxy', 'I_proxy', 'R_proxy');
 
 first_valid_index = find(prepared.Rt_valid_mask, 1);
 
@@ -157,19 +147,6 @@ origin_indices = (prepared.calibration_end_index:step_size:last_origin_index).';
 if isempty(origin_indices)
     error('PARTC_03:NoHeldOutOrigins', 'The prepared study period is too short for the configured held-out forecast protocol.');
 end
-
-end
-
-function selection = local_load_selection_artifact(configuration)
-%LOCAL_LOAD_SELECTION_ARTIFACT Load one Script 2 selection artifact.
-
-artifact_path = configuration.selection_artifact_path;
-
-if ~isfile(artifact_path)
-    error('PARTC_03:MissingSelectionArtifact', 'Missing Script 2 artifact for %s/%s: %s. Run Part C Script 2 first.', configuration.model_type, configuration.exo_mode, artifact_path);
-end
-
-selection = load(artifact_path, 'partA_selected_configuration', 'selected_configuration');
 
 end
 

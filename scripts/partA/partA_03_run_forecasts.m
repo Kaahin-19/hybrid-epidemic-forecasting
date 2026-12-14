@@ -19,7 +19,7 @@
 %            FORECAST_OPEN, FORECAST_CLOSED, SIRS_INIT, SIRS_STEP.
 %
 % A. M. Kaahin 2026-02-19
-% Modified: 2026-12-04
+% Modified: 2026-12-14
 
 %% 1. Initialization
 clear; close all; clc;
@@ -33,10 +33,6 @@ exo_mode   = cfg.run.exo_mode;
 fprintf('Configuration: Model = %s | Exogenous Mode = %s\n', model_type, exo_mode);
 
 forecast_dir = cfg.output.forecast_dir;
-if ~exist(forecast_dir, 'dir')
-    mkdir(forecast_dir);
-end
-
 file_suffix = model_type + "_" + exo_mode;
 pop_size    = cfg.sirs.pop_size;
 
@@ -46,43 +42,24 @@ protocol = struct('model_type', model_type, 'exo_mode', exo_mode, 'horizon', cfg
 handover_path    = fullfile(cfg.output.model_selection_dir, "partA_02_global_hyperparameters_" + file_suffix + ".mat");
 no_feasible_path = fullfile(cfg.output.model_selection_dir, "partA_02_no_feasible_candidate_" + file_suffix + ".mat");
 
-if isfile(no_feasible_path) && ~isfile(handover_path)
-    record = load(no_feasible_path);
-
-    if ~isequaln(record.snapshot, cfg.snapshot.selection)
-        error('PARTA_03:SelectionConfigMismatch', 'The no-feasible-candidate record %s does not match the current Part A selection protocol.', no_feasible_path);
+if isfile(no_feasible_path)
+    if isfile(handover_path)
+        error('PARTA_03:ConflictingSelectionOutcomes', 'Both selection outcomes exist for %s.', file_suffix);
     end
 
+    record = load(no_feasible_path, 'selection_id', 'failed_stage');
     fprintf('Assessment not applicable: selection %s found no feasible candidate in %s.\n', record.selection_id, record.failed_stage);
     fprintf('=== Part A Independent Assessment Forecasts Complete ===\n\n');
     return;
 end
 
-if ~isfile(handover_path) || isfile(no_feasible_path)
-    error('PARTA_03:MissingSelectionArtifact', 'No unique selection outcome for %s: expected either the final configuration artifact %s or the no-feasible-candidate record %s. Run partA_02 first.', file_suffix, handover_path, no_feasible_path);
-end
-
-handover = load(handover_path);
-
-if ~isequaln(handover.snapshot, cfg.snapshot.selection)
-    error('PARTA_03:SelectionConfigMismatch', 'The final configuration artifact %s does not match the current Part A selection protocol.', handover_path);
-end
-
+handover            = load(handover_path, 'selected_configuration', 'selection_id');
 final_configuration = handover.selected_configuration;
 
 fprintf('Using final configuration %s (selection %s)\n', mat2str(final_configuration), handover.selection_id);
 
 %% 3. Assessment Dataset Preparation
-if exist(cfg.output.dataset_manifest, 'file') ~= 2
-    error('PARTA_03:MissingDatasets', 'Missing dataset manifest %s. Run partA_01 first.', cfg.output.dataset_manifest);
-end
-
-manifest = load(cfg.output.dataset_manifest);
-
-if ~isequaln(manifest.snapshot, cfg.snapshot.design)
-    error('PARTA_03:DatasetDesignMismatch', 'The Part A datasets were generated under a different dataset design. Rerun with ./run_partA_pipeline.sh --fresh.');
-end
-
+manifest        = load(cfg.output.dataset_manifest, 'datasets');
 assessment_rows = manifest.datasets(manifest.datasets.Role == "assessment", :);
 num_assessment  = height(assessment_rows);
 

@@ -22,7 +22,7 @@
 %            COMPUTE_WIS, COMPUTE_POINT_ERROR, COMPUTE_STRATIFIED_MEAN.
 %
 % A. M. Kaahin 2026-02-19
-% Modified: 2026-12-04
+% Modified: 2026-12-14
 
 %% 1. Initialization
 clear; close all; clc;
@@ -38,9 +38,6 @@ fprintf('Configuration: Model = %s | Exogenous Mode = %s\n', model_type, exo_mod
 selection_dir = cfg.output.model_selection_dir;
 forecast_dir  = cfg.output.forecast_dir;
 
-if ~exist(selection_dir, 'dir'), mkdir(selection_dir); end
-if ~exist(forecast_dir, 'dir'), mkdir(forecast_dir); end
-
 file_suffix  = model_type + "_" + exo_mode;
 selection_id = string(datetime('now', 'Format', 'yyyyMMdd''T''HHmmss.SSS')) + "_" + file_suffix;
 created      = string(datetime('now', 'Format', 'yyyy-MM-dd HH:mm:ss'));
@@ -51,16 +48,7 @@ paths = struct('development', fullfile(selection_dir, "partA_02_development_" + 
 protocol = struct('model_type', model_type, 'exo_mode', exo_mode, 'horizon', cfg.forecast.horizon, 'num_draws', cfg.intervals.num_draws, 'wis_alphas', cfg.forecast.wis_alphas, 'base_seed', cfg.run.seed, 'vary_epidemic_seed', cfg.intervals.include_epidemic_seed_variation, 'infeasibility_ids', cfg.forecast.infeasibility_ids);
 
 %% 2. Development Dataset Preparation
-if exist(cfg.output.dataset_manifest, 'file') ~= 2
-    error('PARTA_02:MissingDatasets', 'Missing dataset manifest %s. Run partA_01 first.', cfg.output.dataset_manifest);
-end
-
-manifest = load(cfg.output.dataset_manifest);
-
-if ~isequaln(manifest.snapshot, cfg.snapshot.design)
-    error('PARTA_02:DatasetDesignMismatch', 'The Part A datasets were generated under a different dataset design. Rerun with ./run_partA_pipeline.sh --fresh.');
-end
-
+manifest    = load(cfg.output.dataset_manifest, 'datasets');
 development = local_load_role(cfg, manifest.datasets, "development", exo_mode);
 num_exo     = development(1).num_exo;
 

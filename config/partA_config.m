@@ -25,7 +25,7 @@ function cfg = partA_config()
 %                         infeasibility identifiers, and plot settings.
 %           .selection  : One-SE threshold multipliers.
 %           .intervals  : Predictive interval simulation settings.
-%           .snapshot   : Artifact compatibility snapshots.
+%           .snapshot   : Experiment settings recorded with artifacts.
 %           .figures    : Scope and configurations of the representative figures.
 %           .output     : Data, result, figure, and table paths.
 %
@@ -33,7 +33,7 @@ function cfg = partA_config()
 %            GENERATE_RT_SIGNAL, PARTB_CONFIG, PARTC_CONFIG.
 %
 % A. M. Kaahin 2026-02-18
-% Modified: 2026-12-04
+% Modified: 2026-12-14
 
 %% 1. Configuration Initialization
 cfg = struct();

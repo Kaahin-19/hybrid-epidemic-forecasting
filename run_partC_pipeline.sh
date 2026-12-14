@@ -39,11 +39,11 @@ Description:
   Each invocation creates a timestamped run folder under:
     results/partC/logs/<run_id>/
 
-  The folder contains the pipeline log, per-stage MATLAB logs, and a
-  manifest file.
+  The folder contains run metadata, the pipeline log, per-stage MATLAB logs,
+  and a manifest file.
 
-  The terminal shows one compact row per stage. Long-running stages update
-  their progress in place while full MATLAB output remains in the stage logs.
+  The terminal reports stage starts and outcomes. Full MATLAB output is
+  recorded in the stage logs.
 
 Options:
   --fresh     Clear generated Part C prepared data/results before execution.
@@ -85,6 +85,38 @@ format_duration() {
   fi
 }
 
+# Prints Git provenance for the launch state. Called before --fresh so the
+# tracked Part C artifacts it deletes do not appear as working-tree changes.
+capture_git_provenance() {
+  local git_status
+  local source_changes
+
+  if ! git -C "$REPO_ROOT" rev-parse --git-dir >/dev/null 2>&1; then
+    printf 'Git metadata unavailable: %s is not a readable Git work tree.\n' "$REPO_ROOT"
+    return 0
+  fi
+
+  git_status="$(git -C "$REPO_ROOT" status --porcelain 2>/dev/null || true)"
+  source_changes="$(printf '%s\n' "$git_status" | grep -Ev '^.. (data|results)/|^$' || true)"
+
+  printf 'Commit: %s\n' "$(git -C "$REPO_ROOT" rev-parse HEAD 2>/dev/null || printf 'unavailable')"
+  printf 'Branch: %s\n' "$(git -C "$REPO_ROOT" symbolic-ref --short -q HEAD || printf 'detached HEAD')"
+
+  if [[ -z "$git_status" ]]; then
+    printf 'Working tree: clean\n'
+  else
+    printf 'Working tree: modified\n'
+  fi
+
+  if [[ -n "$source_changes" ]]; then
+    printf 'WARNING: uncommitted changes outside data/ and results/; the run cannot be reconstructed exactly from the commit alone.\n'
+  fi
+
+  printf '\nModified and untracked files (git status --porcelain):\n%s\n' "${git_status:-(none)}"
+  printf '\nSubmodules (git submodule status; leading + = checkout differs from recorded commit, - = not initialised):\n%s\n' \
+    "$(git -C "$REPO_ROOT" submodule status --recursive 2>/dev/null || printf 'unavailable')"
+}
+
 initialize_run_logging() {
   RUN_ID="$(date '+%Y%m%d_%H%M%S')"
   RUN_LOG_DIR="$LOG_ROOT/$RUN_ID"
@@ -110,16 +142,49 @@ append_manifest() {
     "$details" >> "$MANIFEST_FILE"
 }
 
-create_partC_directories() {
-  mkdir -p \
-    "$REPO_ROOT/data/partC/raw" \
-    "$REPO_ROOT/data/partC/prepared" \
-    "$REPO_ROOT/results/partC/model_selection" \
-    "$REPO_ROOT/results/partC/forecasts" \
-    "$REPO_ROOT/results/partC/evaluation" \
-    "$REPO_ROOT/results/partC/tables" \
-    "$REPO_ROOT/results/partC/figures" \
-    "$REPO_ROOT/results/partC/logs"
+# Writes results/partC/logs/<run_id>/run_metadata.txt once per pipeline run.
+write_run_metadata() {
+  local git_provenance="$1"
+  local metadata_file="$RUN_LOG_DIR/run_metadata.txt"
+  local matlab_root
+  local version_xml
+  local ver_output
+  local ver_exit=0
+
+  matlab_root="$(cd "$(dirname "$(readlink -f "$MATLAB_BIN")")/.." && pwd)"
+  version_xml="$matlab_root/VersionInfo.xml"
+
+  # Run `ver` outside the repository so MATLAB does not auto-run startup.m.
+  ver_output="$(cd "$RUN_LOG_DIR" && "$MATLAB_BIN" -batch "ver" 2>&1)" || ver_exit=$?
+
+  {
+    printf '== Execution ==\n'
+    printf 'Run ID: %s\n' "$RUN_ID"
+    printf 'Started: %s\n' "$PIPELINE_STARTED_AT"
+    printf 'Repository: %s\n' "$REPO_ROOT"
+    printf 'Command: %s\n' "$(printf '%q ' "$0" "${args[@]}")"
+    printf 'Fresh (--fresh): %s\n' "$([[ "$fresh_run" -eq 1 ]] && printf 'yes' || printf 'no')"
+
+    printf '\n== Git provenance (captured before cleanup) ==\n%s\n' "$git_provenance"
+
+    printf '\n== MATLAB environment ==\n'
+    printf 'Executable: %s\n' "$MATLAB_BIN"
+    printf 'MATLAB root: %s\n' "$matlab_root"
+    if [[ -f "$version_xml" ]]; then
+      printf 'VersionInfo.xml release: %s\n' "$(sed -n 's:.*<release>\(.*\)</release>.*:\1:p' "$version_xml")"
+      printf 'VersionInfo.xml version: %s\n' "$(sed -n 's:.*<version>\(.*\)</version>.*:\1:p' "$version_xml")"
+      printf 'VersionInfo.xml update: %s\n' "$(sed -n 's:.*<description>\(.*\)</description>.*:\1:p' "$version_xml")"
+    else
+      printf 'VersionInfo.xml: unavailable (%s not found)\n' "$version_xml"
+    fi
+
+    if [[ "$ver_exit" -eq 0 ]]; then
+      printf '\nInstalled products (MATLAB ver; license number omitted):\n'
+      printf '%s\n' "$ver_output" | grep -v 'License Number' || true
+    else
+      printf '\nMATLAB ver unavailable (exit %d).\n' "$ver_exit"
+    fi
+  } > "$metadata_file"
 }
 
 remove_partC_contents() {
@@ -128,54 +193,6 @@ remove_partC_contents() {
   rm -rf \
     "$REPO_ROOT/data/partC/prepared" \
     "$REPO_ROOT/results/partC"
-
-  create_partC_directories
-}
-
-render_stage() {
-  local stage_index="$1"
-  local label="$2"
-  local progress="$3"
-  local state="$4"
-
-  printf '\r\033[2K[%d/5] %-30s %-22s %s' \
-    "$stage_index" \
-    "$label" \
-    "$progress" \
-    "$state"
-}
-
-current_stage_progress() {
-  local step_name="$1"
-  local log_path="$2"
-  local line
-
-  case "$step_name" in
-    partC_02_select_local_orders)
-      line="$(grep -E '^Evaluating candidate [0-9]+/[0-9]+' "$log_path" 2>/dev/null | tail -n 1 || true)"
-
-      if [[ "$line" =~ Evaluating[[:space:]]+candidate[[:space:]]+([0-9]+)/([0-9]+) ]]; then
-        printf '%s/%s candidates' "${BASH_REMATCH[1]}" "${BASH_REMATCH[2]}"
-      fi
-      ;;
-
-    partC_03_run_forecasts)
-      line="$(grep -E '^Completed origins: [0-9]+/[0-9]+' "$log_path" 2>/dev/null | tail -n 1 || true)"
-
-      if [[ "$line" =~ Completed[[:space:]]+origins:[[:space:]]+([0-9]+)/([0-9]+) ]]; then
-        printf '%s/%s origins' "${BASH_REMATCH[1]}" "${BASH_REMATCH[2]}"
-      fi
-      ;;
-  esac
-}
-
-final_stage_progress() {
-  local step_name="$1"
-  local log_path="$2"
-  local progress
-
-  progress="$(current_stage_progress "$step_name" "$log_path")"
-  printf '%s' "$progress"
 }
 
 run_matlab_script() {
@@ -183,53 +200,29 @@ run_matlab_script() {
   local step_name="$2"
   local label="$3"
   local description="$4"
-  local script_path="$5"
   local log_path="$RUN_LOG_DIR/${step_name}.log"
 
   local matlab_code
   local start_epoch
   local elapsed_secs
-  local matlab_pid
   local exit_code
-  local progress=""
 
-  matlab_code="warning('off', 'backtrace'); try; startup; addpath(genpath('${REPO_ROOT}/third_party')); run('${script_path}'); catch ME; fprintf(2, '=== MATLAB ERROR ===\\n'); fprintf(2, 'Message: %s\\n', ME.message); fprintf(2, 'Stack trace (most recent first):\\n'); for k = 1:numel(ME.stack); fprintf(2, '  %s:%d in %s\\n', ME.stack(k).file, ME.stack(k).line, ME.stack(k).name); end; rethrow(ME); end"
+  matlab_code="addpath(genpath('third_party')); startup; ${step_name};"
 
   log_status "Starting ${description}"
   append_manifest "$step_name" "started" "$log_path" "$description"
 
-  : > "$log_path"
   start_epoch="$(date +%s)"
+  printf '[%d/5] %s\n' "$stage_index" "$label"
 
-  render_stage "$stage_index" "$label" "" "running"
-
-  "$MATLAB_BIN" -batch "$matlab_code" > "$log_path" 2>&1 &
-  matlab_pid=$!
-
-  while kill -0 "$matlab_pid" 2>/dev/null; do
-    progress="$(current_stage_progress "$step_name" "$log_path")"
-    render_stage "$stage_index" "$label" "$progress" "running"
-    sleep 1
-  done
-
-  set +e
-  wait "$matlab_pid"
-  exit_code=$?
-  set -e
-
-  elapsed_secs=$(( $(date +%s) - start_epoch ))
-
-  if [[ "$exit_code" -eq 0 ]]; then
-    progress="$(final_stage_progress "$step_name" "$log_path")"
-    render_stage "$stage_index" "$label" "$progress" "✓ $(format_duration "$elapsed_secs")"
-    printf '\n'
-
+  if "$MATLAB_BIN" -batch "$matlab_code" > "$log_path" 2>&1; then
+    elapsed_secs=$(( $(date +%s) - start_epoch ))
+    printf '  completed (%s)\n' "$(format_duration "$elapsed_secs")"
     log_status "Completed ${description} in ${elapsed_secs}s"
     append_manifest "$step_name" "completed" "$log_path" "${elapsed_secs}s"
   else
-    render_stage "$stage_index" "$label" "$progress" "✗ failed"
-    printf '\n'
-
+    exit_code=$?
+    elapsed_secs=$(( $(date +%s) - start_epoch ))
     log_status "Failed ${description} after ${elapsed_secs}s (exit ${exit_code}). Log: ${log_path}"
     append_manifest "$step_name" "failed" "$log_path" "exit=${exit_code}; elapsed=${elapsed_secs}s"
 
@@ -244,6 +237,7 @@ run_matlab_script() {
 }
 
 fresh_run=0
+args=("$@")
 
 while [[ "$#" -gt 0 ]]; do
   case "$1" in
@@ -270,12 +264,12 @@ fi
 
 [[ -x "$MATLAB_BIN" ]] || die "MATLAB binary not found or not executable: $MATLAB_BIN"
 
+GIT_PROVENANCE="$(capture_git_provenance)"
+
 cd "$REPO_ROOT"
 
 if [[ "$fresh_run" -eq 1 ]]; then
   remove_partC_contents
-else
-  create_partC_directories
 fi
 
 initialize_run_logging
@@ -289,42 +283,39 @@ log_status "Pipeline started"
 
 printf 'Part C real-data transfer/adaptation pipeline\n'
 printf 'Run: %s\n' "$RUN_ID"
-printf 'Started: %s\n\n' "$PIPELINE_STARTED_AT"
+printf 'Started: %s\n' "$PIPELINE_STARTED_AT"
+printf 'Metadata: results/partC/logs/%s/run_metadata.txt\n\n' "$RUN_ID"
+write_run_metadata "$GIT_PROVENANCE"
 
 run_matlab_script \
   1 \
   "partC_01_prepare_data" \
   "Prepare real-data input" \
-  "Preparing Part C real-data input" \
-  "scripts/partC/partC_01_prepare_data.m"
+  "Preparing Part C real-data input"
 
 run_matlab_script \
   2 \
   "partC_02_select_local_orders" \
   "Select local orders" \
-  "Selecting local Part C model orders" \
-  "scripts/partC/partC_02_select_local_orders.m"
+  "Selecting local Part C model orders"
 
 run_matlab_script \
   3 \
   "partC_03_run_forecasts" \
   "Run forecasts" \
-  "Running Part C transfer/adaptation forecasts" \
-  "scripts/partC/partC_03_run_forecasts.m"
+  "Running Part C transfer/adaptation forecasts"
 
 run_matlab_script \
   4 \
   "partC_04_evaluate_forecasts" \
   "Evaluate forecasts" \
-  "Evaluating Part C held-out forecast performance" \
-  "scripts/partC/partC_04_evaluate_forecasts.m"
+  "Evaluating Part C held-out forecast performance"
 
 run_matlab_script \
   5 \
   "partC_05_generate_figures" \
   "Generate thesis figures" \
-  "Generating Part C thesis figures" \
-  "scripts/partC/partC_05_generate_figures.m"
+  "Generating Part C thesis figures"
 
 PIPELINE_FINISHED_AT="$(timestamp_now)"
 PIPELINE_ELAPSED_SECS=$(( $(date +%s) - PIPELINE_STARTED_EPOCH ))

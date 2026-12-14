@@ -32,9 +32,8 @@ Description:
   estimates; forecast I with persistence, oracle, and Part A-selected AR/None
   and ARX/I Rt drivers; evaluate the forecasts against the synthetic truth on
   the primary (persistence, oracle, ARX/I) and extended (all four methods)
-  matched sets; and generate the Part B figures. Both Part A selection
-  artifacts must exist; their compatibility with the current selection
-  protocol is checked by partB_02 before any forecast is made.
+  matched sets; and generate the Part B figures. Forecasting uses the
+  selected configurations from the two required Part A handover files.
 
   Each invocation creates a timestamped run folder under:
     results/partB/logs/<run_id>/
@@ -113,16 +112,6 @@ capture_git_provenance() {
     "$(git -C "$REPO_ROOT" submodule status --recursive 2>/dev/null || printf 'unavailable')"
 }
 
-create_partB_directories() {
-  mkdir -p \
-    "$REPO_ROOT/data/partB" \
-    "$REPO_ROOT/results/partB/forecasts" \
-    "$REPO_ROOT/results/partB/evaluation" \
-    "$REPO_ROOT/results/partB/tables" \
-    "$REPO_ROOT/results/partB/figures" \
-    "$REPO_ROOT/results/partB/logs"
-}
-
 # Deletes exactly data/partB and results/partB below the resolved repository
 # root, refusing symlinks and any target that resolves outside the repository.
 remove_partB_contents() {
@@ -142,8 +131,6 @@ remove_partB_contents() {
 
     rm -rf -- "$target"
   done
-
-  create_partB_directories
 }
 
 initialize_run_logging() {
@@ -216,37 +203,6 @@ write_run_metadata() {
   } > "$metadata_file"
 }
 
-render_stage() {
-  local stage_index="$1"
-  local label="$2"
-  local progress="$3"
-  local state="$4"
-
-  printf '\r\033[2K[%d/4] %-44s %-20s %s' "$stage_index" "$label" "$progress" "$state"
-}
-
-current_stage_progress() {
-  local step_name="$1"
-  local log_path="$2"
-  local completed
-  local line
-
-  case "$step_name" in
-    partB_01_prepare_datasets)
-      completed="$(grep -Ec '^  - ' "$log_path" 2>/dev/null || true)"
-      if (( completed > 0 )); then
-        printf '%d datasets' "$completed"
-      fi
-      ;;
-    partB_02_run_forecasts)
-      line="$(grep -E '^Dataset [0-9]+/[0-9]+' "$log_path" 2>/dev/null | tail -n 1 || true)"
-      if [[ "$line" =~ ^Dataset[[:space:]]+([0-9]+)/([0-9]+) ]]; then
-        printf '%s/%s datasets' "${BASH_REMATCH[1]}" "${BASH_REMATCH[2]}"
-      fi
-      ;;
-  esac
-}
-
 run_matlab_script() {
   local stage_index="$1"
   local step_name="$2"
@@ -255,46 +211,24 @@ run_matlab_script() {
   local matlab_code
   local start_epoch
   local elapsed_secs
-  local matlab_pid
   local exit_code
-  local progress=""
 
-  matlab_code="warning('off', 'backtrace'); addpath(genpath('third_party')); startup; ${step_name};"
+  matlab_code="addpath(genpath('third_party')); startup; ${step_name};"
 
   log_status "Starting [${stage_index}/4] ${label}"
   append_manifest "$step_name" "started" "$log_path" "$label"
 
-  : > "$log_path"
   start_epoch="$(date +%s)"
-  render_stage "$stage_index" "$label" "" "running"
+  printf '[%d/4] %s\n' "$stage_index" "$label"
 
-  "$MATLAB_BIN" -batch "$matlab_code" > "$log_path" 2>&1 &
-  matlab_pid=$!
-
-  while kill -0 "$matlab_pid" 2>/dev/null; do
-    progress="$(current_stage_progress "$step_name" "$log_path")"
-    render_stage "$stage_index" "$label" "$progress" "running"
-    sleep 1
-  done
-
-  set +e
-  wait "$matlab_pid"
-  exit_code=$?
-  set -e
-
-  elapsed_secs=$(( $(date +%s) - start_epoch ))
-
-  if [[ "$exit_code" -eq 0 ]]; then
-    progress="$(current_stage_progress "$step_name" "$log_path")"
-    render_stage "$stage_index" "$label" "$progress" "✓ $(format_duration "$elapsed_secs")"
-    printf '\n'
-
+  if "$MATLAB_BIN" -batch "$matlab_code" > "$log_path" 2>&1; then
+    elapsed_secs=$(( $(date +%s) - start_epoch ))
+    printf '  completed (%s)\n' "$(format_duration "$elapsed_secs")"
     log_status "Completed [${stage_index}/4] ${label} in ${elapsed_secs}s"
     append_manifest "$step_name" "completed" "$log_path" "duration=${elapsed_secs}s"
   else
-    render_stage "$stage_index" "$label" "$progress" "✗ failed"
-    printf '\n'
-
+    exit_code=$?
+    elapsed_secs=$(( $(date +%s) - start_epoch ))
     log_status "Failed [${stage_index}/4] ${label} after ${elapsed_secs}s (exit ${exit_code}). Log: ${log_path}"
     append_manifest "$step_name" "failed" "$log_path" "exit=${exit_code}; duration=${elapsed_secs}s"
 
@@ -341,8 +275,6 @@ cd "$REPO_ROOT"
 
 if [[ "$fresh_run" -eq 1 ]]; then
   remove_partB_contents
-else
-  create_partB_directories
 fi
 
 initialize_run_logging

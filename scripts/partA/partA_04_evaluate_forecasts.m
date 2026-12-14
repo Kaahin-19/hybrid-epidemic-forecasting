@@ -9,7 +9,7 @@
 %
 %   Workflow:
 %       1. Initialize the evaluation paths.
-%       2. Check, classify, and load the compatible Part A artifacts.
+%       2. Load Part A artifacts and classify selection outcomes.
 %       3. Score the forecasts and the persistence reference.
 %       4. Summarise the model-selection evidence.
 %       5. Aggregate the scores hierarchically.
@@ -21,7 +21,7 @@
 %            COMPUTE_STRATIFIED_MEAN.
 %
 % A. M. Kaahin 2026-02-19
-% Modified: 2026-12-04
+% Modified: 2026-12-14
 
 %% 1. Initialization
 clear; close all; clc;
@@ -32,16 +32,7 @@ cfg            = partA_config();
 evaluation_dir = cfg.output.score_dir;
 table_dir      = cfg.output.table_dir;
 
-if ~exist(evaluation_dir, 'dir'), mkdir(evaluation_dir); end
-if ~exist(table_dir, 'dir'), mkdir(table_dir); end
-
-%% 2. Artifact Compatibility and Loading
-incompatible = local_incompatible_artifacts(cfg);
-
-if ~isempty(incompatible)
-    error('PARTA_04:IncompatibleArtifact', 'These Part A artifacts were produced under a different configuration or artifact schema: %s. Rerun the affected configurations or use ./run_partA_pipeline.sh --fresh.', strjoin(incompatible, ', '));
-end
-
+%% 2. Selection Outcomes and Forecast Artifacts
 [selections, forecast_artifacts, configuration_status] = local_load_artifacts(cfg);
 
 if isempty(forecast_artifacts)
@@ -120,30 +111,6 @@ local_write_table(table_dir, 'partA_04_configuration_status.csv', configuration_
 fprintf('=== Part A Forecast Evaluation Complete ===\n\n');
 
 %% 7. Local Functions
-function incompatible = local_incompatible_artifacts(cfg)
-%LOCAL_INCOMPATIBLE_ARTIFACTS List Part A artifacts whose snapshot differs from the current configuration.
-files = [dir(fullfile(cfg.output.model_selection_dir, 'partA_*.mat')); dir(fullfile(cfg.output.forecast_dir, 'partA_*.mat'))];
-names           = string({files.name}).';
-is_incompatible = false(numel(files), 1);
-
-for i = 1:numel(files)
-    loaded = load(fullfile(files(i).folder, files(i).name), 'snapshot');
-
-    if startsWith(names(i), ["partA_02_forecast_", "partA_03_forecast_"])
-        expected = cfg.snapshot.forecast;
-    else
-        expected = cfg.snapshot.selection;
-    end
-
-    expected.model_type = loaded.snapshot.model_type;
-    expected.exo_mode   = loaded.snapshot.exo_mode;
-
-    is_incompatible(i) = ~isequaln(loaded.snapshot, expected);
-end
-
-incompatible = names(is_incompatible);
-end
-
 function [selections, forecast_artifacts, status] = local_load_artifacts(cfg)
 %LOCAL_LOAD_ARTIFACTS Classify each configuration by its selection outcome and load its matching artifacts.
 configurations = cfg.run.valid_configurations;
@@ -167,9 +134,8 @@ for c = 1:num_configs
 
     has = cell2struct(num2cell(present), fieldnames(paths));
 
-    if ~has.development || has.handover == has.no_feasible
-        names = string(fieldnames(paths));
-        error('PARTA_04:IncompleteSelection', 'The selection artifacts of %s do not record one selection outcome (a final configuration handover or a no-feasible-candidate record); its last partA_02 run stopped before recording one. Present: %s. Rerun partA_02 for this configuration.', suffix, strjoin(names(present), ', '));
+    if has.handover == has.no_feasible
+        error('PARTA_04:IncompleteSelection', 'Expected one recorded selection outcome for %s.', suffix);
     end
 
     if has.handover
@@ -190,27 +156,17 @@ for c = 1:num_configs
         stage = stages(k);
 
         if stage_status(k) == "not_applicable"
-            if has.(stage)
-                error('PARTA_04:InconsistentSelection', 'The %s artifact of %s belongs to a stage that its recorded selection outcome (no feasible candidate in %s, selection %s) makes not applicable. Rerun partA_02 for this configuration.', stage, suffix, failed_stage, outcome.selection_id);
-            end
             continue;
         end
 
-        if ~has.(stage)
-            if stage ~= "assessment"
-                error('PARTA_04:IncompleteSelection', 'The %s artifact of %s is missing (selection %s): %s. Rerun partA_02 for this configuration.', stage, suffix, outcome.selection_id, paths.(stage));
-            end
+        if stage == "assessment" && ~has.assessment
             continue;
         end
 
         artifacts.(stage) = load(paths.(stage));
 
-        if stage == "assessment" && (artifacts.assessment.selection_id ~= outcome.selection_id || ~isequal(artifacts.assessment.configuration, outcome.selected_configuration))
-            error('PARTA_04:StaleAssessment', 'The assessment artifact of %s was generated from an earlier selection (%s, current %s). Rerun partA_03 for this configuration.', suffix, artifacts.assessment.selection_id, outcome.selection_id);
-        end
-
         if artifacts.(stage).selection_id ~= outcome.selection_id
-            error('PARTA_04:InconsistentSelection', 'The selection artifacts of %s come from different partA_02 runs (%s artifact %s, recorded outcome %s). Rerun partA_02 for this configuration.', suffix, stage, artifacts.(stage).selection_id, outcome.selection_id);
+            error('PARTA_04:InconsistentSelection', 'The %s artifact of %s belongs to a different selection run.', stage, suffix);
         end
 
         if stage == "assessment"
@@ -218,7 +174,13 @@ for c = 1:num_configs
         end
 
         if any(stage == forecast_stages)
-            forecast_artifacts{stage == forecast_stages, c} = artifacts.(stage);
+            forecast = artifacts.(stage);
+            if forecast.horizon ~= cfg.forecast.horizon || ~isequal(forecast.wis_alphas, cfg.forecast.wis_alphas) || ...
+                    forecast.snapshot.min_window ~= cfg.forecast.min_window || forecast.snapshot.step_size ~= cfg.forecast.step_size || ...
+                    ~isequaln(forecast.snapshot.design, cfg.snapshot.design)
+                error('PARTA_04:ForecastComparisonMismatch', 'The %s forecast of %s uses a different evaluation population, horizon, or interval grid.', stage, suffix);
+            end
+            forecast_artifacts{stage == forecast_stages, c} = forecast;
         end
     end
 
