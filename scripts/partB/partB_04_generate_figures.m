@@ -306,12 +306,10 @@ for p = 1:num_panels
     ylim(ax, y_limits);
     present_ids = case_ids(present);
     for i = 1:numel(present_ids)
-        row       = condition_rows(condition_rows.Case == present_ids(i), :);
-        box_label = [sprintf("{\\itn} = %d", sum(rows.Case == present_ids(i))); sprintf("%.0f%%", 100 * mean(rows.CandidateBetter(rows.Case == present_ids(i))))];
-        if ~row.Complete
-            box_label(end + 1) = "(incomplete)";
-        end
-        text(ax, i, y_limits(2) - 0.03 * diff(y_limits), box_label, 'HorizontalAlignment', 'center', 'VerticalAlignment', 'top', 'FontName', style.font_name, 'FontSize', style.tick_font_size - 1, 'Interpreter', 'tex');
+        row             = condition_rows(condition_rows.Case == present_ids(i), :);
+        box_label       = [sprintf("{\\itn} = %d", sum(rows.Case == present_ids(i))); sprintf("%.0f%%", 100 * mean(rows.CandidateBetter(rows.Case == present_ids(i)))); "(incomplete)"];
+        num_label_lines = 2 + ~row.Complete;
+        text(ax, i, y_limits(2) - 0.03 * diff(y_limits), box_label(1:num_label_lines), 'HorizontalAlignment', 'center', 'VerticalAlignment', 'top', 'FontName', style.font_name, 'FontSize', style.tick_font_size - 1, 'Interpreter', 'tex');
     end
 end
 
