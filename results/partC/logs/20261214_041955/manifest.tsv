@@ -1,0 +1,11 @@
+Timestamp	Step	Status	LogFile	Details
+2026-12-14 04:19:59	partC_01_prepare_data	started	/home/kaahin/degree_project/hybrid-epidemic-forecasting/results/partC/logs/20261214_041955/partC_01_prepare_data.log	Preparing Part C real-data input
+2026-12-14 04:20:05	partC_01_prepare_data	completed	/home/kaahin/degree_project/hybrid-epidemic-forecasting/results/partC/logs/20261214_041955/partC_01_prepare_data.log	6s
+2026-12-14 04:20:05	partC_02_select_local_orders	started	/home/kaahin/degree_project/hybrid-epidemic-forecasting/results/partC/logs/20261214_041955/partC_02_select_local_orders.log	Selecting local Part C model orders
+2026-12-14 04:20:37	partC_02_select_local_orders	completed	/home/kaahin/degree_project/hybrid-epidemic-forecasting/results/partC/logs/20261214_041955/partC_02_select_local_orders.log	32s
+2026-12-14 04:20:37	partC_03_run_forecasts	started	/home/kaahin/degree_project/hybrid-epidemic-forecasting/results/partC/logs/20261214_041955/partC_03_run_forecasts.log	Running Part C transfer/adaptation forecasts
+2026-12-14 04:21:04	partC_03_run_forecasts	completed	/home/kaahin/degree_project/hybrid-epidemic-forecasting/results/partC/logs/20261214_041955/partC_03_run_forecasts.log	27s
+2026-12-14 04:21:04	partC_04_evaluate_forecasts	started	/home/kaahin/degree_project/hybrid-epidemic-forecasting/results/partC/logs/20261214_041955/partC_04_evaluate_forecasts.log	Evaluating Part C held-out forecast performance
+2026-12-14 04:21:10	partC_04_evaluate_forecasts	completed	/home/kaahin/degree_project/hybrid-epidemic-forecasting/results/partC/logs/20261214_041955/partC_04_evaluate_forecasts.log	6s
+2026-12-14 04:21:10	partC_05_generate_figures	started	/home/kaahin/degree_project/hybrid-epidemic-forecasting/results/partC/logs/20261214_041955/partC_05_generate_figures.log	Generating Part C thesis figures
+2026-12-14 04:21:34	partC_05_generate_figures	completed	/home/kaahin/degree_project/hybrid-epidemic-forecasting/results/partC/logs/20261214_041955/partC_05_generate_figures.log	24s
