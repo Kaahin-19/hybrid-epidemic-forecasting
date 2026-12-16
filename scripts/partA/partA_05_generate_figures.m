@@ -18,7 +18,7 @@
 %            PLOT_DISTRIBUTION, APPLY_PANEL_STYLE.
 %
 % A. M. Kaahin 2026-06-01
-% Modified: 2026-12-14
+% Modified: 2026-12-16
 
 %% 1. Initialization
 clear; close all; clc;
@@ -211,7 +211,7 @@ else
         fig = figure('Visible', 'off', 'Units', 'centimeters', 'Position', [2, 2, 17.0, 9.5], 'Color', 'w');
         ax  = axes('Parent', fig);
 
-        dist_spec = struct('x', categorical(local_configuration_label(window_scores.Model, window_scores.ExoMode), configuration_labels), 'y', window_scores.WindowWIS, 'group', categorical(family_names(family_pos), family_names), 'color_order', style.palette, 'style', struct('x_label', "Model / exogenous mode", 'y_label', "Window WIS (log scale)", 'y_limits', 10 .^ [floor(log10(min(positive_wis))), ceil(log10(max(positive_wis)))], 'x_tick_rotation', 30, 'grid', true, 'axis_font_size', style.axis_font_size, 'tick_font_size', style.tick_font_size, 'font_name', style.font_name));
+        dist_spec = struct('x', categorical(local_display_label(local_configuration_label(window_scores.Model, window_scores.ExoMode)), local_display_label(configuration_labels)), 'y', window_scores.WindowWIS, 'group', categorical(family_names(family_pos), family_names), 'color_order', style.palette, 'style', struct('x_label', "Model and mechanistic inputs", 'y_label', "Window WIS (log scale)", 'y_limits', 10 .^ [floor(log10(min(positive_wis))), ceil(log10(max(positive_wis)))], 'x_tick_rotation', 30, 'grid', true, 'axis_font_size', style.axis_font_size, 'tick_font_size', style.tick_font_size, 'font_name', style.font_name));
 
         [h, labels] = plot_distribution(ax, dist_spec);
         set(ax, 'YScale', 'log', 'YMinorGrid', 'off');
@@ -277,7 +277,7 @@ else
             spec = struct('series', local_i_projection_series(group_summary, style), 'style', struct('x_limits', [1, cfg.forecast.horizon], 'y_limits', [0, projection_y_max], 'grid', true, 'axis_font_size', style.axis_font_size, 'tick_font_size', style.tick_font_size, 'font_name', style.font_name));
 
             [h, labels] = plot_series(ax, spec);
-            title(ax, projection_groups(i), 'Interpreter', 'none', 'FontName', style.font_name, 'FontSize', style.axis_font_size, 'FontWeight', 'normal');
+            title(ax, local_display_label(projection_groups(i)), 'Interpreter', 'tex', 'FontName', style.font_name, 'FontSize', style.axis_font_size, 'FontWeight', 'normal');
         end
 
         xlabel(tl, "Forecast horizon, {\ith} (days)", 'Interpreter', 'tex', 'FontName', style.font_name, 'FontSize', style.axis_font_size);
@@ -329,7 +329,7 @@ else
                 text(ax, 0.5, 0.5, ["No feasible"; sprintf("candidate (0/%d)", height(group_candidates))], 'Units', 'normalized', 'HorizontalAlignment', 'center', 'FontName', style.font_name, 'FontSize', style.tick_font_size);
             end
 
-            title(ax, groups(i), 'Interpreter', 'none', 'FontName', style.font_name, 'FontSize', style.axis_font_size, 'FontWeight', 'normal');
+            title(ax, local_display_label(groups(i)), 'Interpreter', 'tex', 'FontName', style.font_name, 'FontSize', style.axis_font_size, 'FontWeight', 'normal');
         end
 
         xlabel(tl, "Candidate complexity (estimated coefficients)", 'Interpreter', 'tex', 'FontName', style.font_name, 'FontSize', style.axis_font_size);
@@ -392,8 +392,8 @@ else
             fprintf('Preliminary configurations infeasible on the refinement data, shown as means over available origins: %s.\n', strjoin(local_configuration_label(infeasible.Model, infeasible.ExoMode), ", "));
         end
 
-        set(ax, 'XTickLabel', groups, 'XTickLabelRotation', 30);
-        xlabel(tl, "Model / exogenous mode", 'Interpreter', 'tex', 'FontName', style.font_name, 'FontSize', style.axis_font_size);
+        set(ax, 'XTickLabel', local_display_label(groups), 'XTickLabelRotation', 30);
+        xlabel(tl, "Model and mechanistic inputs", 'Interpreter', 'tex', 'FontName', style.font_name, 'FontSize', style.axis_font_size);
         ylabel(tl, "Mean WIS on the refinement data (log scale)", 'Interpreter', 'tex', 'FontName', style.font_name, 'FontSize', style.axis_font_size);
         local_tile_legend(legend_handles, legend_labels, style);
 
@@ -429,10 +429,10 @@ else
     fig = figure('Visible', 'off', 'Units', 'centimeters', 'Position', [2, 2, 17.0, 9.5], 'Color', 'w');
     ax  = axes('Parent', fig);
 
-    spec = struct('series', local_series_with_data(series), 'style', struct('x_label', "Model / exogenous mode", 'y_label', "Fraction", 'x_limits', [0.5, numel(groups) + 0.5], 'y_limits', [0, 1.05], 'grid', true, 'axis_font_size', style.axis_font_size, 'tick_font_size', style.tick_font_size, 'font_name', style.font_name));
+    spec = struct('series', local_series_with_data(series), 'style', struct('x_label', "Model and mechanistic inputs", 'y_label', "Fraction", 'x_limits', [0.5, numel(groups) + 0.5], 'y_limits', [0, 1.05], 'grid', true, 'axis_font_size', style.axis_font_size, 'tick_font_size', style.tick_font_size, 'font_name', style.font_name));
 
     [h, labels] = plot_series(ax, spec);
-    set(ax, 'XTick', 1:numel(groups), 'XTickLabel', groups, 'XTickLabelRotation', 30);
+    set(ax, 'XTick', 1:numel(groups), 'XTickLabel', local_display_label(groups), 'XTickLabelRotation', 30);
     local_apply_legend(ax, h, labels, style, 2);
 
     exportgraphics(fig, fullfile(figure_dir, 'partA_05_feasibility_summary.pdf'), 'ContentType', 'vector');
@@ -515,7 +515,7 @@ for i = 1:numel(groups)
     series(i).line_width  = style.line_width;
     series(i).marker      = markers(mod(i - 1, numel(markers)) + 1);
     series(i).marker_size = style.marker_size;
-    series(i).label       = groups(i);
+    series(i).label       = local_display_label(groups(i));
 
     if groups(i) == "Persistence"
         series(i).color      = [0, 0, 0];
@@ -571,6 +571,16 @@ exo_order   = ["None"; "S"; "I"; "Both"];
 ranked = unique([model_rank, exo_rank], 'rows');
 
 labels = local_configuration_label(model_order(ranked(:, 1)), exo_order(ranked(:, 2)));
+end
+
+function labels = local_display_label(configuration_labels)
+%LOCAL_DISPLAY_LABEL Convert model/input configuration labels to scientific display labels.
+input_ids    = ["None"; "S"; "I"; "Both"];
+input_labels = [""; " ({\itS})"; " ({\itI})"; " ({\itS}, {\itI})"];
+[has_input, input_pos] = ismember(extractAfter(configuration_labels, "/"), input_ids);
+
+labels = configuration_labels;
+labels(has_input) = extractBefore(configuration_labels(has_input), "/") + input_labels(input_pos(has_input));
 end
 
 function series = local_i_projection_series(summary, style)
