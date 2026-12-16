@@ -109,11 +109,11 @@ for r = 1:n_rows
         series              = repmat(local_series_template(), 2 + numel(available_methods), 1);
 
         s = local_series_template();
-        s.x = dataset.tspan([history; future(2:end)]); s.y = dataset.I_true([history; future(2:end)]); s.color = [0, 0, 0]; s.line_width = style.truth_line_width; s.label = "Synthetic truth {\itI}";
+        s.x = dataset.tspan([history; future(2:end)]); s.y = dataset.I_true([history; future(2:end)]); s.color = [0, 0, 0]; s.line_width = style.truth_line_width; s.label = "Synthetic truth";
         series(1) = s;
 
         s = local_series_template();
-        s.x = dataset.tspan(history); s.y = dataset.I_estimated(history); s.color = [0.45, 0.45, 0.45]; s.line_style = "--"; s.line_width = style.line_width; s.label = "Estimated history {\itI}";
+        s.x = dataset.tspan(history); s.y = dataset.I_estimated(history); s.color = [0.45, 0.45, 0.45]; s.line_style = "--"; s.line_width = style.line_width; s.label = "Reconstructed history";
         series(2) = s;
 
         for k = 1:numel(available_methods)
