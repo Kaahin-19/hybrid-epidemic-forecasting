@@ -15,7 +15,7 @@
 %            PLOT_DISTRIBUTION, APPLY_PANEL_STYLE.
 %
 % A. M. Kaahin 2026-07-18
-% Modified: 2026-12-14
+% Modified: 2026-12-16
 
 %% 1. Initialization
 clear; close all; clc;
@@ -371,8 +371,8 @@ for m = 1:numel(method_ids)
     switch method_ids(m)
         case "persistence"; labels(m) = "Persistence"; colors(m, :) = [0.902, 0.624, 0.000];
         case "oracle";      labels(m) = "Oracle";      colors(m, :) = [0.000, 0.447, 0.698];
-        case "ar";          labels(m) = "AR/None";     colors(m, :) = [0.800, 0.475, 0.655];
-        case "arx";         labels(m) = "ARX/I";       colors(m, :) = [0.000, 0.620, 0.451];
+        case "ar";          labels(m) = "AR";          colors(m, :) = [0.800, 0.475, 0.655];
+        case "arx";         labels(m) = "ARX";         colors(m, :) = [0.000, 0.620, 0.451];
     end
 end
 end
