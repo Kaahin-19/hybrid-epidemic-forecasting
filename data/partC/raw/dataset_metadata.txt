@@ -1,0 +1,9 @@
+Dataset: WHO COVID-19 global daily data (Daily frequency reporting of new COVID-19 cases and deaths by date reported to WHO)
+File: data/partC/raw/WHO-COVID-19-global-daily-data.csv
+Source URL: https://srhdpeuwpubsa.blob.core.windows.net/whdh/COVID/WHO-COVID-19-global-daily-data.csv
+Source last modified (UTC): 2026-12-16T10:43:54Z (HTTP Last-Modified: Wed, 16 Dec 2026 10:43:54 GMT)
+HTTP ETag: 0x8DF5B617B22A26C
+Publisher Content-MD5: qDhTQD+8d9trhJ8ike2dkA== (verified against the downloaded content)
+Acquired (UTC): 2026-12-17T17:44:06Z
+SHA-256: a9e9174c5b2c2a75674dcd64e164f2361b7293cfc5552071ca0e8b15cba554b9
+Size (bytes): 27540928

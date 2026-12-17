@@ -1,0 +1,16 @@
+[2026-12-17 18:45:15] Run ID: 20261217_184515
+[2026-12-17 18:45:15] Running Part C real-data transfer/adaptation pipeline
+[2026-12-17 18:45:15] Pipeline started
+[2026-12-17 18:45:22] Starting Preparing Part C real-data input
+[2026-12-17 18:45:30] Completed Preparing Part C real-data input in 8s
+[2026-12-17 18:45:30] Starting Selecting local Part C model orders
+[2026-12-17 18:46:04] Completed Selecting local Part C model orders in 34s
+[2026-12-17 18:46:04] Starting Running Part C transfer/adaptation forecasts
+[2026-12-17 18:46:33] Completed Running Part C transfer/adaptation forecasts in 29s
+[2026-12-17 18:46:33] Starting Evaluating Part C held-out forecast performance
+[2026-12-17 18:46:38] Completed Evaluating Part C held-out forecast performance in 5s
+[2026-12-17 18:46:38] Starting Generating Part C thesis figures
+[2026-12-17 18:47:04] Completed Generating Part C thesis figures in 26s
+[2026-12-17 18:47:04] Part C real-data transfer/adaptation pipeline completed successfully in 109s
+[2026-12-17 18:47:04] Thesis-level figures generated under: /home/kaahin/degree_project/hybrid-epidemic-forecasting/results/partC/figures
+[2026-12-17 18:47:04] Run logs saved to: /home/kaahin/degree_project/hybrid-epidemic-forecasting/results/partC/logs/20261217_184515

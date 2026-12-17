@@ -1,21 +1,47 @@
 == Execution ==
-Run ID: 20261214_041955
-Started: 2026-12-14 04:19:55
+Run ID: 20261217_184515
+Started: 2026-12-17 18:45:15
 Repository: /home/kaahin/degree_project/hybrid-epidemic-forecasting
 Command: ./run_partC_pipeline.sh --fresh 
 Fresh (--fresh): yes
 
 == Git provenance (captured before cleanup) ==
-Commit: 94a4c0bc79473c9f3c3d165b7527cc3c98a547f2
+Commit: 0645425844707425e466c3f25a413ffe9225cbb3
 Branch: dev
-Working tree: clean
+Working tree: modified
 
 Modified and untracked files (git status --porcelain):
-(none)
+ M data/partC/raw/WHO-COVID-19-global-daily-data.csv
+?? data/partC/raw/dataset_metadata.txt
 
 Submodules (git submodule status; leading + = checkout differs from recorded commit, - = not initialised):
  4e0183b0b3e6150d4d810c44e7a7151b66410f56 third_party/stenglib (heads/master)
  f75526ca077202d6837e2088ae1fcc6ed61e2fbc third_party/urdme (v1.3.0-44-gf75526c)
+
+== Dataset provenance (verified before cleanup) ==
+Dataset file: /home/kaahin/degree_project/hybrid-epidemic-forecasting/data/partC/raw/WHO-COVID-19-global-daily-data.csv
+Metadata file: /home/kaahin/degree_project/hybrid-epidemic-forecasting/data/partC/raw/dataset_metadata.txt
+Verified SHA-256: a9e9174c5b2c2a75674dcd64e164f2361b7293cfc5552071ca0e8b15cba554b9
+Integrity verification: passed (SHA-256 of the dataset file equals the recorded SHA-256)
+
+Recorded dataset metadata (dataset_metadata.txt):
+Dataset: WHO COVID-19 global daily data (Daily frequency reporting of new COVID-19 cases and deaths by date reported to WHO)
+File: data/partC/raw/WHO-COVID-19-global-daily-data.csv
+Source URL: https://srhdpeuwpubsa.blob.core.windows.net/whdh/COVID/WHO-COVID-19-global-daily-data.csv
+Source last modified (UTC): 2026-12-16T10:43:54Z (HTTP Last-Modified: Wed, 16 Dec 2026 10:43:54 GMT)
+HTTP ETag: 0x8DF5B617B22A26C
+Publisher Content-MD5: qDhTQD+8d9trhJ8ike2dkA== (verified against the downloaded content)
+Acquired (UTC): 2026-12-17T17:44:06Z
+SHA-256: a9e9174c5b2c2a75674dcd64e164f2361b7293cfc5552071ca0e8b15cba554b9
+Size (bytes): 27540928
+
+== Operating system ==
+Source: /etc/os-release
+PRETTY_NAME: Ubuntu 24.04.5 LTS
+NAME: Ubuntu
+VERSION: 24.04.5 LTS (Noble Numbat)
+VERSION_ID: 24.04
+ID: ubuntu
 
 == MATLAB environment ==
 Executable: /home/kaahin/MATLAB/R2025b/bin/matlab
