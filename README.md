@@ -20,6 +20,7 @@ The implementation is divided into three major phases as outlined in the project
 
 * **`config/`**: Stores central configuration functions for Part A synthetic model design, Part B infectious-population forecasting, and Part C real-data adaptation.
 * **`data/`**: Contains the Part A development, refinement, and assessment SIRS datasets under `data/partA/`, synthetic truth, incidence observations, and historical estimates under `data/partB/`, and WHO COVID-19 raw inputs under `data/partC/raw/` with prepared real-data artifacts under `data/partC/prepared/`.
+* **`docs/`**: Contains the computational provenance record of the retained experimental results and figures.
 * **`results/`**: Stores generated outputs, with Part A artifacts under `results/partA/` including `model_selection/`, `forecasts/`, `evaluation/`, `figures/`, `tables/`, and `logs/`; Part B artifacts include `forecasts/`, `evaluation/`, `figures/`, `tables/`, and `logs/`; Part C artifacts additionally include local model selections under `results/partC/model_selection/`.
 * **`scripts/`**: Contains high-level execution scripts, with the five-stage Part A pipeline under `scripts/partA/`, the four-stage Part B pipeline under `scripts/partB/`, and the five-stage Part C pipeline under `scripts/partC/`.
 * **`src/`**: Core functional modules, separated into `scenarios/` (prescribed $R_t$ signal generation), `epidemic/` (SIRS/SEIRS stepping, incidence-based inversion, renewal estimation, and state reconstruction), `forecasting/` (expanding-window construction and bootstrap forecasting), `scoring/` (forecast metrics and diagnostics), and `visualization/` (reusable plotting and styling helpers).
@@ -37,6 +38,10 @@ The implementation is divided into three major phases as outlined in the project
 * **`config/partA_config.m`**: Defines the Part A synthetic scenarios, SIRS parameters, dataset design, model configurations, forecasting and selection protocols, and output settings.
 * **`config/partB_config.m`**: Extends the Part A configuration with the Part B robustness conditions, SEIR/SEIRS truth parameters, historical-estimation settings, forecast methods, evaluation sets, and output settings.
 * **`config/partC_config.m`**: Defines the Part C data source, study period, $R_t$ estimation, state reconstruction, local selection, held-out forecasting, evaluation, and output settings.
+
+### Documentation
+
+* **`docs/computational-provenance.md`**: Records the executions, source revisions, computational environment and external data behind the retained results and figures, and the extent to which they can be reconstructed.
 
 ### Execution Scripts
 
