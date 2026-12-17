@@ -5,6 +5,10 @@ SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 REPO_ROOT="$SCRIPT_DIR"
 MATLAB_BIN="${MATLAB_BIN:-/home/kaahin/MATLAB/R2025b/bin/matlab}"
 LOG_ROOT="$REPO_ROOT/results/partC/logs"
+WHO_DATASET_FILE="$REPO_ROOT/data/partC/raw/WHO-COVID-19-global-daily-data.csv"
+WHO_METADATA_FILE="$REPO_ROOT/data/partC/raw/dataset_metadata.txt"
+CONFIGURED_SOURCE_LINE='cfg.source.file = fullfile(repoRoot, "data", "partC", "raw", "WHO-COVID-19-global-daily-data.csv");'
+WHO_DATASET_SHA256=""
 RUN_ID=""
 RUN_LOG_DIR=""
 PIPELINE_LOG=""
@@ -33,21 +37,30 @@ Description:
   selection, runs held-out transfer/adaptation forecasts, evaluates them, and
   generates the Part C thesis figures.
 
-  The pipeline expects:
+  The pipeline expects the WHO dataset and its provenance metadata:
     data/partC/raw/WHO-COVID-19-global-daily-data.csv
+    data/partC/raw/dataset_metadata.txt
+
+  Before any other step, including --fresh cleanup, the pipeline confirms
+  that config/partC_config.m reads this CSV and that the SHA-256 of the CSV
+  equals the checksum recorded in the metadata. If the CSV or metadata is
+  missing, or the checksums differ, the pipeline stops without changing
+  anything. The pipeline never downloads or replaces the dataset.
 
   Each invocation creates a timestamped run folder under:
     results/partC/logs/<run_id>/
 
   The folder contains run metadata, the pipeline log, per-stage MATLAB logs,
-  and a manifest file.
+  and a manifest file. The run metadata includes the dataset metadata and the
+  verified checksum.
 
   The terminal reports stage starts and outcomes. Full MATLAB output is
   recorded in the stage logs.
 
 Options:
   --fresh     Clear generated Part C prepared data/results before execution.
-              Raw WHO CSV files under data/partC/raw/ are preserved.
+              The WHO CSV and dataset metadata under data/partC/raw/ are
+              preserved.
   --help, -h  Show this help message.
 EOF
 }
@@ -171,6 +184,28 @@ append_manifest() {
     "$details" >> "$MANIFEST_FILE"
 }
 
+# Checks that the Part C configuration reads the retained WHO CSV and that the
+# CSV matches the SHA-256 recorded in its dataset metadata.
+# Called before --fresh so a failed check leaves all Part C artifacts intact.
+verify_who_dataset() {
+  local recorded_sha256
+
+  [[ -f "$WHO_DATASET_FILE" ]] \
+    || die "WHO dataset not found: $WHO_DATASET_FILE"
+  [[ -f "$WHO_METADATA_FILE" ]] \
+    || die "Dataset metadata not found: $WHO_METADATA_FILE"
+  grep -qxF "$CONFIGURED_SOURCE_LINE" "$REPO_ROOT/config/partC_config.m" \
+    || die "config/partC_config.m does not read $WHO_DATASET_FILE; the dataset verification would not cover the Part C input."
+
+  recorded_sha256="$(sed -n 's/^SHA-256: //p' "$WHO_METADATA_FILE")"
+  [[ "$recorded_sha256" =~ ^[0-9a-f]{64}$ ]] \
+    || die "Dataset metadata does not record exactly one valid SHA-256 checksum: $WHO_METADATA_FILE"
+
+  WHO_DATASET_SHA256="$(sha256sum "$WHO_DATASET_FILE" | cut -d' ' -f1)"
+  [[ "$WHO_DATASET_SHA256" == "$recorded_sha256" ]] \
+    || die "WHO dataset checksum mismatch: $WHO_METADATA_FILE records $recorded_sha256, but $WHO_DATASET_FILE has $WHO_DATASET_SHA256."
+}
+
 # Writes results/partC/logs/<run_id>/run_metadata.txt once per pipeline run.
 write_run_metadata() {
   local git_provenance="$1"
@@ -195,6 +230,14 @@ write_run_metadata() {
     printf 'Fresh (--fresh): %s\n' "$([[ "$fresh_run" -eq 1 ]] && printf 'yes' || printf 'no')"
 
     printf '\n== Git provenance (captured before cleanup) ==\n%s\n' "$git_provenance"
+
+    printf '\n== Dataset provenance (verified before cleanup) ==\n'
+    printf 'Dataset file: %s\n' "$WHO_DATASET_FILE"
+    printf 'Metadata file: %s\n' "$WHO_METADATA_FILE"
+    printf 'Verified SHA-256: %s\n' "$WHO_DATASET_SHA256"
+    printf 'Integrity verification: passed (SHA-256 of the dataset file equals the recorded SHA-256)\n'
+    printf '\nRecorded dataset metadata (dataset_metadata.txt):\n'
+    cat "$WHO_METADATA_FILE"
 
     printf '\n== Operating system ==\n'
     capture_os_release
@@ -295,6 +338,8 @@ if [[ ! -f "$REPO_ROOT/startup.m" ]] || [[ ! -d "$REPO_ROOT/scripts" ]]; then
 fi
 
 [[ -x "$MATLAB_BIN" ]] || die "MATLAB binary not found or not executable: $MATLAB_BIN"
+
+verify_who_dataset
 
 GIT_PROVENANCE="$(capture_git_provenance)"
 

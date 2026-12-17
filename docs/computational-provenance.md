@@ -36,6 +36,19 @@ the compiler. Since commits `5f08f27` and `1c1b2cf` (17 December 2026), the
 wrappers also record `PRETTY_NAME`, `NAME`, `VERSION`, `VERSION_ID` and `ID`
 from `/etc/os-release`; no retained run was executed with this addition.
 
+The WHO dataset in `data/partC/raw/` is accompanied by
+`data/partC/raw/dataset_metadata.txt`, which identifies its source version and
+content: the source URL, the server-reported modification date (HTTP
+`Last-Modified`) and ETag, the publisher MD5 checksum (`Content-MD5`, verified
+at acquisition), the acquisition time, and the SHA-256 checksum and size of the
+retained file. Git stores the file without line-ending conversion, so the
+checksum also holds for checked-out copies. Before any cleanup or computation,
+`run_partC_pipeline.sh` verifies the file against the recorded SHA-256, stops
+if the dataset or its metadata is missing or inconsistent, and copies the
+metadata and the verification result into `run_metadata.txt`. The retained
+Part C run and its dataset (Sections 3 and 5) predate this record: no dataset
+metadata exists for them, and they were not subject to this verification.
+
 ## 2. Computational environment
 
 | Component | Value | Basis |

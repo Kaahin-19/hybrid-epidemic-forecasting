@@ -19,7 +19,7 @@ The implementation is divided into three major phases as outlined in the project
 ## Directory Structure
 
 * **`config/`**: Stores central configuration functions for Part A synthetic model design, Part B infectious-population forecasting, and Part C real-data adaptation.
-* **`data/`**: Contains the Part A development, refinement, and assessment SIRS datasets under `data/partA/`, synthetic truth, incidence observations, and historical estimates under `data/partB/`, and WHO COVID-19 raw inputs under `data/partC/raw/` with prepared real-data artifacts under `data/partC/prepared/`.
+* **`data/`**: Contains the Part A development, refinement, and assessment SIRS datasets under `data/partA/`, synthetic truth, incidence observations, and historical estimates under `data/partB/`, and WHO COVID-19 raw inputs and dataset provenance metadata under `data/partC/raw/` with prepared real-data artifacts under `data/partC/prepared/`.
 * **`docs/`**: Contains the computational provenance record of the retained experimental results and figures.
 * **`results/`**: Stores generated outputs, with Part A artifacts under `results/partA/` including `model_selection/`, `forecasts/`, `evaluation/`, `figures/`, `tables/`, and `logs/`; Part B artifacts include `forecasts/`, `evaluation/`, `figures/`, `tables/`, and `logs/`; Part C artifacts additionally include local model selections under `results/partC/model_selection/`.
 * **`scripts/`**: Contains high-level execution scripts, with the five-stage Part A pipeline under `scripts/partA/`, the four-stage Part B pipeline under `scripts/partB/`, and the five-stage Part C pipeline under `scripts/partC/`.
@@ -34,7 +34,7 @@ The implementation is divided into three major phases as outlined in the project
 * **`startup.m`**: Adds the project configuration, scripts, and source folders to the MATLAB path and creates the directories used by Parts A, B and C.
 * **`run_partA_pipeline.sh`**: Orchestrates the Part A synthetic-validation pipeline for the selected model/input combinations and writes artifacts under `data/partA/` and `results/partA/`.
 * **`run_partB_pipeline.sh`**: Orchestrates the Part B infectious-population forecasting pipeline using the Part A-selected AR/None and ARX/I configurations and writes artifacts under `data/partB/` and `results/partB/`.
-* **`run_partC_pipeline.sh`**: Orchestrates the five-stage Part C Swedish COVID-19 real-data adaptation pipeline and writes artifacts under `data/partC/` and `results/partC/`.
+* **`run_partC_pipeline.sh`**: Verifies the WHO dataset integrity, records dataset and execution provenance, and orchestrates the five-stage Part C Swedish COVID-19 real-data adaptation pipeline, writing artifacts under `data/partC/` and `results/partC/`.
 * **`config/partA_config.m`**: Defines the Part A synthetic scenarios, SIRS parameters, dataset design, model configurations, forecasting and selection protocols, and output settings.
 * **`config/partB_config.m`**: Extends the Part A configuration with the Part B robustness conditions, SEIR/SEIRS truth parameters, historical-estimation settings, forecast methods, evaluation sets, and output settings.
 * **`config/partC_config.m`**: Defines the Part C data source, study period, $R_t$ estimation, state reconstruction, local selection, held-out forecasting, evaluation, and output settings.
