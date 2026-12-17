@@ -18,7 +18,7 @@
 %            PLOT_DISTRIBUTION, APPLY_PANEL_STYLE.
 %
 % A. M. Kaahin 2026-06-01
-% Modified: 2026-12-16
+% Modified: 2026-12-17
 
 %% 1. Initialization
 clear; close all; clc;
@@ -332,8 +332,8 @@ else
             title(ax, local_display_label(groups(i)), 'Interpreter', 'tex', 'FontName', style.font_name, 'FontSize', style.axis_font_size, 'FontWeight', 'normal');
         end
 
-        xlabel(tl, "Candidate complexity (estimated coefficients)", 'Interpreter', 'tex', 'FontName', style.font_name, 'FontSize', style.axis_font_size);
-        ylabel(tl, "Global mean WIS (log scale)", 'Interpreter', 'tex', 'FontName', style.font_name, 'FontSize', style.axis_font_size);
+        xlabel(tl, "Model complexity, {\itc}({\itq})", 'Interpreter', 'tex', 'FontName', style.font_name, 'FontSize', style.axis_font_size);
+        ylabel(tl, "Overall mean WIS (log scale)", 'Interpreter', 'tex', 'FontName', style.font_name, 'FontSize', style.axis_font_size);
 
         if ~isempty(legend_labels)
             local_tile_legend(legend_handles, legend_labels, style);
