@@ -133,7 +133,7 @@ capture_os_release() {
   fi
 
   printf 'Source: %s\n' "$os_release"
-  for key in NAME VERSION VERSION_ID ID; do
+  for key in PRETTY_NAME NAME VERSION VERSION_ID ID; do
     value="$(sed -n "/^${key}=/{s/^${key}=//p;q;}" "$os_release")"
     value="${value#[\"\']}"
     value="${value%[\"\']}"
