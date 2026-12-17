@@ -18,7 +18,7 @@
 %            PLOT_DISTRIBUTION.
 %
 % A. M. Kaahin 2026-08-06
-% Modified: 2026-12-14
+% Modified: 2026-12-17
 
 %% 1. Initialization
 clear; close all; clc;
@@ -282,27 +282,24 @@ function [handles, labels] = local_forecast_legend_entries(ax, panels, axis_styl
 empty_forecast = struct('target_dates', NaT, 'target_Rt', NaN, 'median', NaN, 'lower', NaN(1, 2), 'upper', NaN(1, 2));
 
 model_types = strings(numel(panels), 1);
-model_labels = strings(numel(panels), 1);
 
 for panel_index = 1:numel(panels)
     model_types(panel_index) = panels(panel_index).artifact.model_type;
-    model_labels(panel_index) = model_types(panel_index) + "/" + panels(panel_index).artifact.exo_mode;
 end
 
-[model_labels, first_index] = unique(model_labels, 'stable');
-model_types = model_types(first_index);
+model_types = unique(model_types, 'stable');
 
 model_elements = [1, 2, 4];
-entry_series = repmat(local_series_template(), numel(model_elements) * numel(model_labels) + 1, 1);
+entry_series = repmat(local_series_template(), numel(model_elements) * numel(model_types) + 1, 1);
 
-for model_index = 1:numel(model_labels)
+for model_index = 1:numel(model_types)
     series = local_forecast_series(NaT, NaN, empty_forecast, local_model_color(model_types(model_index), style), style);
 
     for element_index = 1:numel(model_elements)
         entry = series(model_elements(element_index));
-        entry.label = model_labels(model_index) + " " + entry.label;
+        entry.label = model_types(model_index) + " " + entry.label;
 
-        entry_series((element_index - 1) * numel(model_labels) + model_index) = entry;
+        entry_series((element_index - 1) * numel(model_types) + model_index) = entry;
     end
 end
 
@@ -334,7 +331,7 @@ for panel_index = 1:size(identities, 1)
         error('PARTC_05:FocusedForecastArtifactCount', 'Expected exactly one %s/%s %s forecast artifact for the focused figure, but found %d.', model_type, exo_mode, strategy, nnz(matches));
     end
 
-    panels(panel_index) = struct('artifact', artifacts{matches}, 'title', model_type + "/" + exo_mode + " — Local online");
+    panels(panel_index) = struct('artifact', artifacts{matches}, 'title', model_type + " — Local online");
 end
 
 end
@@ -356,7 +353,7 @@ for pair_index = 1:2
     local_online = artifacts{base_index + 2};
     fixed_fit = artifacts{base_index + 3};
 
-    model_label = local_model_label(partA_online.model_type, partA_online.exo_mode);
+    model_label = partA_online.model_type;
     collapse = cfg.visualization.collapse_exact_online_duplicates && equivalence.ForecastsExactlyIdentical(pair_index);
 
     if collapse
@@ -488,7 +485,7 @@ layout = tiledlayout(fig, 1, 2, 'Padding', 'compact', 'TileSpacing', 'compact');
 ax = nexttile(layout);
 
 series = local_summary_series(horizon_summary, 'LeadTime', 'MeanWIS', equivalence, cfg, style);
-spec = struct('series', series, 'style', local_axis_style("Lead time (days)", "Mean WIS", style));
+spec = struct('series', series, 'style', local_axis_style("Forecast horizon, {\ith} (days)", "Mean WIS", style));
 
 [handles, labels] = plot_series(ax, spec);
 
@@ -500,7 +497,7 @@ local_panel_label(ax, "(a)", style);
 ax = nexttile(layout);
 
 series = local_summary_series(horizon_summary, 'LeadTime', 'MeanAbsoluteError', equivalence, cfg, style);
-spec = struct('series', series, 'style', local_axis_style("Lead time (days)", "Mean absolute error", style));
+spec = struct('series', series, 'style', local_axis_style("Forecast horizon, {\ith} (days)", "Mean absolute error", style));
 
 plot_series(ax, spec);
 
@@ -585,7 +582,6 @@ for model_index = 1:size(models, 1)
     model_rows = summary(summary.Model == model & summary.ExoMode == exo_mode, :);
 
     model_color = local_model_color(model, style);
-    model_label = local_model_label(model, exo_mode);
 
     collapse = cfg.visualization.collapse_exact_online_duplicates && equivalence.ForecastsExactlyIdentical(model_index);
 
@@ -594,21 +590,21 @@ for model_index = 1:size(models, 1)
     fixed_rows = sortrows(model_rows(model_rows.Strategy == "partA_fixed_fit", :), x_variable);
 
     if collapse
-        next_series = local_line_series(partA_rows.(x_variable), partA_rows.(y_variable), model_color, "-", model_label + " online — Part A/local identical", style.line_width);
+        next_series = local_line_series(partA_rows.(x_variable), partA_rows.(y_variable), model_color, "-", model + " online — Part A/local identical", style.line_width);
         next_series.marker = "o";
         next_series.marker_size = style.marker_size;
 
         series_index = series_index + 1;
         series(series_index) = next_series;
     else
-        next_series = local_line_series(partA_rows.(x_variable), partA_rows.(y_variable), model_color, "-", model_label + " — Part A online", style.line_width);
+        next_series = local_line_series(partA_rows.(x_variable), partA_rows.(y_variable), model_color, "-", model + " — Part A online", style.line_width);
         next_series.marker = "o";
         next_series.marker_size = style.marker_size;
 
         series_index = series_index + 1;
         series(series_index) = next_series;
 
-        next_series = local_line_series(local_rows.(x_variable), local_rows.(y_variable), model_color, "--", model_label + " — Local online", style.line_width);
+        next_series = local_line_series(local_rows.(x_variable), local_rows.(y_variable), model_color, "--", model + " — Local online", style.line_width);
         next_series.marker = "s";
         next_series.marker_size = style.marker_size;
 
@@ -616,7 +612,7 @@ for model_index = 1:size(models, 1)
         series(series_index) = next_series;
     end
 
-    next_series = local_line_series(fixed_rows.(x_variable), fixed_rows.(y_variable), model_color, ":", model_label + " — Part A fixed", style.line_width);
+    next_series = local_line_series(fixed_rows.(x_variable), fixed_rows.(y_variable), model_color, ":", model + " — Part A fixed", style.line_width);
     next_series.marker = "^";
     next_series.marker_size = style.marker_size;
 
@@ -712,6 +708,9 @@ switch identifier
 
     case "AR/None"
         label = "AR";
+
+    case "ARX/I"
+        label = "ARX";
 
     otherwise
         label = replace(identifier, "_", " ");
@@ -829,19 +828,8 @@ for row_index = 1:numel(models)
     if models(row_index) == "AR"
         labels(row_index) = "AR / None";
     else
-        labels(row_index) = local_model_label(models(row_index), exo_modes(row_index));
+        labels(row_index) = models(row_index) + "/" + exo_modes(row_index);
     end
-end
-
-end
-
-function label = local_model_label(model, exo_mode)
-%LOCAL_MODEL_LABEL Return one readable model/exogenous label.
-
-if model == "AR"
-    label = "AR";
-else
-    label = model + "/" + exo_mode;
 end
 
 end
