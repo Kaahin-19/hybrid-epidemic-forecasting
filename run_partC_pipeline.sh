@@ -117,6 +117,35 @@ capture_git_provenance() {
     "$(git -C "$REPO_ROOT" submodule status --recursive 2>/dev/null || printf 'unavailable')"
 }
 
+# Prints the Linux distribution from os-release without sourcing the file.
+# /usr/lib/os-release is the fallback defined by the os-release specification.
+capture_os_release() {
+  local os_release=""
+  local candidate
+  local key
+  local value
+
+  for candidate in /etc/os-release /usr/lib/os-release; do
+    if [[ -r "$candidate" ]]; then
+      os_release="$candidate"
+      break
+    fi
+  done
+
+  if [[ -z "$os_release" ]]; then
+    printf 'os-release: unavailable (neither /etc/os-release nor /usr/lib/os-release is readable)\n'
+    return 0
+  fi
+
+  printf 'Source: %s\n' "$os_release"
+  for key in NAME VERSION VERSION_ID ID; do
+    value="$(sed -n "/^${key}=/{s/^${key}=//p;q;}" "$os_release")"
+    value="${value#[\"\']}"
+    value="${value%[\"\']}"
+    printf '%s: %s\n' "$key" "${value:-unavailable}"
+  done
+}
+
 initialize_run_logging() {
   RUN_ID="$(date '+%Y%m%d_%H%M%S')"
   RUN_LOG_DIR="$LOG_ROOT/$RUN_ID"
@@ -166,6 +195,9 @@ write_run_metadata() {
     printf 'Fresh (--fresh): %s\n' "$([[ "$fresh_run" -eq 1 ]] && printf 'yes' || printf 'no')"
 
     printf '\n== Git provenance (captured before cleanup) ==\n%s\n' "$git_provenance"
+
+    printf '\n== Operating system ==\n'
+    capture_os_release
 
     printf '\n== MATLAB environment ==\n'
     printf 'Executable: %s\n' "$MATLAB_BIN"
