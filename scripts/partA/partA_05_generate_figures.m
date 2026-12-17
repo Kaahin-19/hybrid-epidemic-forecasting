@@ -403,7 +403,7 @@ else
 
     feasibility = evaluation.feasibility_summary;
     groups      = local_configuration_order(feasibility.Model, feasibility.ExoMode);
-    measures    = struct('stage', {"development"; "refinement"; "transfer"; "assessment"}, 'label', {"Feasible candidates, development"; "Feasible candidates, refinement"; "Available origins, transfer"; "Available origins, assessment"}, 'marker', {"o"; "s"; "^"; "d"});
+    measures    = struct('stage', {"development"; "refinement"; "transfer"; "assessment"}, 'label', {"Feasible candidates, development"; "Feasible candidates, refinement"; "Available origins, cross-scenario evaluation"; "Available origins, assessment"}, 'marker', {"o"; "s"; "^"; "d"});
     series      = repmat(local_series_template(), numel(measures), 1);
 
     for k = 1:numel(measures)
