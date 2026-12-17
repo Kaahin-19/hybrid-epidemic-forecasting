@@ -30,11 +30,13 @@ the MATLAB release, version and installed products. `manifest.tsv`,
 `pipeline.log` and one log per stage record the start, completion and duration
 of each stage.
 
-The records of the retained runs do not contain the contents of uncommitted
-source changes, checksums of the generated artifacts, the Linux distribution or
-the compiler. Since commits `5f08f27` and `1c1b2cf` (17 December 2026), the
-wrappers also record `PRETTY_NAME`, `NAME`, `VERSION`, `VERSION_ID` and `ID`
-from `/etc/os-release`; no retained run was executed with this addition.
+The records do not contain the contents of uncommitted source changes,
+checksums of the generated artifacts or the compiler. Since commits `5f08f27`
+and `1c1b2cf` (17 December 2026), the wrappers also record `PRETTY_NAME`,
+`NAME`, `VERSION`, `VERSION_ID` and `ID` from `/etc/os-release`. Of the
+retained runs, only the Part C run (`20261217_184515`) was executed with this
+addition; the retained runs of Parts A and B record the kernel and
+architecture but not the distribution.
 
 The WHO dataset in `data/partC/raw/` is accompanied by
 `data/partC/raw/dataset_metadata.txt`, which identifies its source version and
@@ -46,8 +48,8 @@ checksum also holds for checked-out copies. Before any cleanup or computation,
 `run_partC_pipeline.sh` verifies the file against the recorded SHA-256, stops
 if the dataset or its metadata is missing or inconsistent, and copies the
 metadata and the verification result into `run_metadata.txt`. The retained
-Part C run and its dataset (Sections 3 and 5) predate this record: no dataset
-metadata exists for them, and they were not subject to this verification.
+Part C run was executed with this verification: its `run_metadata.txt` records
+the verified SHA-256 and a copy of the dataset metadata (Sections 3 and 5).
 
 ## 2. Computational environment
 
@@ -55,12 +57,12 @@ metadata exists for them, and they were not subject to this verification.
 |---|---|---|
 | MATLAB | R2025b Update 7 (25.2.0.3360999) | Recorded in every retained run and in the metadata of every retained figure |
 | Toolboxes used | System Identification (`iddata`, `ar`, `arx`, `n4sid`, `ssest`, `pe`), Parallel Computing (process pool with four workers in the Part A order search; `getCurrentTask`), Statistics and Machine Learning (`poissrnd`, Part B) | Source code; `ver` output in the run metadata |
-| Operating system | Ubuntu 24.04 LTS under Windows Subsystem for Linux 2, kernel `6.18.58.1-microsoft-standard-WSL2`, x86_64 | Kernel and architecture recorded; distribution established afterwards (see below) |
+| Operating system | Ubuntu 24.04 LTS under Windows Subsystem for Linux 2, kernel `6.18.58.1-microsoft-standard-WSL2`, x86_64 | Kernel and architecture recorded in every retained run; distribution (Ubuntu 24.04.5 LTS) recorded in the Part C run and established afterwards for Parts A and B (see below) |
 | Compiler of the URDME solver binaries | GCC 13.3.0 (`Ubuntu 13.3.0-6ubuntu2~24.04.1`) | Compiler string in the binaries under `build/urdme/` |
 | Submodules | `third_party/urdme` at `f75526c` (tag `v1.5`), `third_party/stenglib` at `4e0183b` | Recorded in every retained run; `.gitmodules` |
 
-The distribution was not recorded by the retained runs, which record only the
-WSL2 kernel. It was established on 17 December 2026 from the system itself:
+The retained runs of Parts A and B record only the WSL2 kernel. Their
+distribution was established on 17 December 2026 from the system itself:
 `/etc/os-release` identifies Ubuntu 24.04.5 LTS, whose `base-files` package
 (13ubuntu10.5) was installed on 11 October 2026 and not changed during the
 execution period (26 November to 14 December 2026); the package history shows
@@ -78,7 +80,7 @@ string of the solver binaries agrees with this.
 | A | `20261204_172622` | 2026-12-04 17:26 | `e309e3f` | clean | ARX/I, ARX/Both, N4SID/I, SSEST/I, SSEST/Both; N4SID/Both without a feasible candidate | `b634855` |
 | A | `20261204_194301` | 2026-12-04 19:43 | `b634855` | clean | N4SID/None and SSEST/None; the evaluation `results/partA/evaluation/partA_04_evaluation_results.mat` and the 14 tables in `results/partA/tables/`, over all twelve configurations | `f47e4f3` |
 | B | `20261204_195558` | 2026-12-04 19:55 | `f47e4f3` | clean | The 128 datasets in `data/partB/`, the forecasts in `results/partB/forecasts/`, the evaluation and the 13 tables | `eb3eb83` |
-| C | `20261214_041955` (`--fresh`) | 2026-12-14 04:19 | `94a4c0b` | clean | Prepared data, local order selections, forecasts, evaluation, tables and the eight figures of `results/partC/` | `a512b08` |
+| C | `20261217_184515` (`--fresh`) | 2026-12-17 18:45 | `0645425` | clean source; dataset and its metadata not yet committed (see below) | Prepared data, local order selections, forecasts, evaluation, tables and the eight figures of `results/partC/` | `ca80b12` |
 
 "Working tree" refers to source files; modifications confined to `data/` and
 `results/` are not counted. The artifacts were matched to the runs through the
@@ -91,6 +93,36 @@ of Parts A, B or C has changed since the commit in the last column.
 Other run directories under `results/*/logs/` belong to earlier, interrupted or
 superseded executions; none of them produced a retained artifact.
 
+**Part C source state.** At the launch of run `20261217_184515`, `git status`
+recorded the working tree as modified because of two input files only: the
+WHO dataset (` M data/partC/raw/WHO-COVID-19-global-daily-data.csv`) and its
+new metadata (`?? data/partC/raw/dataset_metadata.txt`). No source file was
+modified. The wrapper verified the dataset checksum before the `--fresh`
+cleanup, and the run completed all five stages between 18:45:22 and 18:47:04.
+The verified dataset and its metadata were committed together with the
+generated artifacts in `ca80b12`, which contains exactly the bytes recorded in
+the run metadata (Section 5).
+
+**Superseded Part C run.** Run `20261214_041955` (executed at `94a4c0b` with
+the dataset of June 2026, outputs committed in `a512b08`) was the previous
+retained Part C run; its records and outputs remain in the Git history up to
+`0645425`. Between `94a4c0b` and `0645425`, no configuration, `src/` or
+`scripts/partC/` file, `startup.m`, submodule or Part A handover artifact
+changed; the other changes are the committed outputs of run
+`20261214_041955`, the Part A and B figure scripts and figures, the three
+pipeline wrappers, `.gitattributes` and documentation. The two runs produced
+the same numerical results:
+
+- the eight tables in `results/partC/tables/` are byte-identical;
+- in the ten MAT-files (prepared data, two local order selections, six
+  forecast files, evaluation), every stored variable, including the serialised
+  MATLAB tables, dates and strings, is byte-identical after decompression;
+  only the creation time in the file header differs;
+- the eight figures render identically and have identical page content; they
+  differ only in their creation date and in the object numbering of their
+  embedded font subsets;
+- the five stage logs are byte-identical.
+
 **Dependencies between the parts.** Parts B and C read the orders selected in
 Part A from two handover artifacts:
 
@@ -101,7 +133,7 @@ Part A from two handover artifacts:
 
 Both selection identifiers are recorded in the Part B forecasting log of run
 `20261204_195558`; Part C (`config/partC_config.m`) reads the same two files,
-which were unchanged at `94a4c0b`. The AR order used in Parts B and C therefore
+which were unchanged at `0645425`. The AR order used in Parts B and C therefore
 comes from one of the runs described in Section 4.
 
 ## 4. Source state of the modified Part A runs
@@ -164,16 +196,32 @@ results but does not establish byte-identical reproducibility.
 | Property | Value |
 |---|---|
 | Source | World Health Organization, statistical release *Daily frequency reporting of new COVID-19 cases and deaths by date reported to WHO*, WHO COVID-19 dashboard, <https://data.who.int/dashboards/covid19/data> |
-| File | `data/partC/raw/WHO-COVID-19-global-daily-data.csv` (24 855 445 bytes, 558 241 lines, UTF-8 with byte-order mark, LF line endings) |
-| SHA-256 | `1d5d65213591daed70d960950687a1f5789dd91abd8ba5070c3e22a5c7afffc1` |
-| Content | Reporting dates 2020-01-04 to 2026-05-17; no release or acquisition metadata inside the file |
-| Version | Identical, after conversion of line endings from CRLF to LF, to the WHO download file archived by the Internet Archive on 16 June 2026, whose server-reported modification date is 4 June 2026, 10:34:27 UTC |
-| Repository history | First committed in `88dc86a` on 5 June 2026; removed in `91d8abc` and restored in `ca23105` (28 July 2026); unchanged since `ca23105`, including at the Part C execution revision `94a4c0b` |
+| Download file | <https://srhdpeuwpubsa.blob.core.windows.net/whdh/COVID/WHO-COVID-19-global-daily-data.csv> |
+| File | `data/partC/raw/WHO-COVID-19-global-daily-data.csv` (27 540 928 bytes, 605 281 lines, UTF-8 with byte-order mark, CRLF line endings as served) |
+| SHA-256 | `a9e9174c5b2c2a75674dcd64e164f2361b7293cfc5552071ca0e8b15cba554b9` |
+| Publisher MD5 | `qDhTQD+8d9trhJ8ike2dkA==` (HTTP `Content-MD5`; verified at acquisition and equal to the MD5 of the retained file) |
+| Server-reported modification | 2026-12-16 10:43:54 UTC (HTTP `Last-Modified`); ETag `0x8DF5B617B22A26C` |
+| Acquired | 2026-12-17 17:44:06 UTC |
+| Content | Reporting dates 2020-01-04 to 2026-11-29 |
+| Provenance record | `data/partC/raw/dataset_metadata.txt` (all properties above except the reporting dates); copied into `run_metadata.txt` of run `20261217_184515` |
+| Repository history | Verified against the recorded SHA-256 at the launch of run `20261217_184515` (executed at `0645425`, before the file was committed) and committed in `ca80b12`; `.gitattributes` marks the file `-text`, so Git stores and checks out its bytes unchanged |
 | Use | Part C selects `Country_code` `SE`, 3 March 2020 to 14 June 2021 (469 daily values), in `scripts/partC/partC_01_prepare_data.m`; the values equal `incidence_observed` in `data/partC/prepared/partC_01_prepared_data.mat` |
 
-The exact date and time at which the file was obtained from WHO are not
-recorded. Because WHO revises previously reported values, the file does not
-establish which values were available at the historical forecast origins.
+**Previous dataset.** The superseded run `20261214_041955` used the earlier
+version of the same release, retained at
+`data/partC/raw/WHO-COVID-19-global-daily-data.csv` from `ca23105` to
+`0645425` (SHA-256
+`1d5d65213591daed70d960950687a1f5789dd91abd8ba5070c3e22a5c7afffc1`, LF line
+endings, reporting dates 2020-01-04 to 2026-05-17, server-reported
+modification 4 June 2026, first committed on 5 June 2026; its acquisition time
+was not recorded). The two versions agree in all 469 Swedish dates and
+`New_cases` values of the study period; no row for `SE` differs between them at
+any common date. Elsewhere, the later version adds 47 040 rows and revises
+10 631 of the 558 240 earlier rows. The identical Swedish input explains the
+identical numerical results of the two Part C runs (Section 3).
+
+Because WHO revises previously reported values, neither file establishes which
+values were available at the historical forecast origins.
 
 ## 6. Figures
 
@@ -191,11 +239,11 @@ by the retained Part C run. Every figure records MATLAB R2025b Update 7
 | Part A: `partA_05_selection_diagnostics_development.pdf`, `partA_05_selection_diagnostics_refinement.pdf` | 2026-12-17 16:29 | same script at `951a01d` | `813f7b25979f` |
 | Part B: `partB_04_mae_by_horizon_extended.pdf`, `partB_04_arx_improvement.pdf`, `partB_04_execution_support.pdf` | 2026-12-16 20:07–20:08 | `scripts/partB/partB_04_generate_figures.m` at `6573029` | `6adb78f25e95` |
 | Part B: `partB_04_infectious_trajectories.pdf` | 2026-12-16 21:01 | same script at `c32cf71` | `20447ccb12f7` |
-| Part C: `partC_05_data_overview.pdf`, `partC_05_sirs_proxy_states.pdf`, `partC_05_fixed_lead_forecasts_local_online.pdf`, `partC_05_performance_by_lead_time.pdf`, `partC_05_interval_diagnostics.pdf`, `partC_05_pairwise_wis_differences.pdf` | 2026-12-14 04:21 (run `20261214_041955`) | `scripts/partC/partC_05_generate_figures.m` at `94a4c0b` | `eaaca5100aee` |
+| Part C: `partC_05_data_overview.pdf`, `partC_05_sirs_proxy_states.pdf`, `partC_05_fixed_lead_forecasts_local_online.pdf`, `partC_05_performance_by_lead_time.pdf`, `partC_05_interval_diagnostics.pdf`, `partC_05_pairwise_wis_differences.pdf` | 2026-12-17 18:46–18:47 (run `20261217_184515`) | `scripts/partC/partC_05_generate_figures.m` at `0645425` | `eaaca5100aee` |
 
 The generation times are the PDF creation times. Each figure of Parts A and B
 was committed together with the script revision listed; the Part C figures
-were committed in `a512b08` with the other outputs of their run. For the generations of 16 and
+were committed in `ca80b12` with the other outputs of their run. For the generations of 16 and
 17 December the script checksum was recorded when the figures were generated;
 for the generation of 8 December the script state was established afterwards
 from the retained transcript of that editing session, whose recorded edits
@@ -216,10 +264,20 @@ output of these figure generations is not retained in `results/*/logs/`.
   revision for the clean runs, and `899f32a` for the three runs of Section 4.
   The submodule revisions and the MATLAB release are recorded.
 - Stochastic components use the fixed seeds and streams documented in
-  Appendix A.5 of the thesis and in the configuration files. No complete
-  repeated execution of the retained runs has been performed, so exact
-  reproduction is not established, on this system or on other hardware,
-  operating systems or MATLAB releases.
+  Appendix A.5 of the thesis and in the configuration files.
+- Part C has been executed twice under the same conditions apart from the
+  dataset version: on 14 December 2026 at `94a4c0b` and on 17 December 2026
+  at `0645425`, on the same system and with the same MATLAB release, from the
+  same Swedish observations. The second run reproduced the numerical contents
+  of the first exactly (Section 3). This establishes repeatability of Part C on
+  this system; it does not establish byte-identical files, which differ in
+  their embedded creation times, nor reproduction on other hardware, operating
+  systems or MATLAB releases.
+- No complete repeated execution of the retained runs of Parts A and B has
+  been performed, so their exact reproduction is not established.
+- `run_partC_pipeline.sh` verifies the SHA-256 of the WHO dataset against
+  `data/partC/raw/dataset_metadata.txt` before any cleanup or computation and
+  stops if they differ (Section 1).
 - The figures can be regenerated from the saved artifacts without repeating
   simulation, model fitting, forecasting or evaluation:
 
