@@ -157,10 +157,11 @@ fractions = [
     prepared.S_proxy / population, prepared.I_fraction_proxy, prepared.R_proxy / population
     ];
 
+% char(771) is the combining tilde, rendered over the preceding italic symbol.
 y_labels = [
-    "Susceptible proxy fraction, S/N"
-    "Infectious proxy fraction, I/N"
-    "Recovered proxy fraction, R/N"
+    "Susceptible proxy fraction, {\itS" + char(771) + "}/{\itN}"
+    "Infectious proxy fraction, {\itI" + char(771) + "}/{\itN}"
+    "Recovered proxy fraction, {\itR" + char(771) + "}/{\itN}"
     ];
 
 colors = [
