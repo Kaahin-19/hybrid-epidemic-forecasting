@@ -1,6 +1,6 @@
 === Part B Forecast Generation ===
-Using AR / None selected configuration 6 from partA_02_global_hyperparameters_AR_None.mat (selection 20261204T144555.073_AR_None, stage refinement)
-Using ARX / I selected configuration [4 1 1] from partA_02_global_hyperparameters_ARX_I.mat (selection 20261204T172637.850_ARX_I, stage refinement)
+Using AR / None selected configuration 6 from partA_02_global_hyperparameters_AR_None.mat (selection 20261218T042705.716_AR_None, stage refinement)
+Using ARX / I selected configuration [4 1 1] from partA_02_global_hyperparameters_ARX_I.mat (selection 20261218T045943.840_ARX_I, stage refinement)
 Forecasting 128 saved datasets (128 generation attempts).
 Dataset 1/128 (clean_baseline_A1_rep001)
   44 windows | ok persistence/oracle/ar/arx = 44/44/44/44 | primary matched = 44 | extended matched = 44
