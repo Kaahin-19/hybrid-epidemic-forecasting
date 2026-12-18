@@ -1,0 +1,12 @@
+=== Part A Figure Generation ===
+Figure scope: selected (AR/None, ARX/S, ARX/I, ARX/Both, N4SID/None, N4SID/S, N4SID/I, N4SID/Both, SSEST/None, SSEST/S, SSEST/I, SSEST/Both)
+No representative forecast figure for the stages that are not applicable to N4SID / Both: no feasible candidate in refinement.
+Drawing synthetic Rt trajectories of every dataset role...
+Drawing 23 representative forecast figure(s) at lead 7 day(s)...
+Drawing evaluation figures from partA_04 artifact...
+The transfer window-WIS distribution omits 89 forecast origins with zero WIS from the log scale.
+The assessment window-WIS distribution omits 58 forecast origins with zero WIS from the log scale.
+Preliminary configurations infeasible on the refinement data, shown as means over available origins: ARX/S, ARX/I, ARX/Both, N4SID/S, N4SID/I, N4SID/Both, SSEST/S, SSEST/I.
+Figures saved under /home/kaahin/degree_project/hybrid-epidemic-forecasting/results/partA/figures
+=== Part A Figure Generation Complete ===
+
