@@ -9,7 +9,7 @@
 %
 %   Workflow:
 %       1. Initialize figure paths, source artifacts, and shared styling.
-%       2. Generate the synthetic Rt trajectory panels.
+%       2. Generate the periodic development and scenario-family Rt figures.
 %       3. Generate the representative fixed-lead forecast figures.
 %       4. Generate the Rt evaluation and infectious-projection figures.
 %       5. Generate the model-selection and feasibility figures.
@@ -18,7 +18,7 @@
 %            PLOT_DISTRIBUTION, APPLY_PANEL_STYLE.
 %
 % A. M. Kaahin 2026-06-01
-% Modified: 2026-12-17
+% Modified: 2026-12-18
 
 %% 1. Initialization
 clear; close all; clc;
@@ -35,10 +35,12 @@ style     = local_style();
 rt_bounds = cfg.Rt.bounds;
 stages    = ["transfer"; "assessment"];
 
-strata_ids   = [[cfg.design.development.strata.id]'; [cfg.scenarios.id]'];
-strata_names = [[cfg.design.development.strata.name]'; [cfg.scenarios.name]'];
 family_ids   = [cfg.scenarios.id]';
 family_names = [cfg.scenarios.name]';
+
+periodic_ids           = ["PH"; "PHS"; "PLF"; "PL"];
+[~, periodic_position] = ismember(periodic_ids, [cfg.design.development.strata.id]');
+periodic_names         = [cfg.design.development.strata(periodic_position).name]';
 
 figure_configurations = cfg.figures.configurations;
 evaluation_artifact   = fullfile(evaluation_dir, 'partA_04_evaluation_results.mat');
@@ -65,7 +67,7 @@ end
 
 %% 2. Synthetic Rt Trajectories
 if exist(cfg.output.dataset_manifest, 'file') ~= 2
-    fprintf('Skipping Rt trajectory figure - no dataset manifest in %s.\n', cfg.output.data_dir);
+    fprintf('Skipping Rt trajectory figures - no dataset manifest in %s.\n', cfg.output.data_dir);
 else
     fprintf('Drawing synthetic Rt trajectories of every dataset role...\n');
 
@@ -76,56 +78,60 @@ else
     widths   = [style.line_width; style.truth_line_width + 0.4; 0.9; 0.9];
     lines    = ["-"; "-"; "-"; "--"];
 
-    fig = figure('Visible', 'off', 'Units', 'centimeters', 'Position', [2, 2, 17.0, 15.0], 'Color', 'w');
-    tl  = tiledlayout(fig, 3, 2, 'Padding', 'compact', 'TileSpacing', 'compact');
+    trajectory_figures = struct('strata_ids', {periodic_ids; family_ids}, 'strata_names', {periodic_names; family_names}, 'file', {"partA_05_rt_periodic.pdf"; "partA_05_rt_scenarios.pdf"});
 
-    legend_handles = gobjects(numel(kinds), 1);
-    legend_found   = false(numel(kinds), 1);
+    for f = 1:numel(trajectory_figures)
+        fig = figure('Visible', 'off', 'Units', 'centimeters', 'Position', [2, 2, 17.0, 11.5], 'Color', 'w');
+        tl  = tiledlayout(fig, 2, 2, 'Padding', 'compact', 'TileSpacing', 'compact');
 
-    for p = 1:numel(strata_ids)
-        ax   = nexttile(tl);
-        rows = datasets(datasets.Stratum == strata_ids(p), :);
-        kind = ones(height(rows), 1);
-        kind(rows.IsCanonical) = 2;
-        kind(rows.Role == "refinement" & ~rows.IsCanonical) = 3;
-        kind(rows.Role == "assessment") = 4;
-        [~, order] = sort(kind, 'descend');
+        legend_handles = gobjects(numel(kinds), 1);
+        legend_found   = false(numel(kinds), 1);
 
-        series = repmat(local_series_template(), height(rows), 1);
+        for p = 1:numel(trajectory_figures(f).strata_ids)
+            ax   = nexttile(tl);
+            rows = datasets(datasets.Stratum == trajectory_figures(f).strata_ids(p), :);
+            kind = ones(height(rows), 1);
+            kind(rows.IsCanonical) = 2;
+            kind(rows.Role == "refinement" & ~rows.IsCanonical) = 3;
+            kind(rows.Role == "assessment") = 4;
+            [~, order] = sort(kind, 'descend');
 
-        for r = 1:height(rows)
-            row    = order(r);
-            loaded = load(fullfile(cfg.output.data_dir, rows.File(row)), 'tspan', 'Rt_true');
+            series = repmat(local_series_template(), height(rows), 1);
 
-            series(r).type       = "line";
-            series(r).x          = loaded.tspan;
-            series(r).y          = loaded.Rt_true;
-            series(r).color      = colors(kind(row), :);
-            series(r).line_style = lines(kind(row));
-            series(r).line_width = widths(kind(row));
-            series(r).label      = kinds(kind(row));
-        end
+            for r = 1:height(rows)
+                row    = order(r);
+                loaded = load(fullfile(cfg.output.data_dir, rows.File(row)), 'tspan', 'Rt_true');
 
-        spec = struct('series', series, 'style', struct('y_limits', rt_bounds, 'grid', true, 'axis_font_size', style.axis_font_size, 'tick_font_size', style.tick_font_size, 'font_name', style.font_name));
-        [h, labels] = plot_series(ax, spec);
-
-        for k = 1:numel(kinds)
-            match = find(labels == kinds(k), 1);
-            if ~legend_found(k) && ~isempty(match)
-                legend_handles(k) = h(match);
-                legend_found(k)   = true;
+                series(r).type       = "line";
+                series(r).x          = loaded.tspan;
+                series(r).y          = loaded.Rt_true;
+                series(r).color      = colors(kind(row), :);
+                series(r).line_style = lines(kind(row));
+                series(r).line_width = widths(kind(row));
+                series(r).label      = kinds(kind(row));
             end
+
+            spec = struct('series', series, 'style', struct('y_limits', rt_bounds, 'grid', true, 'axis_font_size', style.axis_font_size, 'tick_font_size', style.tick_font_size, 'font_name', style.font_name));
+            [h, labels] = plot_series(ax, spec);
+
+            for k = 1:numel(kinds)
+                match = find(labels == kinds(k), 1);
+                if ~legend_found(k) && ~isempty(match)
+                    legend_handles(k) = h(match);
+                    legend_found(k)   = true;
+                end
+            end
+
+            title(ax, sprintf('(%c) %s', 'a' + p - 1, trajectory_figures(f).strata_names(p)), 'Interpreter', 'tex', 'FontName', style.font_name, 'FontSize', style.axis_font_size, 'FontWeight', 'normal');
         end
 
-        title(ax, sprintf('(%c) %s', 'a' + p - 1, strata_names(p)), 'Interpreter', 'tex', 'FontName', style.font_name, 'FontSize', style.axis_font_size, 'FontWeight', 'normal');
+        xlabel(tl, "Time, {\itt} (days)", 'Interpreter', 'tex', 'FontName', style.font_name, 'FontSize', style.axis_font_size);
+        ylabel(tl, "Effective reproduction number, {\itR}_t", 'Interpreter', 'tex', 'FontName', style.font_name, 'FontSize', style.axis_font_size);
+        local_tile_legend(legend_handles(legend_found), kinds(legend_found), style);
+
+        exportgraphics(fig, fullfile(figure_dir, trajectory_figures(f).file), 'ContentType', 'vector');
+        close(fig);
     end
-
-    xlabel(tl, "Time, {\itt} (days)", 'Interpreter', 'tex', 'FontName', style.font_name, 'FontSize', style.axis_font_size);
-    ylabel(tl, "Effective reproduction number, {\itR}_t", 'Interpreter', 'tex', 'FontName', style.font_name, 'FontSize', style.axis_font_size);
-    local_tile_legend(legend_handles(legend_found), kinds(legend_found), style);
-
-    exportgraphics(fig, fullfile(figure_dir, 'partA_05_rt_scenarios.pdf'), 'ContentType', 'vector');
-    close(fig);
 end
 
 %% 3. Representative Fixed-Lead Forecasts
