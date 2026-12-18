@@ -1,18 +1,17 @@
 == Execution ==
-Run ID: 20261217_184515
-Started: 2026-12-17 18:45:15
+Run ID: 20261218_091951
+Started: 2026-12-18 09:19:51
 Repository: /home/kaahin/degree_project/hybrid-epidemic-forecasting
 Command: ./run_partC_pipeline.sh --fresh 
 Fresh (--fresh): yes
 
 == Git provenance (captured before cleanup) ==
-Commit: 0645425844707425e466c3f25a413ffe9225cbb3
+Commit: ee679a81157309f1fe71d3bcc433fb5ade79d68e
 Branch: dev
 Working tree: modified
 
 Modified and untracked files (git status --porcelain):
- M data/partC/raw/WHO-COVID-19-global-daily-data.csv
-?? data/partC/raw/dataset_metadata.txt
+?? results/partC/logs/20261218_091936/
 
 Submodules (git submodule status; leading + = checkout differs from recorded commit, - = not initialised):
  4e0183b0b3e6150d4d810c44e7a7151b66410f56 third_party/stenglib (heads/master)
