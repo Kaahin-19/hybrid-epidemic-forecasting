@@ -33,7 +33,7 @@ function cfg = partA_config()
 %            GENERATE_RT_SIGNAL, PARTB_CONFIG, PARTC_CONFIG.
 %
 % A. M. Kaahin 2026-02-18
-% Modified: 2026-12-18
+% Modified: 2026-12-29
 
 %% 1. Configuration Initialization
 cfg = struct();
@@ -96,13 +96,7 @@ cfg.design.conservation_tolerance = 1e-6 * cfg.sirs.pop_size;
 cfg.design.development.family = "P";
 cfg.design.development.center = 1;
 cfg.design.development.phase  = [0, 2 * pi];
-cfg.design.development.strata = struct( ...
-    "id",               {"PH"; "PL"; "PHS"; "PLF"}, ...
-    "name",             {"Strong fast periodic"; "Mild slow periodic"; "Strong slow periodic"; "Mild fast periodic"}, ...
-    "num_trajectories", {4; 4; 4; 4}, ...
-    "trough_depth",     {[0.35, 0.50]; [0.15, 0.30]; [0.35, 0.50]; [0.15, 0.30]}, ...
-    "peak_ratio",       {[1, 5/3]; [1, 5/3]; [1, 5/3]; [1, 5/3]}, ...
-    "period",           {[35, 56]; [60, 105]; [60, 105]; [35, 56]});
+cfg.design.development.strata = struct("id", {"PH"; "PL"; "PHS"; "PLF"}, "name", {"Strong fast periodic"; "Mild slow periodic"; "Strong slow periodic"; "Mild fast periodic"}, "num_trajectories", {4; 4; 4; 4}, "trough_depth", {[0.35, 0.50]; [0.15, 0.30]; [0.35, 0.50]; [0.15, 0.30]}, "peak_ratio", {[1, 5/3]; [1, 5/3]; [1, 5/3]; [1, 5/3]}, "period", {[35, 56]; [60, 105]; [60, 105]; [35, 56]});
 
 cfg.design.refinement.num_variants = 3;
 cfg.design.assessment.num_variants = 3;
@@ -116,19 +110,7 @@ cfg.design.variants.A4 = struct("spacing", [70, 80], "scale", [0.22, 0.27], "rat
 cfg.run.seed        = 23487;
 cfg.run.num_workers = 4;
 
-cfg.run.valid_configurations = [
-    "AR",    "None";
-    "ARX",   "S";
-    "ARX",   "I";
-    "ARX",   "Both";
-    "N4SID", "None";
-    "N4SID", "S";
-    "N4SID", "I";
-    "N4SID", "Both";
-    "SSEST", "None";
-    "SSEST", "S";
-    "SSEST", "I";
-    "SSEST", "Both"];
+cfg.run.valid_configurations = ["AR", "None"; "ARX", "S"; "ARX", "I"; "ARX", "Both"; "N4SID", "None"; "N4SID", "S"; "N4SID", "I"; "N4SID", "Both"; "SSEST", "None"; "SSEST", "S"; "SSEST", "I"; "SSEST", "Both"];
 
 cfg.run.model_type = string(local_env_or_default('PARTA_MODEL_TYPE', 'ARX'));
 cfg.run.exo_mode   = string(local_env_or_default('PARTA_EXO_MODE', 'I'));
@@ -150,17 +132,7 @@ cfg.forecast.plot_lead_time = 7;
 
 cfg.forecast.seed_policy = "Origin w of the trajectory with seed index k uses seed run.seed + 10000*k + w for residual resampling and that seed + 1e6 as the SIRS epidemic seed, which is inert under the deterministic uds solver.";
 
-cfg.forecast.infeasibility_ids = [
-    "FORECAST_OPEN:InvalidForecastDraw";
-    "FORECAST_CLOSED:InvalidForecastDraw";
-    "EPIDEMIC:SusceptibleBelowThreshold";
-    "EPIDEMIC:InvalidState";
-    "FORECAST_OPEN:ConstantSeries";
-    "FORECAST_CLOSED:ConstantSeries";
-    "FORECAST_OPEN:InsufficientHistory";
-    "FORECAST_CLOSED:InsufficientHistory";
-    "FORECAST_OPEN:InsufficientResiduals";
-    "FORECAST_CLOSED:InsufficientResiduals"];
+cfg.forecast.infeasibility_ids = ["FORECAST_OPEN:InvalidForecastDraw"; "FORECAST_CLOSED:InvalidForecastDraw"; "EPIDEMIC:SusceptibleBelowThreshold"; "EPIDEMIC:InvalidState"; "FORECAST_OPEN:ConstantSeries"; "FORECAST_CLOSED:ConstantSeries"; "FORECAST_OPEN:InsufficientHistory"; "FORECAST_CLOSED:InsufficientHistory"; "FORECAST_OPEN:InsufficientResiduals"; "FORECAST_CLOSED:InsufficientResiduals"];
 
 %% 9. One-SE Selection Rule
 cfg.selection.se_multiplier           = 1;

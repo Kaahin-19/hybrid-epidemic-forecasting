@@ -36,7 +36,7 @@ function cfg = partB_config()
 %            ESTIMATE_SIRS_HISTORY_FROM_INCIDENCE.
 %
 % A. M. Kaahin 2026-06-30
-% Modified: 2026-12-14
+% Modified: 2026-12-29
 
 %% 1. Inherit Part A Configuration
 cfg = partA_config();
@@ -138,20 +138,9 @@ cfg.partB.method_ids = ["persistence"; "oracle"; "ar"; "arx"];
 cfg.partB.ar.selection_artifact  = fullfile(cfg.output.model_selection_dir, "partA_02_global_hyperparameters_AR_None.mat");
 cfg.partB.arx.selection_artifact = fullfile(cfg.output.model_selection_dir, "partA_02_global_hyperparameters_ARX_I.mat");
 
-cfg.partB.matched_sets = struct( ...
-    "set_id",     {"primary"; "extended"}, ...
-    "set_name",   {"Primary matched set"; "Extended matched set"}, ...
-    "method_ids", {["persistence"; "oracle"; "arx"]; cfg.partB.method_ids});
+cfg.partB.matched_sets = struct("set_id", {"primary"; "extended"}, "set_name", {"Primary matched set"; "Extended matched set"}, "method_ids", {["persistence"; "oracle"; "arx"]; cfg.partB.method_ids});
 
-cfg.partB.paired_comparisons = [
-    "primary",  "persistence", "arx";
-    "primary",  "persistence", "oracle";
-    "primary",  "arx",         "oracle";
-    "extended", "persistence", "ar";
-    "extended", "persistence", "arx";
-    "extended", "ar",          "arx";
-    "extended", "ar",          "oracle";
-    "extended", "arx",         "oracle"];
+cfg.partB.paired_comparisons = ["primary", "persistence", "arx"; "primary", "persistence", "oracle"; "primary", "arx", "oracle"; "extended", "persistence", "ar"; "extended", "persistence", "arx"; "extended", "ar", "arx"; "extended", "ar", "oracle"; "extended", "arx", "oracle"];
 
 %% 9. Visualization
 cfg.partB.visualization.trajectory_origin_day = 147;

@@ -12,7 +12,7 @@ The implementation is divided into three major phases as outlined in the project
 | :--------- | :---------------------------------- | :------------- | :----------- | :------------------- | :-------------- |
 | **Part A** | Reproduction-Number Model Design    | Completed      | 2026-12-17   | [ ] Pending          | -               |
 | **Part B** | Synthetic Epidemic Forecasting      | Completed      | 2026-12-16   | [ ] Pending          | -               |
-| **Part C** | Real-Data Application               | Completed      | 2026-12-17   | [ ] Pending          | -               |
+| **Part C** | Real-Data Application               | In development | 2026-12-29   | [ ] Pending          | -               |
 
 ---
 
@@ -36,7 +36,7 @@ The implementation is divided into three major phases as outlined in the project
 * **`run_partC_pipeline.sh`**: Verifies the WHO dataset integrity, records dataset and execution provenance, and orchestrates the five-stage Part C Swedish COVID-19 real-data adaptation pipeline, writing artifacts under `data/partC/` and `results/partC/`.
 * **`config/partA_config.m`**: Defines the Part A synthetic scenarios, SIRS parameters, dataset design, model configurations, forecasting and selection protocols, and output settings.
 * **`config/partB_config.m`**: Extends the Part A configuration with the Part B robustness conditions, SEIR/SEIRS truth parameters, historical-estimation settings, forecast methods, evaluation sets, and output settings.
-* **`config/partC_config.m`**: Defines the Part C data source, study period, $R_t$ estimation, state reconstruction, local selection, held-out forecasting, evaluation, and output settings.
+* **`config/partC_config.m`**: Defines the Part C data source, study period, observation scale, historical SIRS reconstruction, forecast protocol, calibration origins, model-order selection, evaluation forecasts, and output settings.
 
 ### Execution Scripts
 
@@ -49,9 +49,9 @@ The implementation is divided into three major phases as outlined in the project
 * **`scripts/partB/partB_02_run_forecasts.m`**: Generates infectious-population forecasts from estimated SIRS states using persistence, exact future $R_t$ (oracle), and the Part A-selected AR/None and ARX/I models.
 * **`scripts/partB/partB_03_evaluate_forecasts.m`**: Scores the infectious-population forecasts on matched forecast windows and exports accuracy, paired-comparison, degradation, and execution-support summaries.
 * **`scripts/partB/partB_04_generate_figures.m`**: Generates the Part B thesis figures from saved dataset, forecast, and evaluation artifacts.
-* **`scripts/partC/partC_01_prepare_data.m`**: Reads the configured WHO incidence series, estimates operational $R_t$, reconstructs causal reported-case SIRS state proxies, and saves the prepared artifact.
-* **`scripts/partC/partC_02_select_local_orders.m`**: Evaluates limited AR/None and ARX/I order neighbourhoods on the calibration block and saves one local-selection artifact per configuration.
-* **`scripts/partC/partC_03_run_forecasts.m`**: Generates held-out AR/None and ARX/I forecasts under global online, local online, and global fixed-fit transfer strategies.
+* **`scripts/partC/partC_01_prepare_data.m`**: Reads the configured WHO incidence series, establishes the initial SIRS state, and reconstructs the calibration-period SIRS states and $R_t$ by causal inversion.
+* **`scripts/partC/partC_02_select_local_orders.m`**: Evaluates the hybrid AR, hybrid ARX, and direct incidence AR candidates at every calibration origin and saves one local-selection artifact per family.
+* **`scripts/partC/partC_03_run_forecasts.m`**: Reconstructs the complete SIRS history and forecasts reported incidence at every evaluation origin with the hybrid AR and ARX models, the persistence references, and the direct incidence references.
 * **`scripts/partC/partC_04_evaluate_forecasts.m`**: Scores the held-out forecasts, builds strategy and interval summaries, and exports the Part C evaluation artifact and tables.
 * **`scripts/partC/partC_05_generate_figures.m`**: Generates the Part C thesis figures from prepared-data, held-out forecast, and evaluation artifacts.
 

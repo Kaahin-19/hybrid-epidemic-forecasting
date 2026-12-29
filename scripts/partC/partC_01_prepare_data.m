@@ -1,113 +1,103 @@
-%PARTC_01_PREPARE_DATA Prepare observed incidence, estimated Rt, and SIRS state proxies.
+%PARTC_01_PREPARE_DATA Prepare reported incidence and reconstruct the calibration history.
 %
 %   Description:
-%       Reads the configured epidemiological CSV source, selects the configured
-%       series and study period, estimates an operational renewal Rt series,
-%       and reconstructs causal reported-case SIRS state proxies for later
-%       forecasting. CSV-specific interpretation is defined in PARTC_CONFIG.
+%       Reads the configured epidemiological CSV source and retains the daily
+%       reported counts of the study period without modification. An
+%       incidence-driven SIRS proxy provides the initial state, from which
+%       historical SIRS states and effective Rt are reconstructed by causal
+%       inversion of the SIRS model. Only the calibration period is
+%       reconstructed; later counts are stored for subsequent stages.
 %
 %   Workflow:
 %       1. Load the Part C configuration.
-%       2. Read and validate the configured incidence series.
-%       3. Estimate Rt using the configured renewal assumptions.
-%       4. Reconstruct reported-case SIRS state proxies.
+%       2. Read and verify the configured incidence series.
+%       3. Establish the initial SIRS state.
+%       4. Reconstruct the calibration history.
 %       5. Save the prepared data required by downstream Part C scripts.
 %
 %   See also PARTC_CONFIG, PARTC_02_SELECT_LOCAL_ORDERS,
-%            SERIAL_INTERVAL_WEIGHTS, ESTIMATE_RT_RENEWAL,
-%            RECONSTRUCT_SIRS_STATES_FROM_INCIDENCE.
+%            RECONSTRUCT_SIRS_STATES_FROM_INCIDENCE,
+%            ESTIMATE_SIRS_HISTORY_FROM_INCIDENCE, SIRS_INIT.
 %
 % A. M. Kaahin 2026-07-27
-% Modified: 2026-12-14
+% Modified: 2026-12-29
 
 %% 1. Initialization
 clear; close all; clc;
 
-fprintf('=== Part C Observed-Incidence and State Preparation ===\n');
+fprintf('=== Part C Data Preparation and Historical Reconstruction ===\n');
 
 cfg = partC_config();
-source_file = cfg.source.file;
 
 %% 2. Observed-Data Ingestion
-import_options = detectImportOptions(source_file, 'FileType', 'text', 'VariableNamingRule', 'preserve');
+[hash_status, hash_output] = system(sprintf('sha256sum "%s"', cfg.source.file));
 
-required_columns = [cfg.source.date_column, cfg.source.incidence_column];
-
-if strlength(cfg.source.filter_column) > 0
-    required_columns(end + 1) = cfg.source.filter_column;
+if hash_status ~= 0 || ~startsWith(string(hash_output), cfg.source.sha256)
+    error('PARTC_01:SourceChecksumMismatch', 'The dataset does not match the configured SHA-256 checksum: %s.', cfg.source.file);
 end
 
-source_columns = string(import_options.VariableNames);
-missing_columns = required_columns(~ismember(required_columns, source_columns));
-
-if ~isempty(missing_columns)
-    error('PARTC_01:MissingSourceColumns', 'Configured source columns are missing: %s.', strjoin(missing_columns, ', '));
-end
-
-import_options = setvartype(import_options, cfg.source.date_column, 'string');
+import_options = detectImportOptions(cfg.source.file, 'FileType', 'text', 'VariableNamingRule', 'preserve');
+import_options = setvartype(import_options, [cfg.source.date_column, cfg.source.country_column], 'string');
 import_options = setvartype(import_options, cfg.source.incidence_column, 'double');
 
-if strlength(cfg.source.filter_column) > 0
-    import_options = setvartype(import_options, cfg.source.filter_column, 'string');
+source_table = readtable(cfg.source.file, import_options);
+source_table = source_table(source_table.(cfg.source.country_column) == cfg.source.country_code, :);
+source_dates = datetime(source_table.(cfg.source.date_column), 'InputFormat', cfg.source.date_format);
+
+in_study = source_dates >= cfg.study.start_date & source_dates <= cfg.study.end_date;
+dates = source_dates(in_study);
+incidence_reported = source_table.(cfg.source.incidence_column)(in_study);
+
+if ~isequal(dates, (cfg.study.start_date:caldays(1):cfg.study.end_date).')
+    error('PARTC_01:IncompleteStudyPeriod', 'The source series must contain exactly one chronological observation per day from %s through %s.', string(cfg.study.start_date), string(cfg.study.end_date));
 end
 
-source_table = readtable(source_file, import_options);
-
-if strlength(cfg.source.filter_column) == 0
-    source_mask = true(height(source_table), 1);
-else
-    source_mask = source_table.(cfg.source.filter_column) == cfg.source.filter_value;
-end
-
-if ~any(source_mask)
-    error('PARTC_01:MissingSourceSeries', 'No observations match the configured source series: %s.', cfg.source.series_name);
-end
-
-source_dates = datetime(source_table.(cfg.source.date_column)(source_mask), 'InputFormat', cfg.source.date_format);
-source_incidence = source_table.(cfg.source.incidence_column)(source_mask);
-
-if any(isnat(source_dates))
-    error('PARTC_01:InvalidSourceDates', 'The configured source series contains invalid dates.');
-end
-
-study_mask = source_dates >= cfg.study.start_date & source_dates <= cfg.study.end_date;
-
-dates = source_dates(study_mask);
-incidence_observed = source_incidence(study_mask);
-
-expected_dates = (cfg.study.start_date:caldays(1):cfg.study.end_date).';
-
-if ~isequal(dates, expected_dates)
-    error('PARTC_01:IncompleteStudyPeriod', 'The selected source series must contain exactly one chronological observation per day from %s through %s.', string(cfg.study.start_date), string(cfg.study.end_date));
-end
-
-if any(~isfinite(incidence_observed)) || any(incidence_observed < 0)
-    error('PARTC_01:InvalidStudyIncidence', 'Study-period incidence must be finite and nonnegative.');
-end
-
-if cfg.preparation.incidence_preprocessing ~= "none"
-    error('PARTC_01:UnsupportedIncidencePreprocessing', 'Unsupported incidence preprocessing method: %s.', cfg.preparation.incidence_preprocessing);
+if any(~isfinite(incidence_reported) | incidence_reported <= 0 | incidence_reported ~= round(incidence_reported))
+    error('PARTC_01:InvalidStudyIncidence', 'Study-period incidence must consist of positive integer counts.');
 end
 
 fprintf('%s study period: %s to %s (%d days)\n', cfg.source.series_name, string(dates(1)), string(dates(end)), numel(dates));
 
-%% 3. Renewal Rt Estimation
-weights = serial_interval_weights(cfg.renewal.serial_interval_mean_days, cfg.renewal.serial_interval_sd_days, cfg.renewal.serial_interval_tail_probability);
+%% 3. Initial State
+in_initialisation = dates <= cfg.reconstruction.initial_state_date;
 
-Rt_estimated = estimate_rt_renewal(incidence_observed, weights, cfg.renewal.min_infectiousness);
-Rt_valid_mask = isfinite(Rt_estimated) & Rt_estimated > 0;
+initialisation = struct();
+initialisation.dates = dates(in_initialisation);
+[initialisation.S, initialisation.I, initialisation.R_removed] = reconstruct_sirs_states_from_incidence(incidence_reported(in_initialisation), cfg.reconstruction.proxy);
 
-%% 4. Reported-Case SIRS State Reconstruction
-[S_proxy, I_proxy, R_proxy] = reconstruct_sirs_states_from_incidence(incidence_observed, cfg.state_reconstruction);
+initial_state = [initialisation.S(end); initialisation.I(end); initialisation.R_removed(end)];
 
-I_fraction_proxy = I_proxy / cfg.state_reconstruction.effective_population;
+fprintf('Initial state on %s: S = %.6f, I = %.6f, R = %.6f\n', string(initialisation.dates(end)), initial_state);
+
+%% 4. Calibration Reconstruction
+in_calibration = dates >= cfg.reconstruction.initial_state_date & dates <= cfg.study.calibration_end_date;
+incidence_scaled = incidence_reported(in_calibration) / (cfg.observation.reference_population * cfg.observation.reporting_fraction) * cfg.sirs.pop_size;
+
+stepper = sirs_init(cfg.sirs, struct('solver', 'uds', 'seed', cfg.forecast.base_seed), true);
+
+calibration = estimate_sirs_history_from_incidence([NaN; incidence_scaled(2:end)], initial_state, stepper, cfg.reconstruction.inversion);
+calibration.dates = dates(in_calibration);
+calibration.incidence_scaled = incidence_scaled;
+
+fprintf('Reconstructed %s to %s: %d of %d transitions completed, %d valid Rt estimates\n', string(calibration.dates(1)), string(calibration.dates(end)), nnz(calibration.state_valid_mask) - 1, numel(calibration.dates) - 1, nnz(calibration.rt_valid_mask));
+fprintf('Largest incidence residual: %.4f reported cases\n', max(abs(calibration.inversion_residual)) * cfg.observation.cases_per_model_person);
+
+if ~isnan(calibration.failure_idx)
+    fprintf('Reconstruction stopped on %s: %s\n', string(calibration.dates(calibration.failure_idx)), calibration.failure_message);
+end
 
 %% 5. Persistence
-artifact = struct("dates", dates, "incidence_observed", incidence_observed, "Rt_estimated", Rt_estimated, "Rt_valid_mask", Rt_valid_mask, "S_proxy", S_proxy, "I_proxy", I_proxy, "R_proxy", R_proxy, "I_fraction_proxy", I_fraction_proxy);
+artifact = struct();
+artifact.series_name = cfg.source.series_name;
+artifact.dates = dates;
+artifact.incidence_reported = incidence_reported;
+artifact.initialisation = initialisation;
+artifact.initial_state = initial_state;
+artifact.calibration = calibration;
+artifact.snapshot = cfg.snapshot.preparation;
+artifact.created = string(datetime('now', 'Format', 'yyyy-MM-dd HH:mm:ss'));
 
 save(cfg.output.prepared_artifact_path, '-struct', 'artifact');
 
-fprintf('Estimated Rt on %d days; %d entries remain invalid during renewal warm-up.\n', nnz(Rt_valid_mask), nnz(~Rt_valid_mask));
-fprintf('Reconstructed %d reported-case SIRS proxy states.\n', numel(S_proxy));
 fprintf('Prepared artifact saved to: %s\n', cfg.output.prepared_artifact_path);
-fprintf('=== Part C Observed-Incidence and State Preparation Complete ===\n\n');
+fprintf('=== Part C Data Preparation and Historical Reconstruction Complete ===\n\n');

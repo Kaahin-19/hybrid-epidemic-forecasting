@@ -1,309 +1,267 @@
-%PARTC_02_SELECT_LOCAL_ORDERS Select local AR/None and ARX/I configurations.
+%PARTC_02_SELECT_LOCAL_ORDERS Select the Part C model orders on the calibration period.
 %
 %   Description:
-%       Starts from the globally selected AR/None and ARX/I configurations,
-%       constructs a limited neighbourhood around each selected order, and
-%       evaluates the candidates on one shared chronological calibration block
-%       from the prepared real-data series. Candidates are refitted at every
-%       calibration forecast origin and selected by calibration WIS using the
-%       configured one-standard-error complexity rule. Recognized closed-loop
-%       forecast-domain failures make the affected candidate infeasible.
+%       Selects local model orders independently for the hybrid AR, hybrid ARX,
+%       and direct incidence AR families. Every candidate is refitted at each
+%       calibration origin using only the data available at that origin. Hybrid
+%       candidates are scored on reconstructed effective Rt and direct
+%       candidates on reported incidence, and the simplest feasible candidate
+%       close to the minimum mean score is selected. A candidate with a
+%       recognised forecast failure is infeasible and is not evaluated further.
 %
 %   Workflow:
-%       1. Initialize configuration and model-selection paths.
-%       2. Load calibration data and build the shared forecast origins.
-%       3. Construct, refit, and score each local candidate grid.
-%       4. Select the simplest configuration within one standard error.
-%       5. Save one local-selection artifact per supported configuration.
+%       1. Load the Part C configuration.
+%       2. Build the calibration forecast windows.
+%       3. Evaluate the candidates, select one configuration, and save the
+%          selection artifact of each family.
 %
-%   See also PARTC_CONFIG, PARTC_01_PREPARE_DATA,
-%            PARTC_03_RUN_FORECASTS, FORECAST_OPEN, FORECAST_CLOSED,
-%            SIRS_INIT, COMPUTE_WIS.
+%   See also PARTC_CONFIG, PARTC_01_PREPARE_DATA, FORECAST_OPEN,
+%            FORECAST_CLOSED, SIRS_INIT, COMPUTE_WIS, COMPUTE_POINT_ERROR.
 %
 % A. M. Kaahin 2026-07-28
-% Modified: 2026-12-14
+% Modified: 2026-12-29
 
 %% 1. Initialization
 clear; close all; clc;
 
-fprintf('=== Part C Local Configuration Selection ===\n');
+fprintf('=== Part C Model-Order Selection ===\n');
 
 cfg = partC_config();
-configurations = cfg.local_selection.configurations;
+families = cfg.selection.families;
+stepper = sirs_init(cfg.sirs, struct('solver', 'uds', 'seed', cfg.forecast.base_seed), true);
 
-%% 2. Calibration Data
-calibration = local_load_calibration_data(cfg);
+%% 2. Calibration Forecast Windows
+prepared = load(cfg.output.prepared_artifact_path, 'dates', 'incidence_reported', 'calibration', 'snapshot', 'created');
 
-fprintf('Calibration period: %s to %s\n', string(calibration.dates(1)), string(calibration.dates(end)));
+windows = struct();
+windows.reproduction_number = local_build_reproduction_windows(prepared.calibration, cfg);
+windows.reported_incidence = local_build_incidence_windows(prepared.dates, prepared.incidence_reported, cfg);
 
-[forecast_origin_indices, forecast_origin_dates] = local_build_forecast_origins(calibration.dates, cfg);
+fprintf('Calibration origins: %s to %s (%d)\n', string(cfg.calibration.origin_dates(1)), string(cfg.calibration.origin_dates(end)), numel(cfg.calibration.origin_dates));
 
-fprintf('Calibration forecast origins: %d\n', numel(forecast_origin_indices));
+%% 3. Model-Order Selection
+for family = families.'
+    fprintf('\nFamily: %s (%s of %s forecasts)\n', family.family_id, family.score_name, family.forecast_quantity);
 
-%% 3. Local Configuration Selection
-for configuration_index = 1:numel(configurations)
-    active_configuration = configurations(configuration_index);
-    model_type = active_configuration.model_type;
-    exo_mode = active_configuration.exo_mode;
+    family_timer = tic;
+    family_windows = windows.(family.forecast_quantity);
+    candidate_grid = family.candidate_grid;
+    num_candidates = size(candidate_grid, 1);
 
-    fprintf('\nModel: %s | Exogenous mode: %s\n', model_type, exo_mode);
-
-    partA_selection = load(active_configuration.partA_selection_artifact_path, 'selected_configuration');
-    partA_selected_configuration = partA_selection.selected_configuration;
-    candidate_configurations = local_construct_candidate_grid(partA_selected_configuration, model_type, cfg.local_selection.order_radius);
-    candidate_complexity = sum(candidate_configurations, 2);
-
-    local_validate_minimum_window(candidate_configurations, model_type, cfg.local_selection.min_window);
-
-    base_stepper = [];
-
-    if model_type == "ARX"
-        sirs_parameters = struct("gamma", cfg.state_reconstruction.gamma, "xi", cfg.state_reconstruction.xi, "pop_size", cfg.state_reconstruction.effective_population, "min_susceptible", cfg.state_reconstruction.min_susceptible);
-        step_options = struct("solver", "uds", "seed", cfg.local_selection.seed);
-        base_stepper = sirs_init(sirs_parameters, step_options);
+    switch family.model_type
+        case "AR"
+            complexity = candidate_grid;
+            max_lag = candidate_grid;
+        case "ARX"
+            complexity = candidate_grid(:, 1) + candidate_grid(:, 2);
+            max_lag = max(candidate_grid(:, 1), candidate_grid(:, 3) + candidate_grid(:, 2) - 1);
     end
 
-    num_candidates = size(candidate_configurations, 1);
-    num_origins = numel(forecast_origin_indices);
+    evaluations = cell(num_candidates, 1);
+    mean_score = nan(num_candidates, 1);
 
-    candidate_origin_mean_wis = nan(num_candidates, num_origins);
-    candidate_feasible_mask = false(num_candidates, 1);
+    for c = 1:num_candidates
+        evaluations{c} = local_evaluate_candidate(family, candidate_grid(c, :), family_windows, stepper, cfg);
+        mean_score(c) = mean(evaluations{c}.lead_score, 'all');
 
-    for candidate_index = 1:num_candidates
-        candidate_configuration = candidate_configurations(candidate_index, :);
-
-        fprintf('Evaluating candidate %d/%d: %s\n', candidate_index, num_candidates, mat2str(candidate_configuration));
-
-        [origin_mean_wis, candidate_feasible] = local_evaluate_candidate(active_configuration, candidate_configuration, candidate_index, calibration, forecast_origin_indices, base_stepper, cfg);
-
-        candidate_origin_mean_wis(candidate_index, :) = origin_mean_wis;
-        candidate_feasible_mask(candidate_index) = candidate_feasible;
+        fprintf('Candidate %d/%d %s: %d successful, %d failed, %d not evaluated | mean %s %.6g\n', c, num_candidates, mat2str(candidate_grid(c, :)), nnz(evaluations{c}.status == "ok"), nnz(evaluations{c}.status == "infeasible"), nnz(evaluations{c}.status == "not_evaluated"), family.score_name, mean_score(c));
     end
 
-    %% 4. One-Standard-Error Selection
-    feasible_indices = find(candidate_feasible_mask);
+    evaluations = vertcat(evaluations{:});
+    status = [evaluations.status].';
+    selection = local_select_configuration(mean_score, all(status == "ok", 2), complexity, max_lag, cfg.selection.tolerance);
 
-    if isempty(feasible_indices)
-        error('PARTC_02:NoFeasibleCandidate', 'No feasible candidate completed all origins for %s/%s.', model_type, exo_mode);
+    selected_configuration = nan(1, size(candidate_grid, 2));
+
+    if selection.outcome == "selected"
+        selected_configuration = candidate_grid(selection.selected_index, :);
     end
 
-    candidate_mean_wis = inf(num_candidates, 1);
-    candidate_se_wis = inf(num_candidates, 1);
-
-    candidate_mean_wis(feasible_indices) = mean(candidate_origin_mean_wis(feasible_indices, :), 2);
-    candidate_se_wis(feasible_indices) = std(candidate_origin_mean_wis(feasible_indices, :), 0, 2) / sqrt(num_origins);
-
-    [best_mean_wis, best_position] = min(candidate_mean_wis(feasible_indices));
-
-    numerically_best_index = feasible_indices(best_position);
-    selection_threshold = best_mean_wis + candidate_se_wis(numerically_best_index);
-    eligible_indices = find(candidate_feasible_mask & candidate_mean_wis <= selection_threshold);
-
-    eligible_ranking = [candidate_complexity(eligible_indices), candidate_mean_wis(eligible_indices), eligible_indices];
-    eligible_ranking = sortrows(eligible_ranking, [1, 2, 3]);
-
-    selected_index = eligible_ranking(1, 3);
-    selected_configuration = candidate_configurations(selected_index, :);
-
-    %% 5. Persistence
     artifact = struct();
-
-    artifact.model_type = model_type;
-    artifact.exo_mode = exo_mode;
-    artifact.partA_selected_configuration = partA_selected_configuration;
-    artifact.candidate_configurations = candidate_configurations;
-    artifact.candidate_feasible_mask = candidate_feasible_mask;
-    artifact.forecast_origin_dates = forecast_origin_dates;
-    artifact.candidate_origin_mean_wis = candidate_origin_mean_wis;
-    artifact.candidate_mean_wis = candidate_mean_wis;
-    artifact.candidate_se_wis = candidate_se_wis;
-    artifact.numerically_best_index = numerically_best_index;
-    artifact.selection_threshold = selection_threshold;
-    artifact.selected_index = selected_index;
+    artifact.family_id = family.family_id;
+    artifact.model_type = family.model_type;
+    artifact.exo_mode = family.exo_mode;
+    artifact.forecast_quantity = family.forecast_quantity;
+    artifact.score_name = family.score_name;
     artifact.selected_configuration = selected_configuration;
+    artifact.transferred = local_load_transferred(family, selected_configuration);
+    artifact.selection = selection;
+    artifact.candidates = table((1:num_candidates).', candidate_grid, complexity, max_lag, sum(status == "ok", 2), sum(status == "infeasible", 2), sum(status == "not_evaluated", 2), mean_score, selection.eligible, 'VariableNames', {'Index', 'Configuration', 'Complexity', 'MaxLag', 'Successful', 'Failed', 'NotEvaluated', 'MeanScore', 'Eligible'});
+    artifact.origin_dates = [family_windows.origin_date].';
+    artifact.seeds = [family_windows.seed].';
+    artifact.fit_dates = [family_windows.fit_dates].';
+    artifact.target_dates = [family_windows.target_dates];
+    artifact.targets = [family_windows.target];
+    artifact.wis_alphas = cfg.forecast.wis_alphas;
+    artifact.evaluations = evaluations;
+    artifact.prepared_created = prepared.created;
+    artifact.snapshot = cfg.snapshot.selection;
+    artifact.created = string(datetime('now', 'Format', 'yyyy-MM-dd HH:mm:ss'));
+    artifact.runtime_seconds = toc(family_timer);
 
-    save(active_configuration.local_selection_artifact_path, '-struct', 'artifact');
+    save(family.selection_artifact_path, '-struct', 'artifact');
 
-    fprintf('Part A baseline: %s\n', mat2str(partA_selected_configuration));
-    fprintf('Local candidate grid: %s\n', mat2str(candidate_configurations));
-    fprintf('Feasible candidates: %d | Infeasible candidates: %d\n', nnz(candidate_feasible_mask), nnz(~candidate_feasible_mask));
-    fprintf('Selected local configuration: %s\n', mat2str(selected_configuration));
-    fprintf('Saved artifact: %s\n', active_configuration.local_selection_artifact_path);
+    if selection.outcome == "selected"
+        fprintf('Minimum %s %.6g at %s | threshold %.6g | eligible %d of %d feasible\n', family.score_name, selection.best_score, mat2str(candidate_grid(selection.best_index, :)), selection.threshold, nnz(selection.eligible), nnz(selection.feasible));
+        fprintf('Selected configuration: %s | %s %.6g (%.2f%% above minimum)\n', mat2str(selected_configuration), family.score_name, selection.selected_score, 100 * selection.relative_difference);
+    else
+        fprintf('Selection outcome: no feasible candidate\n');
+    end
+
+    fprintf('Saved artifact: %s (%.1f s)\n', family.selection_artifact_path, artifact.runtime_seconds);
 end
 
-fprintf('\n=== Part C Local Configuration Selection Complete ===\n\n');
+fprintf('\n=== Part C Model-Order Selection Complete ===\n\n');
 
-%% 6. Local Functions
-function calibration = local_load_calibration_data(cfg)
-%LOCAL_LOAD_CALIBRATION_DATA Load the prepared chronological calibration block.
+%% 4. Local Functions
+function windows = local_build_reproduction_windows(calibration, cfg)
+%LOCAL_BUILD_REPRODUCTION_WINDOWS Reconstructed Rt histories, inputs, states, and targets at every calibration origin.
+H = cfg.forecast.horizon;
+origin_dates = cfg.calibration.origin_dates;
+states = [calibration.S, calibration.I, calibration.R_removed].';
+I_fraction = calibration.I / cfg.sirs.pop_size;
 
-prepared = load(cfg.output.prepared_artifact_path, 'dates', 'Rt_estimated', 'Rt_valid_mask', 'I_fraction_proxy', 'S_proxy', 'I_proxy', 'R_proxy');
+template = struct('origin_date', NaT, 'seed', NaN, 'fit_dates', NaT(2, 1), 'history', [], 'input_history', [], 'sirs_state', [], 'target_dates', [], 'target', []);
+windows = repmat(template, numel(origin_dates), 1);
 
-calibration_end_index = find(prepared.dates == cfg.validation.calibration_end_date, 1);
+for w = 1:numel(origin_dates)
+    iT = find(calibration.dates == origin_dates(w));
+    r0 = find(~calibration.rt_valid_mask(1:iT - 1), 1, 'last') + 1;
 
-if isempty(calibration_end_index)
-    error('PARTC_02:MissingCalibrationBoundary', 'Prepared data do not contain the configured calibration end date.');
+    if isempty(r0)
+        r0 = 1;
+    end
+
+    if iT - r0 < cfg.forecast.min_window || any(~calibration.rt_valid_mask(iT:iT + H - 1))
+        error('PARTC_02:IncompleteReconstruction', 'The reconstructed Rt history or targets are incomplete at origin %s.', string(origin_dates(w)));
+    end
+
+    windows(w).origin_date = origin_dates(w);
+    windows(w).seed = local_origin_seed(origin_dates(w), cfg);
+    windows(w).fit_dates = calibration.dates([r0; iT - 1]);
+    windows(w).history = calibration.Rt(r0:iT - 1);
+    windows(w).input_history = I_fraction(r0:iT - 1);
+    windows(w).sirs_state = states(:, iT - 1);
+    windows(w).target_dates = calibration.dates(iT:iT + H - 1);
+    windows(w).target = calibration.Rt(iT:iT + H - 1);
+end
 end
 
-first_valid_index = find(prepared.Rt_valid_mask & prepared.dates <= cfg.validation.calibration_end_date, 1);
+function windows = local_build_incidence_windows(dates, incidence_reported, cfg)
+%LOCAL_BUILD_INCIDENCE_WINDOWS Reported-incidence histories and targets at every calibration origin.
+H = cfg.forecast.horizon;
+origin_dates = cfg.calibration.origin_dates;
+in_calibration = dates <= cfg.study.calibration_end_date;
+dates = dates(in_calibration);
+incidence_reported = incidence_reported(in_calibration);
 
-if isempty(first_valid_index)
-    error('PARTC_02:NoValidCalibrationRt', 'No valid Rt estimate exists in the calibration period.');
+template = struct('origin_date', NaT, 'seed', NaN, 'fit_dates', NaT(2, 1), 'history', [], 'target_dates', [], 'target', []);
+windows = repmat(template, numel(origin_dates), 1);
+
+for w = 1:numel(origin_dates)
+    iT = find(dates == origin_dates(w));
+
+    windows(w).origin_date = origin_dates(w);
+    windows(w).seed = local_origin_seed(origin_dates(w), cfg);
+    windows(w).fit_dates = dates([1; iT]);
+    windows(w).history = incidence_reported(1:iT);
+    windows(w).target_dates = dates(iT + 1:iT + H);
+    windows(w).target = incidence_reported(iT + 1:iT + H);
+end
 end
 
-calibration_indices = first_valid_index:calibration_end_index;
-
-if any(~prepared.Rt_valid_mask(calibration_indices))
-    invalid_index = calibration_indices(find(~prepared.Rt_valid_mask(calibration_indices), 1));
-    error('PARTC_02:InvalidCalibrationRt', 'Rt_estimated is invalid inside the calibration block on %s.', string(prepared.dates(invalid_index)));
+function seed = local_origin_seed(origin_date, cfg)
+%LOCAL_ORIGIN_SEED Calendar-date residual-resampling seed shared by all candidates at one origin.
+seed = cfg.forecast.base_seed + 1 + days(origin_date - cfg.forecast.seed_reference_date);
 end
 
-calibration = struct();
-calibration.dates = prepared.dates(calibration_indices);
-calibration.Rt = prepared.Rt_estimated(calibration_indices);
-calibration.I_fraction_proxy = prepared.I_fraction_proxy(calibration_indices);
-calibration.S_proxy = prepared.S_proxy(calibration_indices);
-calibration.I_proxy = prepared.I_proxy(calibration_indices);
-calibration.R_proxy = prepared.R_proxy(calibration_indices);
+function evaluation = local_evaluate_candidate(family, configuration, windows, stepper, cfg)
+%LOCAL_EVALUATE_CANDIDATE Refit and score one candidate at every origin until its first recognised failure.
+H = cfg.forecast.horizon;
+B = cfg.forecast.num_draws;
+alphas = cfg.forecast.wis_alphas;
+num_windows = numel(windows);
 
+evaluation = struct('configuration', configuration, 'status', repmat("not_evaluated", num_windows, 1), 'error_id', "", 'error_message', "", 'spectral_radius', nan(num_windows, 1), 'forecast_median', nan(H, num_windows), 'lead_score', nan(H, num_windows));
+
+if family.score_name == "WIS"
+    evaluation.forecast_lower = nan(H, numel(alphas), num_windows);
+    evaluation.forecast_upper = nan(H, numel(alphas), num_windows);
 end
 
-function [forecast_origin_indices, forecast_origin_dates] = local_build_forecast_origins(calibration_dates, cfg)
-%LOCAL_BUILD_FORECAST_ORIGINS Build common expanding-window calibration origins.
-
-horizon = cfg.local_selection.horizon;
-min_window = cfg.local_selection.min_window;
-step_size = cfg.local_selection.step_size;
-last_origin_index = numel(calibration_dates) - horizon;
-
-forecast_origin_indices = (min_window:step_size:last_origin_index).';
-
-if isempty(forecast_origin_indices)
-    error('PARTC_02:NoCalibrationOrigins', 'The calibration series is too short for the configured forecast protocol.');
-end
-
-forecast_origin_dates = calibration_dates(forecast_origin_indices);
-
-end
-
-function candidate_configurations = local_construct_candidate_grid(partA_configuration, model_type, order_radius)
-%LOCAL_CONSTRUCT_CANDIDATE_GRID Construct the bounded local neighbourhood around the global selection.
-
-switch model_type
-    case "AR"
-        p_values = local_construct_order_values(partA_configuration(1), order_radius);
-        candidate_configurations = p_values.';
-
-    case "ARX"
-        na_values = local_construct_order_values(partA_configuration(1), order_radius);
-        nb_values = local_construct_order_values(partA_configuration(2), order_radius);
-        nk_values = local_construct_order_values(partA_configuration(3), order_radius);
-
-        [na_grid, nb_grid, nk_grid] = ndgrid(na_values, nb_values, nk_values);
-
-        candidate_configurations = [na_grid(:), nb_grid(:), nk_grid(:)];
-
-    otherwise
-        error('PARTC_02:UnsupportedConfiguration', 'Unsupported local-selection model type: %s.', model_type);
-end
-
-candidate_configurations = sortrows(candidate_configurations);
-
-end
-
-function order_values = local_construct_order_values(selected_order, order_radius)
-%LOCAL_CONSTRUCT_ORDER_VALUES Construct one bounded local order neighbourhood.
-
-if selected_order == 1
-    order_values = 1:2;
-else
-    effective_radius = min(order_radius, selected_order - 1);
-    order_values = (selected_order - effective_radius):(selected_order + effective_radius);
-end
-
-end
-
-function local_validate_minimum_window(candidate_configurations, model_type, min_window)
-%LOCAL_VALIDATE_MINIMUM_WINDOW Require sufficient fitting history.
-
-switch model_type
-    case "AR"
-        sufficient_history = min_window > candidate_configurations(:, 1) + 1;
-
-    case "ARX"
-        max_lag = max(candidate_configurations(:, 1), candidate_configurations(:, 3) + candidate_configurations(:, 2) - 1);
-        sufficient_history = min_window - max_lag >= 2;
-
-    otherwise
-        error('PARTC_02:UnsupportedConfiguration', 'Unsupported local-selection model type: %s.', model_type);
-end
-
-if any(~sufficient_history)
-    error('PARTC_02:InsufficientMinimumWindow', 'The configured minimum window is too short for at least one %s candidate.', model_type);
-end
-
-end
-
-function [origin_mean_wis, candidate_feasible] = local_evaluate_candidate(active_configuration, candidate_configuration, candidate_index, calibration, forecast_origin_indices, base_stepper, cfg)
-%LOCAL_EVALUATE_CANDIDATE Refit and score one candidate at every origin.
-
-num_origins = numel(forecast_origin_indices);
-horizon = cfg.local_selection.horizon;
-wis_alphas = cfg.local_selection.wis_alphas;
-
-origin_mean_wis = nan(1, num_origins);
-candidate_feasible = true;
-
-recognized_failures = {'FORECAST_CLOSED:InvalidForecastDraw', 'EPIDEMIC:SusceptibleBelowThreshold', 'EPIDEMIC:InvalidBeta', 'EPIDEMIC:InvalidState'};
-
-for origin_position = 1:numel(forecast_origin_indices)
-    origin_index = forecast_origin_indices(origin_position);
-    origin_date = calibration.dates(origin_index);
-
-    training_Rt = calibration.Rt(1:origin_index);
-    target_Rt = calibration.Rt(origin_index + (1:horizon));
-
-    resample_seed = cfg.local_selection.seed + 100000 * candidate_index + origin_index;
+for w = 1:num_windows
+    win = windows(w);
 
     try
-        switch active_configuration.model_type
-            case "AR"
-                ensemble_paths = forecast_open("AR", candidate_configuration, training_Rt, cfg.local_selection.num_draws, horizon, resample_seed);
-
-            case "ARX"
-                training_U = calibration.I_fraction_proxy(1:origin_index);
-                origin_state = [calibration.S_proxy(origin_index); calibration.I_proxy(origin_index); calibration.R_proxy(origin_index)];
-                epidemic_seed = cfg.local_selection.seed + 1000000 + 100000 * candidate_index + origin_index;
-
-                ensemble_paths = forecast_closed("ARX", candidate_configuration, training_Rt, training_U, origin_state, 1, cfg.local_selection.num_draws, horizon, "I", base_stepper, resample_seed, epidemic_seed, cfg.local_selection.include_epidemic_seed_variation);
-
-            otherwise
-                error('PARTC_02:UnsupportedConfiguration', 'Unsupported local-selection model type: %s.', active_configuration.model_type);
+        switch family.family_id
+            case "hybrid_AR"
+                [ensemble, fit_info] = forecast_open("AR", configuration, win.history, B, H, win.seed);
+            case "hybrid_ARX"
+                [ensemble, fit_info] = forecast_closed("ARX", configuration, win.history, win.input_history, win.sirs_state, 1, B, H, family.exo_mode, stepper, win.seed, win.seed, false);
+            case "direct_AR"
+                scale = exp(mean(log(win.history)));
+                [ensemble_normalised, fit_info] = forecast_open("AR", configuration, win.history / scale, B, H, win.seed);
+                ensemble = scale * ensemble_normalised;
         end
-
-        forecast_median = median(ensemble_paths, 2);
-        forecast_lower = quantile(ensemble_paths, wis_alphas.' / 2, 2);
-        forecast_upper = quantile(ensemble_paths, 1 - wis_alphas.' / 2, 2);
-
-        horizon_wis = compute_wis(target_Rt, forecast_median, forecast_lower, forecast_upper, wis_alphas);
-
-        if numel(horizon_wis) ~= horizon || any(~isfinite(horizon_wis))
-            error('PARTC_02:InvalidCandidateWIS', 'Candidate forecast produced invalid horizon-level WIS.');
-        end
-
-        origin_mean_wis(origin_position) = mean(horizon_wis);
-
     catch ME
-        if any(strcmp(ME.identifier, recognized_failures))
-            candidate_feasible = false;
-
-            fprintf('Infeasible %s/%s candidate %s at %s: %s\n', active_configuration.model_type, active_configuration.exo_mode, mat2str(candidate_configuration), string(origin_date), ME.identifier);
-
-            return;
+        if ~any(ME.identifier == cfg.forecast.infeasibility_ids)
+            rethrow(ME);
         end
 
-        rethrow(ME);
+        evaluation.status(w) = "infeasible";
+        evaluation.error_id = string(ME.identifier);
+        evaluation.error_message = string(ME.message);
+        fprintf('Infeasible %s candidate %s at %s: %s\n', family.family_id, mat2str(configuration), string(win.origin_date), ME.message);
+        return;
     end
+
+    forecast_median = median(ensemble, 2);
+
+    switch family.score_name
+        case "WIS"
+            forecast_lower = quantile(ensemble, alphas.' / 2, 2);
+            forecast_upper = quantile(ensemble, 1 - alphas.' / 2, 2);
+            evaluation.forecast_lower(:, :, w) = forecast_lower;
+            evaluation.forecast_upper(:, :, w) = forecast_upper;
+            evaluation.lead_score(:, w) = compute_wis(win.target, forecast_median, forecast_lower, forecast_upper, alphas);
+        case "MAE"
+            point_error = compute_point_error(win.target, forecast_median);
+            evaluation.lead_score(:, w) = point_error.absolute_error;
+    end
+
+    evaluation.status(w) = "ok";
+    evaluation.spectral_radius(w) = fit_info.spectral_radius;
+    evaluation.forecast_median(:, w) = forecast_median;
+end
 end
 
+function selection = local_select_configuration(mean_score, feasible, complexity, max_lag, tolerance)
+%LOCAL_SELECT_CONFIGURATION Select the simplest feasible candidate within the relative tolerance of the minimum score.
+selection = struct('outcome', "no_feasible_candidate", 'feasible', feasible, 'tolerance', tolerance, 'best_index', NaN, 'best_score', NaN, 'threshold', NaN, 'eligible', false(size(feasible)), 'ranking', [], 'selected_index', NaN, 'selected_score', NaN, 'relative_difference', NaN);
+
+if any(feasible)
+    selection.outcome = "selected";
+    [selection.best_score, selection.best_index] = min(mean_score);
+    selection.threshold = (1 + tolerance) * selection.best_score;
+    selection.eligible = feasible & mean_score <= selection.threshold;
+
+    indices = find(selection.eligible);
+    ranking = sortrows([complexity(indices), max_lag(indices), mean_score(indices), indices]);
+
+    selection.ranking = ranking(:, 4);
+    selection.selected_index = ranking(1, 4);
+    selection.selected_score = ranking(1, 3);
+    selection.relative_difference = selection.selected_score / selection.best_score - 1;
+end
+end
+
+function transferred = local_load_transferred(family, selected_configuration)
+%LOCAL_LOAD_TRANSFERRED Part A configuration of a hybrid family and its agreement with the local selection.
+transferred = struct('configuration', [], 'artifact_name', "", 'selection_id', "", 'selection_stage', "", 'coincides_with_local', false);
+
+if family.transferred_artifact_path ~= ""
+    loaded = load(family.transferred_artifact_path, 'selected_configuration', 'selection_id', 'selection_stage');
+    [~, name, extension] = fileparts(family.transferred_artifact_path);
+    transferred = struct('configuration', loaded.selected_configuration, 'artifact_name', name + extension, 'selection_id', loaded.selection_id, 'selection_stage', loaded.selection_stage, 'coincides_with_local', isequal(loaded.selected_configuration, selected_configuration));
+end
 end
