@@ -1,0 +1,35 @@
+=== Part C Forecast Evaluation ===
+Intended origins: 152 | common matched origins: 152 incidence, 152 Rt
+Largest difference between persistence WIS and absolute error: 2.22e-16
+             Method                       MethodName                  Population       NumOrigins    NumErrors     MAE       RMSE 
+    ________________________    _______________________________    ________________    __________    _________    ______    ______
+
+    "hybrid_AR_transferred"     "Hybrid AR, transferred order"     "common_matched"       152          2128       1242.8    1594.4
+    "hybrid_AR_local"           "Hybrid AR, local order"           "common_matched"       152          2128       897.38    1219.3
+    "hybrid_ARX_transferred"    "Hybrid ARX, transferred order"    "common_matched"       152          2128       1657.9    1994.5
+    "hybrid_ARX_local"          "Hybrid ARX, local order"          "common_matched"       152          2128       833.25    1089.4
+    "daily_persistence"         "Daily persistence"                "common_matched"       152          2128       3447.7      5168
+    "weekly_persistence"        "Weekly-average persistence"       "common_matched"       152          2128         1497    1839.9
+    "seasonal_naive"            "Seasonal-naive incidence"         "common_matched"       152          2128       965.68    1319.8
+    "direct_AR"                 "Direct incidence AR"              "common_matched"       152          2128       1067.6    1390.5
+
+Evaluation artifact saved to: /home/kaahin/degree_project/hybrid-epidemic-forecasting/results/partC/evaluation/partC_04_evaluation_results.mat
+Table saved to: /home/kaahin/degree_project/hybrid-epidemic-forecasting/results/partC/tables/partC_04_availability_summary.csv (8 rows)
+Table saved to: /home/kaahin/degree_project/hybrid-epidemic-forecasting/results/partC/tables/partC_04_forecast_failures.csv (0 rows)
+Table saved to: /home/kaahin/degree_project/hybrid-epidemic-forecasting/results/partC/tables/partC_04_fit_diagnostics.csv (5 rows)
+Table saved to: /home/kaahin/degree_project/hybrid-epidemic-forecasting/results/partC/tables/partC_04_daily_incidence_scores.csv (16 rows)
+Table saved to: /home/kaahin/degree_project/hybrid-epidemic-forecasting/results/partC/tables/partC_04_weekly_incidence_scores.csv (48 rows)
+Table saved to: /home/kaahin/degree_project/hybrid-epidemic-forecasting/results/partC/tables/partC_04_reproduction_number_scores.csv (12 rows)
+Table saved to: /home/kaahin/degree_project/hybrid-epidemic-forecasting/results/partC/tables/partC_04_interval_diagnostics.csv (32 rows)
+Table saved to: /home/kaahin/degree_project/hybrid-epidemic-forecasting/results/partC/tables/partC_04_interval_diagnostics_by_lead.csv (448 rows)
+Table saved to: /home/kaahin/degree_project/hybrid-epidemic-forecasting/results/partC/tables/partC_04_daily_incidence_by_lead.csv (224 rows)
+Table saved to: /home/kaahin/degree_project/hybrid-epidemic-forecasting/results/partC/tables/partC_04_reproduction_number_by_lead.csv (168 rows)
+Table saved to: /home/kaahin/degree_project/hybrid-epidemic-forecasting/results/partC/tables/partC_04_daily_incidence_comparisons.csv (20 rows)
+Table saved to: /home/kaahin/degree_project/hybrid-epidemic-forecasting/results/partC/tables/partC_04_weekly_incidence_comparisons.csv (60 rows)
+Table saved to: /home/kaahin/degree_project/hybrid-epidemic-forecasting/results/partC/tables/partC_04_reproduction_number_comparisons.csv (12 rows)
+Table saved to: /home/kaahin/degree_project/hybrid-epidemic-forecasting/results/partC/tables/partC_04_origin_scores.csv (1216 rows)
+Table saved to: /home/kaahin/degree_project/hybrid-epidemic-forecasting/results/partC/tables/partC_04_weekly_totals.csv (2432 rows)
+Table saved to: /home/kaahin/degree_project/hybrid-epidemic-forecasting/results/partC/tables/partC_04_paired_origins.csv (7904 rows)
+Table saved to: /home/kaahin/degree_project/hybrid-epidemic-forecasting/results/partC/tables/partC_04_largest_errors.csv (70 rows)
+=== Part C Forecast Evaluation Complete ===
+

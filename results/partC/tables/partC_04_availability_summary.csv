@@ -1,0 +1,9 @@
+Method,MethodName,Configuration,IntendedOrigins,IncidenceForecastsSuccessful,IncidenceForecastsUnsuccessful,IncidenceTargetsValid,IncidenceEvaluable,IncidenceCommonMatched,RtForecastsSuccessful,RtForecastsUnsuccessful,RtTargetsValid,RtEvaluable,RtCommonMatched
+hybrid_AR_transferred,"Hybrid AR, transferred order",6,152,152,0,152,152,152,152,0,152,152,152
+hybrid_AR_local,"Hybrid AR, local order",7,152,152,0,152,152,152,152,0,152,152,152
+hybrid_ARX_transferred,"Hybrid ARX, transferred order",[4 1 1],152,152,0,152,152,152,152,0,152,152,152
+hybrid_ARX_local,"Hybrid ARX, local order",[7 1 2],152,152,0,152,152,152,152,0,152,152,152
+daily_persistence,"Daily persistence",,152,152,0,152,152,152,152,0,152,152,152
+weekly_persistence,"Weekly-average persistence",,152,152,0,152,152,152,152,0,152,152,152
+seasonal_naive,"Seasonal-naive incidence",,152,152,0,152,152,152,NaN,NaN,NaN,NaN,NaN
+direct_AR,"Direct incidence AR",7,152,152,0,152,152,152,NaN,NaN,NaN,NaN,NaN

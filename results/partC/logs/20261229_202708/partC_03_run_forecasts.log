@@ -1,0 +1,14 @@
+=== Part C Forecast Generation ===
+Reconstructed 06-Apr-2020 to 14-Jun-2021: 434 of 434 transitions completed, 434 valid Rt estimates
+Forecast origins: 31-Dec-2020 to 31-May-2021 (152)
+hybrid_AR_transferred [6]: 152 Rt forecasts, 152 incidence forecasts (5.1 s)
+hybrid_AR_local [7]: 152 Rt forecasts, 152 incidence forecasts (3.8 s)
+hybrid_ARX_transferred [4  1  1]: 152 Rt forecasts, 152 incidence forecasts (16.5 s)
+hybrid_ARX_local [7  1  2]: 152 Rt forecasts, 152 incidence forecasts (15.1 s)
+daily_persistence []: 152 Rt forecasts, 152 incidence forecasts (2.0 s)
+weekly_persistence []: 152 Rt forecasts, 152 incidence forecasts (2.0 s)
+seasonal_naive []: 0 Rt forecasts, 152 incidence forecasts (0.0 s)
+direct_AR [7]: 0 Rt forecasts, 152 incidence forecasts (1.5 s)
+Forecast artifact saved to: /home/kaahin/degree_project/hybrid-epidemic-forecasting/results/partC/forecasts/partC_03_evaluation_forecasts.mat (48.3 s)
+=== Part C Forecast Generation Complete ===
+

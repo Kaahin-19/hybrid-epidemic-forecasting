@@ -1,0 +1,17 @@
+Method,MethodName,Population,NumOrigins,NumErrors,MAE,RMSE
+hybrid_AR_transferred,"Hybrid AR, transferred order",method_specific,152,2128,1242.80459130047,1594.44750747493
+hybrid_AR_local,"Hybrid AR, local order",method_specific,152,2128,897.377698461037,1219.30350988051
+hybrid_ARX_transferred,"Hybrid ARX, transferred order",method_specific,152,2128,1657.9378806633,1994.47950226499
+hybrid_ARX_local,"Hybrid ARX, local order",method_specific,152,2128,833.247475061169,1089.44983278595
+daily_persistence,"Daily persistence",method_specific,152,2128,3447.72291321732,5167.99545323029
+weekly_persistence,"Weekly-average persistence",method_specific,152,2128,1496.98491940506,1839.89805564438
+seasonal_naive,"Seasonal-naive incidence",method_specific,152,2128,965.68280075188,1319.76904396841
+direct_AR,"Direct incidence AR",method_specific,152,2128,1067.56908985281,1390.46265700968
+hybrid_AR_transferred,"Hybrid AR, transferred order",common_matched,152,2128,1242.80459130047,1594.44750747493
+hybrid_AR_local,"Hybrid AR, local order",common_matched,152,2128,897.377698461037,1219.30350988051
+hybrid_ARX_transferred,"Hybrid ARX, transferred order",common_matched,152,2128,1657.9378806633,1994.47950226499
+hybrid_ARX_local,"Hybrid ARX, local order",common_matched,152,2128,833.247475061169,1089.44983278595
+daily_persistence,"Daily persistence",common_matched,152,2128,3447.72291321732,5167.99545323029
+weekly_persistence,"Weekly-average persistence",common_matched,152,2128,1496.98491940506,1839.89805564438
+seasonal_naive,"Seasonal-naive incidence",common_matched,152,2128,965.68280075188,1319.76904396841
+direct_AR,"Direct incidence AR",common_matched,152,2128,1067.56908985281,1390.46265700968

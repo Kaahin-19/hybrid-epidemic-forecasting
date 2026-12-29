@@ -24,7 +24,7 @@ Usage:
   ./run_partC_pipeline.sh --help
 
 Description:
-  Runs the configuration-driven Part C real-data transfer/adaptation pipeline:
+  Runs the Part C empirical forecasting pipeline:
 
     1. scripts/partC/partC_01_prepare_data.m
     2. scripts/partC/partC_02_select_local_orders.m
@@ -32,10 +32,13 @@ Description:
     4. scripts/partC/partC_04_evaluate_forecasts.m
     5. scripts/partC/partC_05_generate_figures.m
 
-  The pipeline prepares the Swedish WHO COVID-19 incidence series, estimates
-  Rt and reconstructs SIRS state proxies, performs limited local model-order
-  selection, runs held-out transfer/adaptation forecasts, evaluates them, and
-  generates the Part C thesis figures.
+  The pipeline prepares the Swedish WHO COVID-19 incidence series and
+  reconstructs the SIRS states and effective Rt of the calibration period by
+  causal inversion, selects local model orders on the calibration period,
+  generates the evaluation forecasts of the hybrid models and the forecasting
+  references, evaluates them against reported incidence and reconstructed Rt,
+  and generates the Part C figures. Each stage reads the artifacts saved by
+  the preceding stages, and the pipeline stops at the first failed stage.
 
   The pipeline expects the WHO dataset and its provenance metadata:
     data/partC/raw/WHO-COVID-19-global-daily-data.csv
@@ -58,7 +61,8 @@ Description:
   recorded in the stage logs.
 
 Options:
-  --fresh     Clear generated Part C prepared data/results before execution.
+  --fresh     Clear the generated Part C prepared data and all Part C results,
+              including model selections and earlier logs, before execution.
               The WHO CSV and dataset metadata under data/partC/raw/ are
               preserved.
   --help, -h  Show this help message.
@@ -355,10 +359,10 @@ PIPELINE_STARTED_AT="$(timestamp_now)"
 PIPELINE_STARTED_EPOCH="$(date +%s)"
 
 log_status "Run ID: ${RUN_ID}"
-log_status "Running Part C real-data transfer/adaptation pipeline"
+log_status "Running Part C empirical forecasting pipeline"
 log_status "Pipeline started"
 
-printf 'Part C real-data transfer/adaptation pipeline\n'
+printf 'Part C empirical forecasting pipeline\n'
 printf 'Run: %s\n' "$RUN_ID"
 printf 'Started: %s\n' "$PIPELINE_STARTED_AT"
 printf 'Metadata: results/partC/logs/%s/run_metadata.txt\n\n' "$RUN_ID"
@@ -367,38 +371,38 @@ write_run_metadata "$GIT_PROVENANCE"
 run_matlab_script \
   1 \
   "partC_01_prepare_data" \
-  "Prepare real-data input" \
-  "Preparing Part C real-data input"
+  "Prepare data and calibration history" \
+  "Preparing Part C data and calibration history"
 
 run_matlab_script \
   2 \
   "partC_02_select_local_orders" \
-  "Select local orders" \
-  "Selecting local Part C model orders"
+  "Select local model orders" \
+  "Selecting Part C local model orders"
 
 run_matlab_script \
   3 \
   "partC_03_run_forecasts" \
-  "Run forecasts" \
-  "Running Part C transfer/adaptation forecasts"
+  "Generate evaluation forecasts" \
+  "Generating Part C evaluation forecasts"
 
 run_matlab_script \
   4 \
   "partC_04_evaluate_forecasts" \
   "Evaluate forecasts" \
-  "Evaluating Part C held-out forecast performance"
+  "Evaluating Part C forecasts"
 
 run_matlab_script \
   5 \
   "partC_05_generate_figures" \
-  "Generate thesis figures" \
-  "Generating Part C thesis figures"
+  "Generate figures" \
+  "Generating Part C figures"
 
 PIPELINE_FINISHED_AT="$(timestamp_now)"
 PIPELINE_ELAPSED_SECS=$(( $(date +%s) - PIPELINE_STARTED_EPOCH ))
 
-log_status "Part C real-data transfer/adaptation pipeline completed successfully in ${PIPELINE_ELAPSED_SECS}s"
-log_status "Thesis-level figures generated under: $REPO_ROOT/results/partC/figures"
+log_status "Part C empirical forecasting pipeline completed successfully in ${PIPELINE_ELAPSED_SECS}s"
+log_status "Figures generated under: $REPO_ROOT/results/partC/figures"
 log_status "Run logs saved to: ${RUN_LOG_DIR}"
 
 printf '\nPipeline completed successfully.\n'

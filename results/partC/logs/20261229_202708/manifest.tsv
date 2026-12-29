@@ -1,0 +1,7 @@
+Timestamp	Step	Status	LogFile	Details
+2026-12-29 20:27:08	partC_03_run_forecasts	started	/home/kaahin/degree_project/hybrid-epidemic-forecasting/results/partC/logs/20261229_202708/partC_03_run_forecasts.log	
+2026-12-29 20:28:01	partC_03_run_forecasts	completed	/home/kaahin/degree_project/hybrid-epidemic-forecasting/results/partC/logs/20261229_202708/partC_03_run_forecasts.log	exit=0; 53s
+2026-12-29 20:33:10	partC_04_evaluate_forecasts	started	/home/kaahin/degree_project/hybrid-epidemic-forecasting/results/partC/logs/20261229_202708/partC_04_evaluate_forecasts.log	
+2026-12-29 20:33:16	partC_04_evaluate_forecasts	completed	/home/kaahin/degree_project/hybrid-epidemic-forecasting/results/partC/logs/20261229_202708/partC_04_evaluate_forecasts.log	exit=0; 6s
+2026-12-29 20:33:16	partC_05_generate_figures	started	/home/kaahin/degree_project/hybrid-epidemic-forecasting/results/partC/logs/20261229_202708/partC_05_generate_figures.log	
+2026-12-29 20:33:33	partC_05_generate_figures	completed	/home/kaahin/degree_project/hybrid-epidemic-forecasting/results/partC/logs/20261229_202708/partC_05_generate_figures.log	exit=0; 17s

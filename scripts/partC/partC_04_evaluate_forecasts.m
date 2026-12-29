@@ -1,409 +1,470 @@
-%PARTC_04_EVALUATE_FORECASTS Evaluate held-out real-data Rt forecasts.
+%PARTC_04_EVALUATE_FORECASTS Evaluate the Part C incidence and effective-Rt forecasts.
 %
 %   Description:
-%       Evaluates six held-out forecast artifacts against the operational Rt
-%       estimates stored with their targets. It computes WIS, point-error
-%       diagnostics, empirical interval coverage, and interval width by origin,
-%       lead time, interval level, model, and strategy. Matched strategy
-%       comparisons are descriptive because forecast horizons overlap across
-%       successive origins.
+%       Scores the saved evaluation forecasts against daily reported incidence,
+%       seven-day incidence totals, and the subsequently reconstructed effective
+%       Rt. Availability is determined separately for incidence and Rt, and
+%       scores are summarised on method-specific, pairwise matched, and common
+%       matched origins. Unavailable forecasts are counted and never replaced,
+%       and all paired comparisons are descriptive.
 %
 %   Workflow:
-%       1. Initialize evaluation paths and configuration.
-%       2. Load and verify the held-out forecast artifacts.
-%       3. Score every forecast origin, lead time, and interval level.
-%       4. Build summaries, comparisons, and online-equivalence results.
-%       5. Assemble the evaluation artifact.
-%       6. Save the evaluation artifact and CSV tables.
-%       7. Report the completed outputs.
+%       1. Load the Part C configuration.
+%       2. Load the forecast artifact.
+%       3. Determine the evaluation populations.
+%       4. Score every evaluable forecast.
+%       5. Build the summary tables.
+%       6. Save the evaluation artifact and tables.
 %
 %   See also PARTC_CONFIG, PARTC_03_RUN_FORECASTS,
-%            PARTC_05_GENERATE_FIGURES, COMPUTE_WIS, COMPUTE_POINT_ERROR,
+%            PARTC_05_GENERATE_FIGURES, COMPUTE_POINT_ERROR, COMPUTE_WIS,
 %            COMPUTE_INTERVAL_DIAGNOSTICS.
 %
 % A. M. Kaahin 2026-08-06
-% Modified: 2026-12-14
+% Modified: 2026-12-29
 
 %% 1. Initialization
 clear; close all; clc;
 
-fprintf('=== Part C Held-Out Forecast Evaluation ===\n');
+fprintf('=== Part C Forecast Evaluation ===\n');
 
 cfg = partC_config();
 
-%% 2. Forecast Artifacts
-artifacts = local_load_forecast_artifacts(cfg);
+%% 2. Forecast Artifact
+artifact = load(cfg.output.forecast_artifact_path, 'method_ids', 'origin_dates', 'seeds', 'target_dates', 'driver_dates', 'wis_alphas', 'forecasts', 'targets', 'snapshot', 'created');
+forecasts = artifact.forecasts;
+targets = artifact.targets;
+has_rt = [forecasts.forecast_type] ~= "direct";
+is_probabilistic = [forecasts.forecast_type] == "hybrid";
 
-fprintf('Loaded six held-out forecast artifacts.\n');
-fprintf('Held-out origins per artifact: %d\n', numel(artifacts{1}.results));
+%% 3. Evaluation Populations
+support = struct();
+support.method_ids = artifact.method_ids;
+support.origin_dates = artifact.origin_dates;
+support.incidence_forecast_available = [forecasts.incidence_status] == "ok";
+support.incidence_targets_valid = all(isfinite(targets.incidence_reported), 1).';
+support.incidence_evaluable = support.incidence_forecast_available & support.incidence_targets_valid;
+support.incidence_common = all(support.incidence_evaluable, 2);
+support.rt_forecast_available = [forecasts.rt_status] == "ok";
+support.rt_targets_valid = all(targets.rt_valid_mask, 1).';
+support.rt_evaluable = support.rt_forecast_available & support.rt_targets_valid;
+support.rt_common = all(support.rt_evaluable(:, has_rt), 2);
 
-%% 3. Forecast Scoring
-[origin_scores, horizon_scores, interval_scores, interval_pointwise] = local_score_artifacts(artifacts);
+[~, candidate_index] = ismember(cfg.comparisons(:, 2), artifact.method_ids);
+[~, reference_index] = ismember(cfg.comparisons(:, 3), artifact.method_ids);
+in_rt_comparison = has_rt(candidate_index).' & has_rt(reference_index).';
+support.comparisons = cfg.comparisons;
+support.incidence_pairwise = support.incidence_evaluable(:, candidate_index) & support.incidence_evaluable(:, reference_index);
+support.rt_comparisons = cfg.comparisons(in_rt_comparison, :);
+support.rt_pairwise = support.rt_evaluable(:, candidate_index(in_rt_comparison)) & support.rt_evaluable(:, reference_index(in_rt_comparison));
 
-fprintf('Horizon rows: %d\n', height(horizon_scores));
-fprintf('Interval rows: %d\n', height(interval_scores));
+fprintf('Intended origins: %d | common matched origins: %d incidence, %d Rt\n', numel(artifact.origin_dates), nnz(support.incidence_common), nnz(support.rt_common));
 
-%% 4. Summaries and Comparisons
-summaries = struct();
-summaries.strategy_summary = local_strategy_summary(origin_scores);
-summaries.horizon_summary = local_horizon_summary(horizon_scores);
-summaries.interval_summary = local_interval_summary(interval_pointwise);
+%% 4. Forecast Scores
+incidence_pred = cat(3, forecasts.incidence_reported_pred);
+weekly_observed = local_weekly_totals(targets.incidence_reported, cfg.evaluation.week_length);
+weekly_pred = local_weekly_totals(incidence_pred, cfg.evaluation.week_length);
 
-pairwise_comparisons = local_pairwise_comparisons(origin_scores, cfg);
-online_equivalence = local_online_equivalence(artifacts);
+scores = struct();
+scores.daily_incidence = local_score_points(targets.incidence_reported, incidence_pred, support.incidence_evaluable);
+scores.weekly_incidence = local_score_points(weekly_observed, weekly_pred, support.incidence_evaluable);
+scores.reproduction_number = local_score_points(targets.Rt, cat(3, forecasts.rt_median), support.rt_evaluable);
+scores.reproduction_number = local_score_intervals(scores.reproduction_number, targets.Rt, forecasts, artifact.wis_alphas, support.rt_evaluable);
 
-%% 5. Evaluation Artifact
-evaluation_payload = struct();
-evaluation_payload.origin_scores = origin_scores;
-evaluation_payload.horizon_scores = horizon_scores;
-evaluation_payload.interval_scores = interval_scores;
-evaluation_payload.summaries = summaries;
-evaluation_payload.pairwise_comparisons = pairwise_comparisons;
-evaluation_payload.online_equivalence = online_equivalence;
+is_persistence = [forecasts.forecast_type] == "persistence";
+degenerate_difference = scores.reproduction_number.lead_wis(:, :, is_persistence) - scores.reproduction_number.absolute_error(:, :, is_persistence);
+scores.degenerate_wis_max_difference = max(abs(degenerate_difference), [], 'all');
 
-%% 6. Persistence
-evaluation_artifact_path = fullfile(cfg.output.evaluation_dir, "partC_04_evaluation_results.mat");
+fprintf('Largest difference between persistence WIS and absolute error: %.3g\n', scores.degenerate_wis_max_difference);
 
-save(evaluation_artifact_path, '-struct', 'evaluation_payload');
+%% 5. Summary Tables
+incidence_metrics = struct('MAE', @(s, origins, m) mean(s.mae(origins, m)), 'RMSE', @(s, origins, m) sqrt(mean(s.mse(origins, m))));
+rt_metrics = struct('WIS', @(s, origins, m) mean(s.wis(origins, m)), 'MAE', @(s, origins, m) mean(s.mae(origins, m)), 'RMSE', @(s, origins, m) mean(s.rmse(origins, m)));
 
-csv_names = [
-    "partC_04_origin_scores.csv"
-    "partC_04_horizon_scores.csv"
-    "partC_04_interval_scores.csv"
-    "partC_04_strategy_summary.csv"
-    "partC_04_horizon_summary.csv"
-    "partC_04_interval_summary.csv"
-    "partC_04_pairwise_comparisons.csv"
-    "partC_04_online_equivalence.csv"
-    ];
+incidence_populations = local_populations(forecasts, support.incidence_evaluable, support.incidence_common, true(size(has_rt)));
+rt_populations = local_populations(forecasts, support.rt_evaluable, support.rt_common, has_rt);
+interval_populations = local_populations(forecasts, support.rt_evaluable, support.rt_common, is_probabilistic);
 
-csv_tables = {
-    origin_scores
-    horizon_scores
-    interval_scores
-    summaries.strategy_summary
-    summaries.horizon_summary
-    summaries.interval_summary
-    pairwise_comparisons
-    online_equivalence
-    };
+weeks = struct('label', {"week_1"; "week_2"; "both_weeks"}, 'scores', {local_week_scores(scores.weekly_incidence, 1); local_week_scores(scores.weekly_incidence, 2); scores.weekly_incidence});
+weekly_scores = cell(numel(weeks), 1);
+weekly_comparisons = cell(numel(weeks), 1);
 
-csv_paths = fullfile(cfg.output.table_dir, csv_names);
-
-for csv_index = 1:numel(csv_paths)
-    writetable(csv_tables{csv_index}, csv_paths(csv_index), 'QuoteStrings', true);
+for k = 1:numel(weeks)
+    weekly_scores{k} = local_label_rows(local_summarise(weeks(k).scores, incidence_populations, incidence_metrics), 'ForecastWeek', weeks(k).label);
+    weekly_comparisons{k} = local_label_rows(local_compare(weeks(k).scores, support.comparisons, support.incidence_pairwise, artifact.method_ids, incidence_metrics), 'ForecastWeek', weeks(k).label);
 end
 
-%% 7. Completion Report
-disp(summaries.strategy_summary);
-disp(online_equivalence);
+tables = struct();
+tables.availability_summary = local_availability_summary(forecasts, support, has_rt);
+tables.forecast_failures = local_forecast_failures(forecasts, artifact.origin_dates);
+tables.fit_diagnostics = local_fit_diagnostics(forecasts, artifact.origin_dates);
+tables.daily_incidence_scores = local_summarise(scores.daily_incidence, incidence_populations, incidence_metrics);
+tables.weekly_incidence_scores = vertcat(weekly_scores{:});
+tables.reproduction_number_scores = local_summarise(scores.reproduction_number, rt_populations, rt_metrics);
+tables.interval_diagnostics = local_interval_summary(scores.reproduction_number, interval_populations, artifact.wis_alphas);
+tables.interval_diagnostics_by_lead = local_interval_lead_summary(scores.reproduction_number, interval_populations, artifact.wis_alphas);
+tables.daily_incidence_by_lead = local_lead_summary(scores.daily_incidence, incidence_populations);
+tables.reproduction_number_by_lead = local_lead_summary(scores.reproduction_number, rt_populations);
+tables.daily_incidence_comparisons = local_compare(scores.daily_incidence, support.comparisons, support.incidence_pairwise, artifact.method_ids, incidence_metrics);
+tables.weekly_incidence_comparisons = vertcat(weekly_comparisons{:});
+tables.reproduction_number_comparisons = local_compare(scores.reproduction_number, support.rt_comparisons, support.rt_pairwise, artifact.method_ids, rt_metrics);
+tables.origin_scores = local_origin_scores(artifact, support, scores);
+tables.weekly_totals = local_weekly_table(artifact, weekly_observed, weekly_pred, scores.weekly_incidence, support.incidence_evaluable);
+tables.paired_origins = [local_paired_origins("daily_incidence", scores.daily_incidence, support.comparisons, support.incidence_pairwise, artifact); local_paired_origins("weekly_incidence", scores.weekly_incidence, support.comparisons, support.incidence_pairwise, artifact); local_paired_origins("reproduction_number", scores.reproduction_number, support.rt_comparisons, support.rt_pairwise, artifact)];
+tables.largest_errors = [local_largest_errors("daily_incidence", scores.daily_incidence, targets.incidence_reported, artifact.target_dates, artifact); local_largest_errors("reproduction_number", scores.reproduction_number, targets.Rt, artifact.driver_dates, artifact)];
 
-fprintf('Saved MAT artifact: %s\n', evaluation_artifact_path);
+disp(tables.daily_incidence_scores(tables.daily_incidence_scores.Population == "common_matched", :));
 
-for csv_index = 1:numel(csv_paths)
-    fprintf('Saved CSV: %s\n', csv_paths(csv_index));
+%% 6. Output Artifact and Tables
+evaluation = struct();
+evaluation.support = support;
+evaluation.scores = scores;
+evaluation.tables = tables;
+evaluation.wis_alphas = artifact.wis_alphas;
+evaluation.forecasts_created = artifact.created;
+evaluation.snapshot = struct("forecasting", artifact.snapshot, "comparisons", cfg.comparisons);
+evaluation.created = string(datetime('now', 'Format', 'yyyy-MM-dd HH:mm:ss'));
+
+save(cfg.output.evaluation_artifact_path, '-struct', 'evaluation');
+fprintf('Evaluation artifact saved to: %s\n', cfg.output.evaluation_artifact_path);
+
+for table_name = string(fieldnames(tables)).'
+    table_path = fullfile(cfg.output.table_dir, "partC_04_" + table_name + ".csv");
+    writetable(tables.(table_name), table_path);
+    fprintf('Table saved to: %s (%d rows)\n', table_path, height(tables.(table_name)));
 end
 
-fprintf('=== Part C Held-Out Forecast Evaluation Complete ===\n\n');
+fprintf('=== Part C Forecast Evaluation Complete ===\n\n');
 
-%% 8. Local Functions
-function artifacts = local_load_forecast_artifacts(cfg)
-%LOCAL_LOAD_FORECAST_ARTIFACTS Load the six Script 3 artifacts.
-
-artifact_paths = cfg.evaluation.expected_forecast_artifact_paths;
-artifacts = cell(numel(artifact_paths), 1);
-
-for artifact_index = 1:numel(artifact_paths)
-    artifacts{artifact_index} = load(artifact_paths(artifact_index));
+%% 7. Local Functions
+function totals = local_weekly_totals(daily, week_length)
+%LOCAL_WEEKLY_TOTALS Sum daily counts over consecutive nonoverlapping weeks of the forecast horizon.
+[H, W, M] = size(daily);
+totals = reshape(sum(reshape(daily, week_length, H / week_length, W, M), 1), H / week_length, W, M);
 end
 
-local_validate_common_forecast_grid(artifacts, cfg);
+function scores = local_score_points(truth, predictions, evaluable)
+%LOCAL_SCORE_POINTS Pointwise and origin-level errors of every evaluable forecast.
+[H, W, M] = size(predictions);
+scores = struct('error', nan(H, W, M), 'absolute_error', nan(H, W, M), 'squared_error', nan(H, W, M), 'mae', nan(W, M), 'mse', nan(W, M), 'rmse', nan(W, M));
 
-end
+for m = 1:M
+    for w = find(evaluable(:, m)).'
+        point_error = compute_point_error(truth(:, w), predictions(:, w, m));
 
-function local_validate_common_forecast_grid(artifacts, cfg)
-%LOCAL_VALIDATE_COMMON_FORECAST_GRID Require common held-out origins and targets.
-
-reference = artifacts{1};
-num_origins = numel(reference.results);
-
-if num_origins == 0
-    error('PARTC_04:MissingForecastOrigins', 'Forecast artifacts contain no held-out forecast origins.');
-end
-
-if reference.results(1).origin_date ~= cfg.validation.calibration_end_date
-    error('PARTC_04:HeldOutOriginMismatch', 'The first held-out forecast origin must equal the configured calibration end date.');
-end
-
-if reference.results(1).target_dates(1) ~= cfg.validation.test_start_date
-    error('PARTC_04:HeldOutTargetMismatch', 'The first held-out target must equal the configured test start date.');
-end
-
-if reference.results(end).target_dates(end) > cfg.study.end_date
-    error('PARTC_04:HeldOutTargetMismatch', 'Held-out forecast targets extend beyond the configured study period.');
-end
-
-for origin_position = 1:num_origins
-    if numel(reference.results(origin_position).target_dates) ~= cfg.final_forecast.horizon
-        error('PARTC_04:HorizonMismatch', 'Forecast origin %d does not contain the configured forecast horizon.', origin_position);
+        scores.error(:, w, m) = point_error.error;
+        scores.absolute_error(:, w, m) = point_error.absolute_error;
+        scores.squared_error(:, w, m) = point_error.squared_error;
+        scores.mae(w, m) = point_error.mae;
+        scores.mse(w, m) = mean(point_error.squared_error);
+        scores.rmse(w, m) = point_error.rmse;
     end
 end
+end
 
-for artifact_index = 1:numel(artifacts)
-    artifact = artifacts{artifact_index};
+function scores = local_score_intervals(scores, truth, forecasts, alphas, evaluable)
+%LOCAL_SCORE_INTERVALS Add WIS, interval coverage, and interval width of every evaluable Rt forecast.
+[H, W, M] = size(scores.error);
+K = numel(alphas);
+scores.lead_wis = nan(H, W, M);
+scores.wis = nan(W, M);
+scores.coverage = nan(H, K, W, M);
+scores.interval_width = nan(H, K, W, M);
 
-    if numel(artifact.results) ~= num_origins
-        error('PARTC_04:CommonOriginMismatch', 'All six forecast artifacts must contain the same number of forecast origins.');
+for m = 1:M
+    for w = find(evaluable(:, m)).'
+        lower = forecasts(m).rt_lower(:, :, w);
+        upper = forecasts(m).rt_upper(:, :, w);
+        interval = compute_interval_diagnostics(truth(:, w), lower, upper, alphas);
+
+        scores.lead_wis(:, w, m) = compute_wis(truth(:, w), forecasts(m).rt_median(:, w), lower, upper, alphas);
+        scores.wis(w, m) = mean(scores.lead_wis(:, w, m));
+        scores.coverage(:, :, w, m) = interval.coverage;
+        scores.interval_width(:, :, w, m) = interval.interval_width;
+    end
+end
+end
+
+function scores = local_week_scores(scores, week)
+%LOCAL_WEEK_SCORES Origin-level errors of the total of one forecast week.
+scores.mae = permute(scores.absolute_error(week, :, :), [2, 3, 1]);
+scores.mse = permute(scores.squared_error(week, :, :), [2, 3, 1]);
+scores.rmse = scores.mae;
+scores.error = scores.error(week, :, :);
+end
+
+function populations = local_populations(forecasts, evaluable, common, included)
+%LOCAL_POPULATIONS Method-specific and common matched origins of every included method.
+methods = find(included);
+populations = repmat(struct('method_index', NaN, 'identity', [], 'origins', []), 2 * numel(methods), 1);
+
+for i = 1:numel(methods)
+    m = methods(i);
+    identity = @(population) table(forecasts(m).method_id, forecasts(m).method_name, population, 'VariableNames', {'Method', 'MethodName', 'Population'});
+    populations(i) = struct('method_index', m, 'identity', identity("method_specific"), 'origins', evaluable(:, m));
+    populations(numel(methods) + i) = struct('method_index', m, 'identity', identity("common_matched"), 'origins', common);
+end
+end
+
+function tbl = local_label_rows(tbl, name, value)
+%LOCAL_LABEL_ROWS Insert a constant leading column.
+tbl = addvars(tbl, repmat(value, height(tbl), 1), 'Before', 1, 'NewVariableNames', name);
+end
+
+function tbl = local_summarise(scores, populations, metrics)
+%LOCAL_SUMMARISE Aggregate scores of every method and evaluation population.
+rows = cell(numel(populations), 1);
+
+for p = 1:numel(populations)
+    origins = populations(p).origins;
+    row = populations(p).identity;
+    row.NumOrigins = nnz(origins);
+    row.NumErrors = nnz(origins) * size(scores.error, 1);
+
+    for metric = string(fieldnames(metrics)).'
+        row.(metric) = metrics.(metric)(scores, origins, populations(p).method_index);
     end
 
-    for origin_position = 1:num_origins
-        reference_result = reference.results(origin_position);
-        result = artifact.results(origin_position);
-
-        if result.origin_date ~= reference_result.origin_date
-            error('PARTC_04:CommonOriginMismatch', 'All six forecast artifacts must use identical forecast origins.');
-        end
-
-        if ~isequal(result.target_dates, reference_result.target_dates) || ~isequal(result.target_Rt_estimated, reference_result.target_Rt_estimated)
-            error('PARTC_04:CommonTargetMismatch', 'All six forecast artifacts must use identical held-out targets.');
-        end
-    end
+    rows{p} = row;
 end
 
+tbl = vertcat(rows{:});
 end
 
-function [origin_scores, horizon_scores, interval_scores, pointwise] = local_score_artifacts(artifacts)
-%LOCAL_SCORE_ARTIFACTS Score every model-strategy forecast artifact.
+function tbl = local_lead_summary(scores, populations)
+%LOCAL_LEAD_SUMMARY Errors of every method and evaluation population at each forecast lead.
+H = size(scores.error, 1);
+rows = cell(numel(populations), 1);
 
-num_artifacts = numel(artifacts);
+for p = 1:numel(populations)
+    origins = populations(p).origins;
+    m = populations(p).method_index;
+    row = repmat(populations(p).identity, H, 1);
+    row.Lead = (1:H).';
+    row.NumOrigins = repmat(nnz(origins), H, 1);
 
-origin_blocks = cell(num_artifacts, 1);
-horizon_blocks = cell(num_artifacts, 1);
-interval_blocks = cell(num_artifacts, 1);
-pointwise_blocks = cell(num_artifacts, 1);
-
-for artifact_index = 1:num_artifacts
-    [origin_blocks{artifact_index}, horizon_blocks{artifact_index}, interval_blocks{artifact_index}, pointwise_blocks{artifact_index}] = local_score_artifact(artifacts{artifact_index});
-end
-
-origin_scores = vertcat(origin_blocks{:});
-horizon_scores = vertcat(horizon_blocks{:});
-interval_scores = vertcat(interval_blocks{:});
-pointwise = vertcat(pointwise_blocks{:});
-
-end
-
-function [origin_table, horizon_table, interval_table, pointwise_table] = local_score_artifact(artifact)
-%LOCAL_SCORE_ARTIFACT Score one model-strategy artifact.
-
-model = artifact.model_type;
-exo_mode = artifact.exo_mode;
-strategy = artifact.strategy;
-forecast_configuration = string(mat2str(artifact.forecast_configuration));
-
-alphas = artifact.wis_alphas;
-num_origins = numel(artifact.results);
-
-origin_rows = cell(num_origins, 1);
-horizon_rows = cell(num_origins, 1);
-interval_rows = cell(num_origins, 1);
-pointwise_rows = cell(num_origins, 1);
-
-for origin_position = 1:num_origins
-    result = artifact.results(origin_position);
-
-    target_Rt = result.target_Rt_estimated;
-    median_Rt = result.forecast_median;
-    lower_Rt = result.forecast_lower;
-    upper_Rt = result.forecast_upper;
-
-    [pointwise_wis, ~] = compute_wis(target_Rt, median_Rt, lower_Rt, upper_Rt, alphas);
-    point_error = compute_point_error(target_Rt, median_Rt);
-    interval_diagnostics = compute_interval_diagnostics(target_Rt, lower_Rt, upper_Rt, alphas);
-
-    if any(~isfinite(pointwise_wis)) || any(~isfinite(point_error.error)) || any(~isfinite(interval_diagnostics.interval_width), 'all') || any(interval_diagnostics.interval_width < 0, 'all')
-        error('PARTC_04:InvalidMetricOutput', 'Evaluation metrics are invalid for %s/%s/%s at origin %s.', model, exo_mode, strategy, string(result.origin_date));
+    if isfield(scores, 'lead_wis')
+        row.WIS = mean(scores.lead_wis(:, origins, m), 2);
     end
 
-    horizon = numel(target_Rt);
-    num_alphas = numel(alphas);
-
-    origin_rows{origin_position} = table(model, exo_mode, strategy, forecast_configuration, origin_position, result.origin_date, result.target_dates(1), result.target_dates(end), mean(pointwise_wis), point_error.rmse, point_error.mae, mean(point_error.error), mean(interval_diagnostics.coverage, 'all'), mean(interval_diagnostics.interval_width, 'all'), 'VariableNames', {'Model', 'ExoMode', 'Strategy', 'ForecastConfiguration', 'OriginPosition', 'OriginDate', 'TargetStartDate', 'TargetEndDate', 'MeanWIS', 'RMSE', 'MAE', 'MeanError', 'MeanCoverage', 'MeanIntervalWidth'});
-
-    horizon_rows{origin_position} = table(repmat(model, horizon, 1), repmat(exo_mode, horizon, 1), repmat(strategy, horizon, 1), repmat(forecast_configuration, horizon, 1), repmat(origin_position, horizon, 1), repmat(result.origin_date, horizon, 1), (1:horizon).', result.target_dates, target_Rt, median_Rt, point_error.error, point_error.absolute_error, point_error.squared_error, pointwise_wis, interval_diagnostics.coverage_mean, interval_diagnostics.width_mean, 'VariableNames', {'Model', 'ExoMode', 'Strategy', 'ForecastConfiguration', 'OriginPosition', 'OriginDate', 'LeadTime', 'TargetDate', 'TargetRtEstimated', 'MedianForecast', 'Error', 'AbsoluteError', 'SquaredError', 'WIS', 'MeanCoverage', 'MeanIntervalWidth'});
-
-    empirical_coverage = mean(interval_diagnostics.coverage, 1).';
-    mean_interval_width = mean(interval_diagnostics.interval_width, 1).';
-
-    interval_rows{origin_position} = table(repmat(model, num_alphas, 1), repmat(exo_mode, num_alphas, 1), repmat(strategy, num_alphas, 1), repmat(forecast_configuration, num_alphas, 1), repmat(origin_position, num_alphas, 1), repmat(result.origin_date, num_alphas, 1), alphas, 1 - alphas, empirical_coverage, empirical_coverage - (1 - alphas), mean_interval_width, 'VariableNames', {'Model', 'ExoMode', 'Strategy', 'ForecastConfiguration', 'OriginPosition', 'OriginDate', 'Alpha', 'NominalCoverage', 'EmpiricalCoverage', 'CoverageError', 'MeanIntervalWidth'});
-
-    pointwise_rows{origin_position} = table(repelem(model, horizon * num_alphas, 1), repelem(exo_mode, horizon * num_alphas, 1), repelem(strategy, horizon * num_alphas, 1), repmat((1:horizon).', num_alphas, 1), repelem(alphas, horizon, 1), repelem(1 - alphas, horizon, 1), interval_diagnostics.coverage(:), interval_diagnostics.interval_width(:), 'VariableNames', {'Model', 'ExoMode', 'Strategy', 'LeadTime', 'Alpha', 'NominalCoverage', 'Coverage', 'IntervalWidth'});
+    row.MAE = mean(scores.absolute_error(:, origins, m), 2);
+    row.RMSE = sqrt(mean(scores.squared_error(:, origins, m), 2));
+    rows{p} = row;
 end
 
-origin_table = vertcat(origin_rows{:});
-horizon_table = vertcat(horizon_rows{:});
-interval_table = vertcat(interval_rows{:});
-pointwise_table = vertcat(pointwise_rows{:});
-
+tbl = vertcat(rows{:});
 end
 
-function summary = local_strategy_summary(origin_scores)
-%LOCAL_STRATEGY_SUMMARY Summarize origin-level performance by strategy.
+function tbl = local_interval_summary(scores, populations, alphas)
+%LOCAL_INTERVAL_SUMMARY Empirical coverage and mean width of the Rt prediction intervals over all leads.
+K = numel(alphas);
+rows = cell(numel(populations), 1);
 
-keys = {'Model', 'ExoMode', 'Strategy', 'ForecastConfiguration'};
-identities = unique(origin_scores(:, keys), 'rows', 'stable');
-
-rows = cell(height(identities), 1);
-
-for group_index = 1:height(identities)
-    identity = identities(group_index, :);
-    mask = local_identity_mask(origin_scores, identity, keys);
-    group = origin_scores(mask, :);
-
-    rows{group_index} = table(identity.Model, identity.ExoMode, identity.Strategy, identity.ForecastConfiguration, height(group), mean(group.MeanWIS), median(group.MeanWIS), std(group.MeanWIS), min(group.MeanWIS), max(group.MeanWIS), mean(group.RMSE), mean(group.MAE), mean(group.MeanError), mean(group.MeanCoverage), mean(group.MeanIntervalWidth), 'VariableNames', {'Model', 'ExoMode', 'Strategy', 'ForecastConfiguration', 'NumOrigins', 'MeanOriginWIS', 'MedianOriginWIS', 'StdOriginWIS', 'MinOriginWIS', 'MaxOriginWIS', 'MeanRMSE', 'MeanMAE', 'MeanError', 'MeanCoverage', 'MeanIntervalWidth'});
+for p = 1:numel(populations)
+    origins = populations(p).origins;
+    m = populations(p).method_index;
+    row = repmat(populations(p).identity, K, 1);
+    row.NominalCoverage = 1 - alphas;
+    row.NumOrigins = repmat(nnz(origins), K, 1);
+    row.EmpiricalCoverage = mean(scores.coverage(:, :, origins, m), [1, 3]).';
+    row.MeanIntervalWidth = mean(scores.interval_width(:, :, origins, m), [1, 3]).';
+    rows{p} = row;
 end
 
-summary = vertcat(rows{:});
-
+tbl = vertcat(rows{:});
 end
 
-function summary = local_horizon_summary(horizon_scores)
-%LOCAL_HORIZON_SUMMARY Summarize performance by model, strategy, and lead time.
+function tbl = local_interval_lead_summary(scores, populations, alphas)
+%LOCAL_INTERVAL_LEAD_SUMMARY Empirical coverage and mean width of the Rt prediction intervals at each lead.
+[H, K, ~, ~] = size(scores.coverage);
+[lead, level] = ndgrid(1:H, 1:K);
+rows = cell(numel(populations), 1);
 
-keys = {'Model', 'ExoMode', 'Strategy', 'LeadTime'};
-identities = unique(horizon_scores(:, keys), 'rows', 'stable');
-
-rows = cell(height(identities), 1);
-
-for group_index = 1:height(identities)
-    identity = identities(group_index, :);
-    mask = local_identity_mask(horizon_scores, identity, keys);
-    group = horizon_scores(mask, :);
-
-    rows{group_index} = table(identity.Model, identity.ExoMode, identity.Strategy, identity.LeadTime, height(group), mean(group.WIS), median(group.WIS), mean(group.AbsoluteError), mean(group.SquaredError), sqrt(mean(group.SquaredError)), mean(group.Error), mean(group.MeanCoverage), mean(group.MeanIntervalWidth), 'VariableNames', {'Model', 'ExoMode', 'Strategy', 'LeadTime', 'NumForecasts', 'MeanWIS', 'MedianWIS', 'MeanAbsoluteError', 'MeanSquaredError', 'RMSE', 'MeanError', 'MeanCoverage', 'MeanIntervalWidth'});
+for p = 1:numel(populations)
+    origins = populations(p).origins;
+    m = populations(p).method_index;
+    row = repmat(populations(p).identity, H * K, 1);
+    row.NominalCoverage = 1 - alphas(level(:));
+    row.Lead = lead(:);
+    row.NumOrigins = repmat(nnz(origins), H * K, 1);
+    row.EmpiricalCoverage = reshape(mean(scores.coverage(:, :, origins, m), 3), [], 1);
+    row.MeanIntervalWidth = reshape(mean(scores.interval_width(:, :, origins, m), 3), [], 1);
+    rows{p} = row;
 end
 
-summary = vertcat(rows{:});
-
+tbl = vertcat(rows{:});
 end
 
-function summary = local_interval_summary(pointwise)
-%LOCAL_INTERVAL_SUMMARY Summarize empirical interval performance.
+function tbl = local_compare(scores, comparisons, pairwise, method_ids, metrics)
+%LOCAL_COMPARE Candidate and reference scores and paired improvements on identical origins.
+rows = cell(size(comparisons, 1), 1);
 
-keys = {'Model', 'ExoMode', 'Strategy', 'Alpha', 'NominalCoverage'};
-identities = unique(pointwise(:, keys), 'rows', 'stable');
+for c = 1:size(comparisons, 1)
+    origins = pairwise(:, c);
+    candidate = method_ids == comparisons(c, 2);
+    reference = method_ids == comparisons(c, 3);
+    delta_mae = scores.mae(origins, reference) - scores.mae(origins, candidate);
+    delta_rmse = scores.rmse(origins, reference) - scores.rmse(origins, candidate);
 
-rows = cell(height(identities), 1);
+    row = table(comparisons(c, 1), comparisons(c, 2), comparisons(c, 3), nnz(origins), 'VariableNames', {'Group', 'Candidate', 'Reference', 'NumMatchedOrigins'});
 
-for group_index = 1:height(identities)
-    identity = identities(group_index, :);
-    mask = local_identity_mask(pointwise, identity, keys);
-    group = pointwise(mask, :);
-
-    empirical_coverage = mean(group.Coverage);
-
-    rows{group_index} = table(identity.Model, identity.ExoMode, identity.Strategy, identity.Alpha, identity.NominalCoverage, height(group), empirical_coverage, empirical_coverage - identity.NominalCoverage, mean(group.IntervalWidth), 'VariableNames', {'Model', 'ExoMode', 'Strategy', 'Alpha', 'NominalCoverage', 'NumIntervalForecasts', 'EmpiricalCoverage', 'CoverageError', 'MeanIntervalWidth'});
-end
-
-summary = vertcat(rows{:});
-
-end
-
-function mask = local_identity_mask(data, identity, keys)
-%LOCAL_IDENTITY_MASK Match rows to one grouping identity.
-
-mask = true(height(data), 1);
-
-for key_index = 1:numel(keys)
-    key = keys{key_index};
-    mask = mask & data.(key) == identity.(key);
-end
-
-end
-
-function comparisons = local_pairwise_comparisons(origin_scores, cfg)
-%LOCAL_PAIRWISE_COMPARISONS Build the seven planned matched comparisons.
-
-rows = cell(7, 1);
-row_index = 0;
-
-for strategy_index = 1:numel(cfg.final_forecast.strategies)
-    strategy = cfg.final_forecast.strategies(strategy_index).identifier;
-
-    left = origin_scores(origin_scores.Model == "ARX" & origin_scores.ExoMode == "I" & origin_scores.Strategy == strategy, :);
-    right = origin_scores(origin_scores.Model == "AR" & origin_scores.ExoMode == "None" & origin_scores.Strategy == strategy, :);
-
-    row_index = row_index + 1;
-    rows{row_index} = local_matched_comparison(left, right, "model_within_strategy", strategy, "ARX/I", "AR/None", cfg.evaluation.wis_equality_tolerance);
-end
-
-models = [
-    "AR", "None"
-    "ARX", "I"
-    ];
-
-for model_index = 1:size(models, 1)
-    model = models(model_index, 1);
-    exo_mode = models(model_index, 2);
-    model_label = model + "/" + exo_mode;
-
-    model_rows = origin_scores(origin_scores.Model == model & origin_scores.ExoMode == exo_mode, :);
-
-    row_index = row_index + 1;
-    rows{row_index} = local_matched_comparison(model_rows(model_rows.Strategy == "partA_fixed_fit", :), model_rows(model_rows.Strategy == "partA_online_fit", :), "fixed_vs_online_within_model", model_label, "partA_fixed_fit", "partA_online_fit", cfg.evaluation.wis_equality_tolerance);
-
-    row_index = row_index + 1;
-    rows{row_index} = local_matched_comparison(model_rows(model_rows.Strategy == "local_online_fit", :), model_rows(model_rows.Strategy == "partA_online_fit", :), "local_vs_partA_online_within_model", model_label, "local_online_fit", "partA_online_fit", cfg.evaluation.wis_equality_tolerance);
-end
-
-comparisons = vertcat(rows{:});
-
-end
-
-function row = local_matched_comparison(left, right, comparison_type, context, left_label, right_label, tolerance)
-%LOCAL_MATCHED_COMPARISON Compare WIS across common forecast origins.
-
-if isempty(left) || isempty(right) || height(left) ~= height(right)
-    error('PARTC_04:MissingPairwiseComparison', 'A planned matched WIS comparison is missing forecast origins.');
-end
-
-differences = left.MeanWIS - right.MeanWIS;
-
-left_better = differences < -tolerance;
-equal = abs(differences) <= tolerance;
-right_better = differences > tolerance;
-
-row = table(comparison_type, context, left_label, right_label, numel(differences), mean(differences), median(differences), min(differences), max(differences), mean(left_better), mean(equal), mean(right_better), 'VariableNames', {'ComparisonType', 'ModelOrStrategy', 'LeftLabel', 'RightLabel', 'NumMatchedOrigins', 'MeanWISDifference', 'MedianWISDifference', 'MinWISDifference', 'MaxWISDifference', 'ProportionLeftBetter', 'ProportionEqual', 'ProportionRightBetter'});
-
-end
-
-function equivalence = local_online_equivalence(artifacts)
-%LOCAL_ONLINE_EQUIVALENCE Compare globally and locally selected online strategies.
-
-rows = cell(2, 1);
-
-for pair_index = 1:2
-    base_index = (pair_index - 1) * 3;
-
-    partA_online = artifacts{base_index + 1};
-    local_online = artifacts{base_index + 2};
-
-    configurations_equal = isequal(partA_online.forecast_configuration, local_online.forecast_configuration);
-    forecasts_identical = true;
-
-    for origin_position = 1:numel(partA_online.results)
-        partA_result = partA_online.results(origin_position);
-        local_result = local_online.results(origin_position);
-
-        if ~isequal(partA_result.forecast_median, local_result.forecast_median) || ~isequal(partA_result.forecast_lower, local_result.forecast_lower) || ~isequal(partA_result.forecast_upper, local_result.forecast_upper)
-            forecasts_identical = false;
-            break;
-        end
+    for metric = string(fieldnames(metrics)).'
+        candidate_score = metrics.(metric)(scores, origins, candidate);
+        reference_score = metrics.(metric)(scores, origins, reference);
+        row.("Candidate" + metric) = candidate_score;
+        row.("Reference" + metric) = reference_score;
+        row.(metric + "ImprovementPercent") = local_relative_improvement(candidate_score, reference_score);
     end
 
-    rows{pair_index} = table(partA_online.model_type, partA_online.exo_mode, string(mat2str(partA_online.forecast_configuration)), string(mat2str(local_online.forecast_configuration)), configurations_equal, forecasts_identical, 'VariableNames', {'Model', 'ExoMode', 'PartAConfiguration', 'LocalConfiguration', 'ConfigurationsEqual', 'ForecastsExactlyIdentical'});
+    row.MeanPairedMAEImprovement = mean(delta_mae);
+    row.MedianPairedMAEImprovement = median(delta_mae);
+    row.MeanPairedRMSEImprovement = mean(delta_rmse);
+    row.MedianPairedRMSEImprovement = median(delta_rmse);
+    row.CandidateLowerMAEShare = mean(delta_mae > 0);
+    row.NumTies = nnz(delta_mae == 0);
+    rows{c} = row;
 end
 
-equivalence = vertcat(rows{:});
+tbl = vertcat(rows{:});
+end
 
+function improvement = local_relative_improvement(candidate_score, reference_score)
+%LOCAL_RELATIVE_IMPROVEMENT Percentage by which the candidate score is below a nonzero reference score.
+improvement = NaN;
+
+if reference_score ~= 0
+    improvement = 100 * (reference_score - candidate_score) / reference_score;
+end
+end
+
+function tbl = local_paired_origins(endpoint, scores, comparisons, pairwise, artifact)
+%LOCAL_PAIRED_ORIGINS Paired origin-level errors on the matched origins of every comparison.
+rows = cell(size(comparisons, 1), 1);
+
+for c = 1:size(comparisons, 1)
+    origins = pairwise(:, c);
+    candidate = artifact.method_ids == comparisons(c, 2);
+    reference = artifact.method_ids == comparisons(c, 3);
+
+    row = repmat(table(endpoint, comparisons(c, 1), comparisons(c, 2), comparisons(c, 3), 'VariableNames', {'Endpoint', 'Group', 'Candidate', 'Reference'}), nnz(origins), 1);
+    row.OriginDate = artifact.origin_dates(origins);
+    row.CandidateMAE = scores.mae(origins, candidate);
+    row.ReferenceMAE = scores.mae(origins, reference);
+    row.MAEImprovement = row.ReferenceMAE - row.CandidateMAE;
+    row.CandidateRMSE = scores.rmse(origins, candidate);
+    row.ReferenceRMSE = scores.rmse(origins, reference);
+    row.RMSEImprovement = row.ReferenceRMSE - row.CandidateRMSE;
+    rows{c} = row;
+end
+
+tbl = vertcat(rows{:});
+end
+
+function tbl = local_availability_summary(forecasts, support, has_rt)
+%LOCAL_AVAILABILITY_SUMMARY Forecast construction, target availability, and evaluation support per method.
+M = numel(forecasts);
+W = numel(support.origin_dates);
+configurations = arrayfun(@(forecast) string(mat2str(forecast.configuration)), forecasts);
+configurations(configurations == "[]") = "";
+
+tbl = table(support.method_ids, [forecasts.method_name].', configurations, repmat(W, M, 1), 'VariableNames', {'Method', 'MethodName', 'Configuration', 'IntendedOrigins'});
+tbl.IncidenceForecastsSuccessful = sum(support.incidence_forecast_available, 1).';
+tbl.IncidenceForecastsUnsuccessful = W - tbl.IncidenceForecastsSuccessful;
+tbl.IncidenceTargetsValid = repmat(nnz(support.incidence_targets_valid), M, 1);
+tbl.IncidenceEvaluable = sum(support.incidence_evaluable, 1).';
+tbl.IncidenceCommonMatched = repmat(nnz(support.incidence_common), M, 1);
+tbl.RtForecastsSuccessful = sum(support.rt_forecast_available, 1).';
+tbl.RtForecastsUnsuccessful = W - tbl.RtForecastsSuccessful;
+tbl.RtTargetsValid = repmat(nnz(support.rt_targets_valid), M, 1);
+tbl.RtEvaluable = sum(support.rt_evaluable, 1).';
+tbl.RtCommonMatched = repmat(nnz(support.rt_common), M, 1);
+tbl{~has_rt, {'RtForecastsSuccessful', 'RtForecastsUnsuccessful', 'RtTargetsValid', 'RtEvaluable', 'RtCommonMatched'}} = NaN;
+end
+
+function tbl = local_forecast_failures(forecasts, origin_dates)
+%LOCAL_FORECAST_FAILURES Every intended forecast that is unavailable, with its stage and recognised error.
+rows = cell(numel(forecasts), 2);
+
+for m = 1:numel(forecasts)
+    rt_failed = ~ismember(forecasts(m).rt_status, ["ok", "not_applicable"]);
+    incidence_failed = forecasts(m).incidence_status ~= "ok";
+    rows{m, 1} = table(repmat(forecasts(m).method_id, nnz(rt_failed), 1), origin_dates(rt_failed), repmat("reproduction_number", nnz(rt_failed), 1), forecasts(m).rt_status(rt_failed), forecasts(m).rt_error_id(rt_failed), forecasts(m).rt_error_message(rt_failed), 'VariableNames', {'Method', 'OriginDate', 'Stage', 'Status', 'ErrorId', 'ErrorMessage'});
+    rows{m, 2} = table(repmat(forecasts(m).method_id, nnz(incidence_failed), 1), origin_dates(incidence_failed), repmat("incidence", nnz(incidence_failed), 1), forecasts(m).incidence_status(incidence_failed), forecasts(m).incidence_error_id(incidence_failed), forecasts(m).incidence_error_message(incidence_failed), 'VariableNames', {'Method', 'OriginDate', 'Stage', 'Status', 'ErrorId', 'ErrorMessage'});
+end
+
+tbl = vertcat(rows{:});
+end
+
+function tbl = local_fit_diagnostics(forecasts, origin_dates)
+%LOCAL_FIT_DIAGNOSTICS Spectral radii of the fitted statistical models over all successful fits.
+fitted = forecasts([forecasts.family_id] ~= "");
+rows = cell(numel(fitted), 1);
+
+for m = 1:numel(fitted)
+    radius = fitted(m).spectral_radius;
+    [largest, w] = max(radius);
+    rows{m} = table(fitted(m).method_id, string(mat2str(fitted(m).configuration)), nnz(isfinite(radius)), min(radius), median(radius, 'omitnan'), largest, origin_dates(w), nnz(radius >= 1), 'VariableNames', {'Method', 'Configuration', 'NumFits', 'MinSpectralRadius', 'MedianSpectralRadius', 'MaxSpectralRadius', 'MaxSpectralRadiusOrigin', 'NumSpectralRadiusAtLeastOne'});
+end
+
+tbl = vertcat(rows{:});
+end
+
+function tbl = local_origin_scores(artifact, support, scores)
+%LOCAL_ORIGIN_SCORES Availability, support, scores, and fit diagnostic of every method and origin.
+forecasts = artifact.forecasts;
+W = numel(artifact.origin_dates);
+rows = cell(numel(forecasts), 1);
+
+for m = 1:numel(forecasts)
+    row = table(repmat(forecasts(m).method_id, W, 1), artifact.origin_dates, artifact.seeds, forecasts(m).spectral_radius, forecasts(m).incidence_status, support.incidence_evaluable(:, m), support.incidence_common, 'VariableNames', {'Method', 'OriginDate', 'Seed', 'SpectralRadius', 'IncidenceStatus', 'IncidenceEvaluable', 'IncidenceCommonMatched'});
+    row.DailyMAE = scores.daily_incidence.mae(:, m);
+    row.DailyMSE = scores.daily_incidence.mse(:, m);
+    row.DailyRMSE = scores.daily_incidence.rmse(:, m);
+    row.WeeklyMAE = scores.weekly_incidence.mae(:, m);
+    row.WeeklyMSE = scores.weekly_incidence.mse(:, m);
+    row.WeeklyRMSE = scores.weekly_incidence.rmse(:, m);
+    row.RtStatus = forecasts(m).rt_status;
+    row.RtEvaluable = support.rt_evaluable(:, m);
+    row.RtCommonMatched = support.rt_common;
+    row.RtWIS = scores.reproduction_number.wis(:, m);
+    row.RtMAE = scores.reproduction_number.mae(:, m);
+    row.RtRMSE = scores.reproduction_number.rmse(:, m);
+    rows{m} = row;
+end
+
+tbl = vertcat(rows{:});
+end
+
+function tbl = local_weekly_table(artifact, observed, predicted, scores, evaluable)
+%LOCAL_WEEKLY_TABLE Predicted and observed seven-day totals of every evaluable incidence forecast.
+[week, w, m] = ind2sub(size(predicted), find(repmat(permute(evaluable, [3, 1, 2]), size(predicted, 1), 1, 1)));
+index = sub2ind(size(predicted), week, w, m);
+last_lead = week * size(artifact.target_dates, 1) / size(predicted, 1);
+
+tbl = table(artifact.method_ids(m), artifact.origin_dates(w), week, artifact.origin_dates(w) + days(last_lead), predicted(index), observed(sub2ind(size(observed), week, w)), scores.error(index), scores.absolute_error(index), scores.squared_error(index), 'VariableNames', {'Method', 'OriginDate', 'ForecastWeek', 'LastTargetDate', 'PredictedTotal', 'ObservedTotal', 'Error', 'AbsoluteError', 'SquaredError'});
+end
+
+function tbl = local_largest_errors(endpoint, scores, truth, dates, artifact)
+%LOCAL_LARGEST_ERRORS Five largest absolute lead errors of every method, with their origins and target dates.
+num_errors = 5;
+methods = find(any(isfinite(scores.absolute_error), [1, 2]));
+rows = cell(numel(methods), 1);
+
+for i = 1:numel(methods)
+    m = methods(i);
+    [~, index] = maxk(reshape(scores.absolute_error(:, :, m), [], 1), num_errors);
+    [lead, w] = ind2sub(size(truth), index);
+    method_errors = scores.error(:, :, m);
+
+    row = repmat(table(endpoint, artifact.method_ids(m), 'VariableNames', {'Endpoint', 'Method'}), num_errors, 1);
+    row.OriginDate = artifact.origin_dates(w);
+    row.Lead = lead;
+    row.TargetDate = dates(index);
+    row.Observed = truth(index);
+    row.Predicted = truth(index) + method_errors(index);
+    row.Error = method_errors(index);
+    rows{i} = row;
+end
+
+tbl = vertcat(rows{:});
 end

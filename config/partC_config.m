@@ -8,9 +8,10 @@ function cfg = partC_config()
 %   Description:
 %       Defines the observed-data source, study period, observation scale,
 %       historical SIRS reconstruction, forecast protocol, calibration origins,
-%       model-order selection, and evaluation forecasts for Part C. Epidemic
-%       rates, inversion settings, and forecast settings shared with the
-%       synthetic experiments are taken from the Part B configuration.
+%       model-order selection, evaluation forecasts, paired comparisons, and
+%       figure settings for Part C. Epidemic rates, inversion settings, and
+%       forecast settings shared with the synthetic experiments are taken from
+%       the Part B configuration.
 %
 %   Inputs:
 %       None.
@@ -26,11 +27,14 @@ function cfg = partC_config()
 %           .calibration    : Calibration forecast origins.
 %           .selection      : Parsimony tolerance and candidate families.
 %           .evaluation     : Evaluation forecast origins and methods.
+%           .comparisons    : C-by-3 [group, candidate, reference] method pairs.
+%           .visualization  : Figure settings.
 %           .output         : Part C output paths.
 %           .snapshot       : Experiment settings recorded with artifacts.
 %
 %   See also PARTC_01_PREPARE_DATA, PARTC_02_SELECT_LOCAL_ORDERS,
-%            PARTC_03_RUN_FORECASTS, PARTB_CONFIG.
+%            PARTC_03_RUN_FORECASTS, PARTC_04_EVALUATE_FORECASTS,
+%            PARTC_05_GENERATE_FIGURES, PARTB_CONFIG.
 %
 % A. M. Kaahin 2026-07-27
 % Modified: 2026-12-29
@@ -99,6 +103,10 @@ cfg.output.root_dir = fullfile(repoRoot, "results", "partC");
 cfg.output.model_selection_dir = fullfile(cfg.output.root_dir, "model_selection");
 cfg.output.forecast_dir = fullfile(cfg.output.root_dir, "forecasts");
 cfg.output.forecast_artifact_path = fullfile(cfg.output.forecast_dir, "partC_03_evaluation_forecasts.mat");
+cfg.output.evaluation_dir = fullfile(cfg.output.root_dir, "evaluation");
+cfg.output.evaluation_artifact_path = fullfile(cfg.output.evaluation_dir, "partC_04_evaluation_results.mat");
+cfg.output.table_dir = fullfile(cfg.output.root_dir, "tables");
+cfg.output.fig_dir = fullfile(cfg.output.root_dir, "figures");
 
 %% 9. Model-Order Selection
 [na, nb, nk] = ndgrid(2:7, 1:2, 1:2);
@@ -116,7 +124,34 @@ cfg.evaluation.week_length = 7;
 
 cfg.evaluation.methods = struct("method_id", {"hybrid_AR_transferred"; "hybrid_AR_local"; "hybrid_ARX_transferred"; "hybrid_ARX_local"; "daily_persistence"; "weekly_persistence"; "seasonal_naive"; "direct_AR"}, "method_name", {"Hybrid AR, transferred order"; "Hybrid AR, local order"; "Hybrid ARX, transferred order"; "Hybrid ARX, local order"; "Daily persistence"; "Weekly-average persistence"; "Seasonal-naive incidence"; "Direct incidence AR"}, "forecast_type", {"hybrid"; "hybrid"; "hybrid"; "hybrid"; "persistence"; "persistence"; "direct"; "direct"}, "family_id", {"hybrid_AR"; "hybrid_AR"; "hybrid_ARX"; "hybrid_ARX"; ""; ""; ""; "direct_AR"}, "order_source", {"transferred"; "local"; "transferred"; "local"; ""; ""; ""; "local"});
 
-%% 11. Artifact Provenance Snapshots
+%% 11. Paired Comparisons
+cfg.comparisons = [
+    "forecasting_reference", "hybrid_AR_transferred", "daily_persistence"
+    "forecasting_reference", "hybrid_AR_local", "daily_persistence"
+    "forecasting_reference", "hybrid_ARX_transferred", "daily_persistence"
+    "forecasting_reference", "hybrid_ARX_local", "daily_persistence"
+    "forecasting_reference", "hybrid_AR_transferred", "weekly_persistence"
+    "forecasting_reference", "hybrid_AR_local", "weekly_persistence"
+    "forecasting_reference", "hybrid_ARX_transferred", "weekly_persistence"
+    "forecasting_reference", "hybrid_ARX_local", "weekly_persistence"
+    "forecasting_reference", "hybrid_AR_transferred", "seasonal_naive"
+    "forecasting_reference", "hybrid_AR_local", "seasonal_naive"
+    "forecasting_reference", "hybrid_ARX_transferred", "seasonal_naive"
+    "forecasting_reference", "hybrid_ARX_local", "seasonal_naive"
+    "forecasting_reference", "hybrid_AR_transferred", "direct_AR"
+    "forecasting_reference", "hybrid_AR_local", "direct_AR"
+    "forecasting_reference", "hybrid_ARX_transferred", "direct_AR"
+    "forecasting_reference", "hybrid_ARX_local", "direct_AR"
+    "mechanistic_state", "hybrid_ARX_transferred", "hybrid_AR_transferred"
+    "mechanistic_state", "hybrid_ARX_local", "hybrid_AR_local"
+    "model_order", "hybrid_AR_local", "hybrid_AR_transferred"
+    "model_order", "hybrid_ARX_local", "hybrid_ARX_transferred"
+    ];
+
+%% 12. Visualization
+cfg.visualization.fixed_leads = [7; 14];
+
+%% 13. Artifact Provenance Snapshots
 cfg.snapshot.preparation = struct("source", rmfield(cfg.source, "file"), "study", cfg.study, "sirs", cfg.sirs, "observation", cfg.observation, "reconstruction", cfg.reconstruction);
 cfg.snapshot.selection = struct("preparation", cfg.snapshot.preparation, "forecast", cfg.forecast, "calibration", cfg.calibration, "tolerance", cfg.selection.tolerance);
 cfg.snapshot.forecasting = struct("preparation", cfg.snapshot.preparation, "forecast", cfg.forecast, "evaluation", cfg.evaluation);

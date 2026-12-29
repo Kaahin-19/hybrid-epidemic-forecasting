@@ -1,0 +1,225 @@
+Method,MethodName,Population,Lead,NumOrigins,MAE,RMSE
+hybrid_AR_transferred,"Hybrid AR, transferred order",method_specific,1,152,1060.90138670153,1369.00037455968
+hybrid_AR_transferred,"Hybrid AR, transferred order",method_specific,2,152,1058.33519878017,1352.97852800179
+hybrid_AR_transferred,"Hybrid AR, transferred order",method_specific,3,152,1047.03423854069,1336.12246228059
+hybrid_AR_transferred,"Hybrid AR, transferred order",method_specific,4,152,1015.23715468639,1327.80477176046
+hybrid_AR_transferred,"Hybrid AR, transferred order",method_specific,5,152,1084.43856063946,1370.5790639168
+hybrid_AR_transferred,"Hybrid AR, transferred order",method_specific,6,152,972.790292745585,1256.11734495511
+hybrid_AR_transferred,"Hybrid AR, transferred order",method_specific,7,152,988.794856156708,1284.73137608787
+hybrid_AR_transferred,"Hybrid AR, transferred order",method_specific,8,152,1293.30024760158,1651.78862375943
+hybrid_AR_transferred,"Hybrid AR, transferred order",method_specific,9,152,1510.95875834408,1877.30295572171
+hybrid_AR_transferred,"Hybrid AR, transferred order",method_specific,10,152,1458.36853924313,1853.6785846497
+hybrid_AR_transferred,"Hybrid AR, transferred order",method_specific,11,152,1504.12069864655,1839.09142488411
+hybrid_AR_transferred,"Hybrid AR, transferred order",method_specific,12,152,1496.46323136589,1853.63773705409
+hybrid_AR_transferred,"Hybrid AR, transferred order",method_specific,13,152,1449.77464117907,1844.68719479628
+hybrid_AR_transferred,"Hybrid AR, transferred order",method_specific,14,152,1458.74647357567,1822.61584231679
+hybrid_AR_local,"Hybrid AR, local order",method_specific,1,152,699.499495417698,989.382228852192
+hybrid_AR_local,"Hybrid AR, local order",method_specific,2,152,719.558809436176,1037.57572625818
+hybrid_AR_local,"Hybrid AR, local order",method_specific,3,152,743.088016058265,1062.12617635999
+hybrid_AR_local,"Hybrid AR, local order",method_specific,4,152,752.478921327679,1022.18202093778
+hybrid_AR_local,"Hybrid AR, local order",method_specific,5,152,794.011845712544,1111.8921049137
+hybrid_AR_local,"Hybrid AR, local order",method_specific,6,152,784.291155714407,1095.50278197507
+hybrid_AR_local,"Hybrid AR, local order",method_specific,7,152,787.017061596415,1082.10148649225
+hybrid_AR_local,"Hybrid AR, local order",method_specific,8,152,950.918901066138,1256.8844746073
+hybrid_AR_local,"Hybrid AR, local order",method_specific,9,152,1010.52313950242,1353.61270549781
+hybrid_AR_local,"Hybrid AR, local order",method_specific,10,152,1012.51447157454,1329.85082554019
+hybrid_AR_local,"Hybrid AR, local order",method_specific,11,152,1030.72573007701,1361.88451992029
+hybrid_AR_local,"Hybrid AR, local order",method_specific,12,152,1073.4135022349,1395.19140724291
+hybrid_AR_local,"Hybrid AR, local order",method_specific,13,152,1098.02399022689,1400.7270604515
+hybrid_AR_local,"Hybrid AR, local order",method_specific,14,152,1107.22273850945,1426.24612851692
+hybrid_ARX_transferred,"Hybrid ARX, transferred order",method_specific,1,152,1216.35523012859,1566.27253009478
+hybrid_ARX_transferred,"Hybrid ARX, transferred order",method_specific,2,152,1549.10135860788,1901.7851076013
+hybrid_ARX_transferred,"Hybrid ARX, transferred order",method_specific,3,152,1580.72298230949,1899.43461290217
+hybrid_ARX_transferred,"Hybrid ARX, transferred order",method_specific,4,152,1496.24851362507,1820.25945715556
+hybrid_ARX_transferred,"Hybrid ARX, transferred order",method_specific,5,152,1547.53490124472,1857.93615626456
+hybrid_ARX_transferred,"Hybrid ARX, transferred order",method_specific,6,152,1537.31527982463,1848.04667127869
+hybrid_ARX_transferred,"Hybrid ARX, transferred order",method_specific,7,152,1574.93741438419,1854.33835304031
+hybrid_ARX_transferred,"Hybrid ARX, transferred order",method_specific,8,152,1591.85384120174,1919.65342806241
+hybrid_ARX_transferred,"Hybrid ARX, transferred order",method_specific,9,152,1772.95776695691,2125.26423729586
+hybrid_ARX_transferred,"Hybrid ARX, transferred order",method_specific,10,152,1827.46584833574,2165.27029155619
+hybrid_ARX_transferred,"Hybrid ARX, transferred order",method_specific,11,152,1865.71204745595,2169.95327249981
+hybrid_ARX_transferred,"Hybrid ARX, transferred order",method_specific,12,152,1850.36081470725,2200.17143124513
+hybrid_ARX_transferred,"Hybrid ARX, transferred order",method_specific,13,152,1893.73804800486,2224.41768499889
+hybrid_ARX_transferred,"Hybrid ARX, transferred order",method_specific,14,152,1906.82628249912,2237.54639304447
+hybrid_ARX_local,"Hybrid ARX, local order",method_specific,1,152,693.098226495494,955.993495739471
+hybrid_ARX_local,"Hybrid ARX, local order",method_specific,2,152,700.376993758324,983.372323430889
+hybrid_ARX_local,"Hybrid ARX, local order",method_specific,3,152,733.707456536319,1009.68842649301
+hybrid_ARX_local,"Hybrid ARX, local order",method_specific,4,152,720.618402487257,961.69812251513
+hybrid_ARX_local,"Hybrid ARX, local order",method_specific,5,152,752.076004822905,1033.65395074218
+hybrid_ARX_local,"Hybrid ARX, local order",method_specific,6,152,742.712902838983,1003.53464130684
+hybrid_ARX_local,"Hybrid ARX, local order",method_specific,7,152,738.684367664887,976.896107045072
+hybrid_ARX_local,"Hybrid ARX, local order",method_specific,8,152,905.391908703992,1157.31090238152
+hybrid_ARX_local,"Hybrid ARX, local order",method_specific,9,152,941.114325056468,1209.78716618015
+hybrid_ARX_local,"Hybrid ARX, local order",method_specific,10,152,954.52774169866,1170.29417406602
+hybrid_ARX_local,"Hybrid ARX, local order",method_specific,11,152,907.787392625664,1152.72607844501
+hybrid_ARX_local,"Hybrid ARX, local order",method_specific,12,152,951.597142953141,1178.33670046216
+hybrid_ARX_local,"Hybrid ARX, local order",method_specific,13,152,952.291305168714,1186.52100261687
+hybrid_ARX_local,"Hybrid ARX, local order",method_specific,14,152,971.480480045555,1209.89971853603
+daily_persistence,"Daily persistence",method_specific,1,152,1569.71720904351,1994.25718065685
+daily_persistence,"Daily persistence",method_specific,2,152,2593.31391805758,3103.16819060315
+daily_persistence,"Daily persistence",method_specific,3,152,3189.65121095698,3610.01381358112
+daily_persistence,"Daily persistence",method_specific,4,152,3314.31655224252,3951.13245066717
+daily_persistence,"Daily persistence",method_specific,5,152,3031.27775361041,4081.55444827183
+daily_persistence,"Daily persistence",method_specific,6,152,2338.03133031401,3515.65087660015
+daily_persistence,"Daily persistence",method_specific,7,152,1876.98650905549,2893.6622987837
+daily_persistence,"Daily persistence",method_specific,8,152,2986.06319409726,3904.72033016481
+daily_persistence,"Daily persistence",method_specific,9,152,4092.28842506022,5154.49480402214
+daily_persistence,"Daily persistence",method_specific,10,152,4873.8123622453,6101.83831695925
+daily_persistence,"Daily persistence",method_specific,11,152,5069.0780221096,6988.78956882481
+daily_persistence,"Daily persistence",method_specific,12,152,4876.64464158614,7617.23106364335
+daily_persistence,"Daily persistence",method_specific,13,152,4343.2345585749,7451.23412007983
+daily_persistence,"Daily persistence",method_specific,14,152,4113.70509808859,7268.94626832159
+weekly_persistence,"Weekly-average persistence",method_specific,1,152,1525.50183635435,1838.50374386774
+weekly_persistence,"Weekly-average persistence",method_specific,2,152,1639.35950239683,1949.8109968771
+weekly_persistence,"Weekly-average persistence",method_specific,3,152,1586.76788254614,1888.51171715599
+weekly_persistence,"Weekly-average persistence",method_specific,4,152,1471.8334102878,1772.36358253424
+weekly_persistence,"Weekly-average persistence",method_specific,5,152,1355.52653039026,1656.54450223906
+weekly_persistence,"Weekly-average persistence",method_specific,6,152,1291.125936085,1592.0727937147
+weekly_persistence,"Weekly-average persistence",method_specific,7,152,1342.14002399058,1676.5506267601
+weekly_persistence,"Weekly-average persistence",method_specific,8,152,1520.35740261561,1894.54526965385
+weekly_persistence,"Weekly-average persistence",method_specific,9,152,1629.96598894344,2009.15908833981
+weekly_persistence,"Weekly-average persistence",method_specific,10,152,1620.50134598799,1987.49987717125
+weekly_persistence,"Weekly-average persistence",method_specific,11,152,1551.85733210358,1914.81280889449
+weekly_persistence,"Weekly-average persistence",method_specific,12,152,1464.65487940624,1828.23026737344
+weekly_persistence,"Weekly-average persistence",method_specific,13,152,1430.7354041906,1788.75445231416
+weekly_persistence,"Weekly-average persistence",method_specific,14,152,1527.46139637247,1905.02706238803
+seasonal_naive,"Seasonal-naive incidence",method_specific,1,152,810.5,1128.29717413361
+seasonal_naive,"Seasonal-naive incidence",method_specific,2,152,797.875,1117.01214772172
+seasonal_naive,"Seasonal-naive incidence",method_specific,3,152,797.078947368421,1116.93054488865
+seasonal_naive,"Seasonal-naive incidence",method_specific,4,152,800.717105263158,1119.24895224667
+seasonal_naive,"Seasonal-naive incidence",method_specific,5,152,802.282894736842,1120.05027201555
+seasonal_naive,"Seasonal-naive incidence",method_specific,6,152,804.677631578947,1120.67227532594
+seasonal_naive,"Seasonal-naive incidence",method_specific,7,152,807.309210526316,1124.24994001849
+seasonal_naive,"Seasonal-naive incidence",method_specific,8,152,1154.44078947368,1519.42383687128
+seasonal_naive,"Seasonal-naive incidence",method_specific,9,152,1150.77631578947,1514.99543598409
+seasonal_naive,"Seasonal-naive incidence",method_specific,10,152,1135.61842105263,1497.43451223119
+seasonal_naive,"Seasonal-naive incidence",method_specific,11,152,1128.17105263158,1491.43948921839
+seasonal_naive,"Seasonal-naive incidence",method_specific,12,152,1123.53947368421,1489.76471561611
+seasonal_naive,"Seasonal-naive incidence",method_specific,13,152,1109.03947368421,1476.65497252904
+seasonal_naive,"Seasonal-naive incidence",method_specific,14,152,1097.53289473684,1455.7521636055
+direct_AR,"Direct incidence AR",method_specific,1,152,834.365657568807,1055.49922985258
+direct_AR,"Direct incidence AR",method_specific,2,152,901.552982515784,1202.79943368649
+direct_AR,"Direct incidence AR",method_specific,3,152,909.570612781354,1170.32563902889
+direct_AR,"Direct incidence AR",method_specific,4,152,879.448639461972,1135.76601431989
+direct_AR,"Direct incidence AR",method_specific,5,152,876.767889259382,1139.89443461207
+direct_AR,"Direct incidence AR",method_specific,6,152,876.474331397683,1154.04433937398
+direct_AR,"Direct incidence AR",method_specific,7,152,938.562448481214,1220.3901770495
+direct_AR,"Direct incidence AR",method_specific,8,152,1099.12764131034,1433.96937553484
+direct_AR,"Direct incidence AR",method_specific,9,152,1260.25697148951,1620.86601691595
+direct_AR,"Direct incidence AR",method_specific,10,152,1258.253828146,1617.18071852866
+direct_AR,"Direct incidence AR",method_specific,11,152,1254.33530395117,1584.78967880807
+direct_AR,"Direct incidence AR",method_specific,12,152,1250.10236122685,1591.66140045371
+direct_AR,"Direct incidence AR",method_specific,13,152,1303.18231742238,1648.93506596077
+direct_AR,"Direct incidence AR",method_specific,14,152,1303.96627292697,1632.10558445172
+hybrid_AR_transferred,"Hybrid AR, transferred order",common_matched,1,152,1060.90138670153,1369.00037455968
+hybrid_AR_transferred,"Hybrid AR, transferred order",common_matched,2,152,1058.33519878017,1352.97852800179
+hybrid_AR_transferred,"Hybrid AR, transferred order",common_matched,3,152,1047.03423854069,1336.12246228059
+hybrid_AR_transferred,"Hybrid AR, transferred order",common_matched,4,152,1015.23715468639,1327.80477176046
+hybrid_AR_transferred,"Hybrid AR, transferred order",common_matched,5,152,1084.43856063946,1370.5790639168
+hybrid_AR_transferred,"Hybrid AR, transferred order",common_matched,6,152,972.790292745585,1256.11734495511
+hybrid_AR_transferred,"Hybrid AR, transferred order",common_matched,7,152,988.794856156708,1284.73137608787
+hybrid_AR_transferred,"Hybrid AR, transferred order",common_matched,8,152,1293.30024760158,1651.78862375943
+hybrid_AR_transferred,"Hybrid AR, transferred order",common_matched,9,152,1510.95875834408,1877.30295572171
+hybrid_AR_transferred,"Hybrid AR, transferred order",common_matched,10,152,1458.36853924313,1853.6785846497
+hybrid_AR_transferred,"Hybrid AR, transferred order",common_matched,11,152,1504.12069864655,1839.09142488411
+hybrid_AR_transferred,"Hybrid AR, transferred order",common_matched,12,152,1496.46323136589,1853.63773705409
+hybrid_AR_transferred,"Hybrid AR, transferred order",common_matched,13,152,1449.77464117907,1844.68719479628
+hybrid_AR_transferred,"Hybrid AR, transferred order",common_matched,14,152,1458.74647357567,1822.61584231679
+hybrid_AR_local,"Hybrid AR, local order",common_matched,1,152,699.499495417698,989.382228852192
+hybrid_AR_local,"Hybrid AR, local order",common_matched,2,152,719.558809436176,1037.57572625818
+hybrid_AR_local,"Hybrid AR, local order",common_matched,3,152,743.088016058265,1062.12617635999
+hybrid_AR_local,"Hybrid AR, local order",common_matched,4,152,752.478921327679,1022.18202093778
+hybrid_AR_local,"Hybrid AR, local order",common_matched,5,152,794.011845712544,1111.8921049137
+hybrid_AR_local,"Hybrid AR, local order",common_matched,6,152,784.291155714407,1095.50278197507
+hybrid_AR_local,"Hybrid AR, local order",common_matched,7,152,787.017061596415,1082.10148649225
+hybrid_AR_local,"Hybrid AR, local order",common_matched,8,152,950.918901066138,1256.8844746073
+hybrid_AR_local,"Hybrid AR, local order",common_matched,9,152,1010.52313950242,1353.61270549781
+hybrid_AR_local,"Hybrid AR, local order",common_matched,10,152,1012.51447157454,1329.85082554019
+hybrid_AR_local,"Hybrid AR, local order",common_matched,11,152,1030.72573007701,1361.88451992029
+hybrid_AR_local,"Hybrid AR, local order",common_matched,12,152,1073.4135022349,1395.19140724291
+hybrid_AR_local,"Hybrid AR, local order",common_matched,13,152,1098.02399022689,1400.7270604515
+hybrid_AR_local,"Hybrid AR, local order",common_matched,14,152,1107.22273850945,1426.24612851692
+hybrid_ARX_transferred,"Hybrid ARX, transferred order",common_matched,1,152,1216.35523012859,1566.27253009478
+hybrid_ARX_transferred,"Hybrid ARX, transferred order",common_matched,2,152,1549.10135860788,1901.7851076013
+hybrid_ARX_transferred,"Hybrid ARX, transferred order",common_matched,3,152,1580.72298230949,1899.43461290217
+hybrid_ARX_transferred,"Hybrid ARX, transferred order",common_matched,4,152,1496.24851362507,1820.25945715556
+hybrid_ARX_transferred,"Hybrid ARX, transferred order",common_matched,5,152,1547.53490124472,1857.93615626456
+hybrid_ARX_transferred,"Hybrid ARX, transferred order",common_matched,6,152,1537.31527982463,1848.04667127869
+hybrid_ARX_transferred,"Hybrid ARX, transferred order",common_matched,7,152,1574.93741438419,1854.33835304031
+hybrid_ARX_transferred,"Hybrid ARX, transferred order",common_matched,8,152,1591.85384120174,1919.65342806241
+hybrid_ARX_transferred,"Hybrid ARX, transferred order",common_matched,9,152,1772.95776695691,2125.26423729586
+hybrid_ARX_transferred,"Hybrid ARX, transferred order",common_matched,10,152,1827.46584833574,2165.27029155619
+hybrid_ARX_transferred,"Hybrid ARX, transferred order",common_matched,11,152,1865.71204745595,2169.95327249981
+hybrid_ARX_transferred,"Hybrid ARX, transferred order",common_matched,12,152,1850.36081470725,2200.17143124513
+hybrid_ARX_transferred,"Hybrid ARX, transferred order",common_matched,13,152,1893.73804800486,2224.41768499889
+hybrid_ARX_transferred,"Hybrid ARX, transferred order",common_matched,14,152,1906.82628249912,2237.54639304447
+hybrid_ARX_local,"Hybrid ARX, local order",common_matched,1,152,693.098226495494,955.993495739471
+hybrid_ARX_local,"Hybrid ARX, local order",common_matched,2,152,700.376993758324,983.372323430889
+hybrid_ARX_local,"Hybrid ARX, local order",common_matched,3,152,733.707456536319,1009.68842649301
+hybrid_ARX_local,"Hybrid ARX, local order",common_matched,4,152,720.618402487257,961.69812251513
+hybrid_ARX_local,"Hybrid ARX, local order",common_matched,5,152,752.076004822905,1033.65395074218
+hybrid_ARX_local,"Hybrid ARX, local order",common_matched,6,152,742.712902838983,1003.53464130684
+hybrid_ARX_local,"Hybrid ARX, local order",common_matched,7,152,738.684367664887,976.896107045072
+hybrid_ARX_local,"Hybrid ARX, local order",common_matched,8,152,905.391908703992,1157.31090238152
+hybrid_ARX_local,"Hybrid ARX, local order",common_matched,9,152,941.114325056468,1209.78716618015
+hybrid_ARX_local,"Hybrid ARX, local order",common_matched,10,152,954.52774169866,1170.29417406602
+hybrid_ARX_local,"Hybrid ARX, local order",common_matched,11,152,907.787392625664,1152.72607844501
+hybrid_ARX_local,"Hybrid ARX, local order",common_matched,12,152,951.597142953141,1178.33670046216
+hybrid_ARX_local,"Hybrid ARX, local order",common_matched,13,152,952.291305168714,1186.52100261687
+hybrid_ARX_local,"Hybrid ARX, local order",common_matched,14,152,971.480480045555,1209.89971853603
+daily_persistence,"Daily persistence",common_matched,1,152,1569.71720904351,1994.25718065685
+daily_persistence,"Daily persistence",common_matched,2,152,2593.31391805758,3103.16819060315
+daily_persistence,"Daily persistence",common_matched,3,152,3189.65121095698,3610.01381358112
+daily_persistence,"Daily persistence",common_matched,4,152,3314.31655224252,3951.13245066717
+daily_persistence,"Daily persistence",common_matched,5,152,3031.27775361041,4081.55444827183
+daily_persistence,"Daily persistence",common_matched,6,152,2338.03133031401,3515.65087660015
+daily_persistence,"Daily persistence",common_matched,7,152,1876.98650905549,2893.6622987837
+daily_persistence,"Daily persistence",common_matched,8,152,2986.06319409726,3904.72033016481
+daily_persistence,"Daily persistence",common_matched,9,152,4092.28842506022,5154.49480402214
+daily_persistence,"Daily persistence",common_matched,10,152,4873.8123622453,6101.83831695925
+daily_persistence,"Daily persistence",common_matched,11,152,5069.0780221096,6988.78956882481
+daily_persistence,"Daily persistence",common_matched,12,152,4876.64464158614,7617.23106364335
+daily_persistence,"Daily persistence",common_matched,13,152,4343.2345585749,7451.23412007983
+daily_persistence,"Daily persistence",common_matched,14,152,4113.70509808859,7268.94626832159
+weekly_persistence,"Weekly-average persistence",common_matched,1,152,1525.50183635435,1838.50374386774
+weekly_persistence,"Weekly-average persistence",common_matched,2,152,1639.35950239683,1949.8109968771
+weekly_persistence,"Weekly-average persistence",common_matched,3,152,1586.76788254614,1888.51171715599
+weekly_persistence,"Weekly-average persistence",common_matched,4,152,1471.8334102878,1772.36358253424
+weekly_persistence,"Weekly-average persistence",common_matched,5,152,1355.52653039026,1656.54450223906
+weekly_persistence,"Weekly-average persistence",common_matched,6,152,1291.125936085,1592.0727937147
+weekly_persistence,"Weekly-average persistence",common_matched,7,152,1342.14002399058,1676.5506267601
+weekly_persistence,"Weekly-average persistence",common_matched,8,152,1520.35740261561,1894.54526965385
+weekly_persistence,"Weekly-average persistence",common_matched,9,152,1629.96598894344,2009.15908833981
+weekly_persistence,"Weekly-average persistence",common_matched,10,152,1620.50134598799,1987.49987717125
+weekly_persistence,"Weekly-average persistence",common_matched,11,152,1551.85733210358,1914.81280889449
+weekly_persistence,"Weekly-average persistence",common_matched,12,152,1464.65487940624,1828.23026737344
+weekly_persistence,"Weekly-average persistence",common_matched,13,152,1430.7354041906,1788.75445231416
+weekly_persistence,"Weekly-average persistence",common_matched,14,152,1527.46139637247,1905.02706238803
+seasonal_naive,"Seasonal-naive incidence",common_matched,1,152,810.5,1128.29717413361
+seasonal_naive,"Seasonal-naive incidence",common_matched,2,152,797.875,1117.01214772172
+seasonal_naive,"Seasonal-naive incidence",common_matched,3,152,797.078947368421,1116.93054488865
+seasonal_naive,"Seasonal-naive incidence",common_matched,4,152,800.717105263158,1119.24895224667
+seasonal_naive,"Seasonal-naive incidence",common_matched,5,152,802.282894736842,1120.05027201555
+seasonal_naive,"Seasonal-naive incidence",common_matched,6,152,804.677631578947,1120.67227532594
+seasonal_naive,"Seasonal-naive incidence",common_matched,7,152,807.309210526316,1124.24994001849
+seasonal_naive,"Seasonal-naive incidence",common_matched,8,152,1154.44078947368,1519.42383687128
+seasonal_naive,"Seasonal-naive incidence",common_matched,9,152,1150.77631578947,1514.99543598409
+seasonal_naive,"Seasonal-naive incidence",common_matched,10,152,1135.61842105263,1497.43451223119
+seasonal_naive,"Seasonal-naive incidence",common_matched,11,152,1128.17105263158,1491.43948921839
+seasonal_naive,"Seasonal-naive incidence",common_matched,12,152,1123.53947368421,1489.76471561611
+seasonal_naive,"Seasonal-naive incidence",common_matched,13,152,1109.03947368421,1476.65497252904
+seasonal_naive,"Seasonal-naive incidence",common_matched,14,152,1097.53289473684,1455.7521636055
+direct_AR,"Direct incidence AR",common_matched,1,152,834.365657568807,1055.49922985258
+direct_AR,"Direct incidence AR",common_matched,2,152,901.552982515784,1202.79943368649
+direct_AR,"Direct incidence AR",common_matched,3,152,909.570612781354,1170.32563902889
+direct_AR,"Direct incidence AR",common_matched,4,152,879.448639461972,1135.76601431989
+direct_AR,"Direct incidence AR",common_matched,5,152,876.767889259382,1139.89443461207
+direct_AR,"Direct incidence AR",common_matched,6,152,876.474331397683,1154.04433937398
+direct_AR,"Direct incidence AR",common_matched,7,152,938.562448481214,1220.3901770495
+direct_AR,"Direct incidence AR",common_matched,8,152,1099.12764131034,1433.96937553484
+direct_AR,"Direct incidence AR",common_matched,9,152,1260.25697148951,1620.86601691595
+direct_AR,"Direct incidence AR",common_matched,10,152,1258.253828146,1617.18071852866
+direct_AR,"Direct incidence AR",common_matched,11,152,1254.33530395117,1584.78967880807
+direct_AR,"Direct incidence AR",common_matched,12,152,1250.10236122685,1591.66140045371
+direct_AR,"Direct incidence AR",common_matched,13,152,1303.18231742238,1648.93506596077
+direct_AR,"Direct incidence AR",common_matched,14,152,1303.96627292697,1632.10558445172
