@@ -1,449 +1,673 @@
-Method,MethodName,Population,NominalCoverage,Lead,NumOrigins,EmpiricalCoverage,MeanIntervalWidth
-hybrid_AR_transferred,"Hybrid AR, transferred order",method_specific,0.95,1,152,0.940789473684211,1.27579627354961
-hybrid_AR_transferred,"Hybrid AR, transferred order",method_specific,0.95,2,152,0.953947368421053,1.54001064639592
-hybrid_AR_transferred,"Hybrid AR, transferred order",method_specific,0.95,3,152,0.953947368421053,1.52617336646173
-hybrid_AR_transferred,"Hybrid AR, transferred order",method_specific,0.95,4,152,0.940789473684211,1.5337219316072
-hybrid_AR_transferred,"Hybrid AR, transferred order",method_specific,0.95,5,152,0.940789473684211,1.53527572674817
-hybrid_AR_transferred,"Hybrid AR, transferred order",method_specific,0.95,6,152,0.940789473684211,1.5217057936332
-hybrid_AR_transferred,"Hybrid AR, transferred order",method_specific,0.95,7,152,0.953947368421053,1.59808297524546
-hybrid_AR_transferred,"Hybrid AR, transferred order",method_specific,0.95,8,152,0.921052631578947,1.80999538545459
-hybrid_AR_transferred,"Hybrid AR, transferred order",method_specific,0.95,9,152,0.940789473684211,1.88921955882645
-hybrid_AR_transferred,"Hybrid AR, transferred order",method_specific,0.95,10,152,0.940789473684211,1.93238089792598
-hybrid_AR_transferred,"Hybrid AR, transferred order",method_specific,0.95,11,152,0.953947368421053,1.89472411074788
-hybrid_AR_transferred,"Hybrid AR, transferred order",method_specific,0.95,12,152,0.934210526315789,1.88694665404644
-hybrid_AR_transferred,"Hybrid AR, transferred order",method_specific,0.95,13,152,0.940789473684211,1.90120500614864
-hybrid_AR_transferred,"Hybrid AR, transferred order",method_specific,0.95,14,152,0.940789473684211,1.95731261432063
-hybrid_AR_transferred,"Hybrid AR, transferred order",method_specific,0.9,1,152,0.875,1.03669246140649
-hybrid_AR_transferred,"Hybrid AR, transferred order",method_specific,0.9,2,152,0.914473684210526,1.25655039929988
-hybrid_AR_transferred,"Hybrid AR, transferred order",method_specific,0.9,3,152,0.927631578947368,1.24918857141445
-hybrid_AR_transferred,"Hybrid AR, transferred order",method_specific,0.9,4,152,0.934210526315789,1.25599952148681
-hybrid_AR_transferred,"Hybrid AR, transferred order",method_specific,0.9,5,152,0.914473684210526,1.25665797612982
-hybrid_AR_transferred,"Hybrid AR, transferred order",method_specific,0.9,6,152,0.921052631578947,1.27653503654974
-hybrid_AR_transferred,"Hybrid AR, transferred order",method_specific,0.9,7,152,0.927631578947368,1.3019298882883
-hybrid_AR_transferred,"Hybrid AR, transferred order",method_specific,0.9,8,152,0.907894736842105,1.4842082109132
-hybrid_AR_transferred,"Hybrid AR, transferred order",method_specific,0.9,9,152,0.914473684210526,1.57210672820705
-hybrid_AR_transferred,"Hybrid AR, transferred order",method_specific,0.9,10,152,0.907894736842105,1.57862338359554
-hybrid_AR_transferred,"Hybrid AR, transferred order",method_specific,0.9,11,152,0.914473684210526,1.56278591847198
-hybrid_AR_transferred,"Hybrid AR, transferred order",method_specific,0.9,12,152,0.894736842105263,1.56727684962667
-hybrid_AR_transferred,"Hybrid AR, transferred order",method_specific,0.9,13,152,0.927631578947368,1.55625860671158
-hybrid_AR_transferred,"Hybrid AR, transferred order",method_specific,0.9,14,152,0.914473684210526,1.59816572525202
-hybrid_AR_transferred,"Hybrid AR, transferred order",method_specific,0.8,1,152,0.763157894736842,0.762503271802234
-hybrid_AR_transferred,"Hybrid AR, transferred order",method_specific,0.8,2,152,0.815789473684211,0.951984247144611
-hybrid_AR_transferred,"Hybrid AR, transferred order",method_specific,0.8,3,152,0.848684210526316,0.944446990971514
-hybrid_AR_transferred,"Hybrid AR, transferred order",method_specific,0.8,4,152,0.842105263157895,0.965601690981934
-hybrid_AR_transferred,"Hybrid AR, transferred order",method_specific,0.8,5,152,0.828947368421053,0.954119773063547
-hybrid_AR_transferred,"Hybrid AR, transferred order",method_specific,0.8,6,152,0.855263157894737,0.964807791366221
-hybrid_AR_transferred,"Hybrid AR, transferred order",method_specific,0.8,7,152,0.907894736842105,0.990864907784173
-hybrid_AR_transferred,"Hybrid AR, transferred order",method_specific,0.8,8,152,0.842105263157895,1.12315653178297
-hybrid_AR_transferred,"Hybrid AR, transferred order",method_specific,0.8,9,152,0.815789473684211,1.20329005961004
-hybrid_AR_transferred,"Hybrid AR, transferred order",method_specific,0.8,10,152,0.828947368421053,1.2096358629335
-hybrid_AR_transferred,"Hybrid AR, transferred order",method_specific,0.8,11,152,0.802631578947368,1.19168299457425
-hybrid_AR_transferred,"Hybrid AR, transferred order",method_specific,0.8,12,152,0.855263157894737,1.17931158798589
-hybrid_AR_transferred,"Hybrid AR, transferred order",method_specific,0.8,13,152,0.855263157894737,1.18508092273593
-hybrid_AR_transferred,"Hybrid AR, transferred order",method_specific,0.8,14,152,0.835526315789474,1.21078234054079
-hybrid_AR_transferred,"Hybrid AR, transferred order",method_specific,0.5,1,152,0.486842105263158,0.369188322400431
-hybrid_AR_transferred,"Hybrid AR, transferred order",method_specific,0.5,2,152,0.526315789473684,0.490044694051284
-hybrid_AR_transferred,"Hybrid AR, transferred order",method_specific,0.5,3,152,0.5,0.492891727481495
-hybrid_AR_transferred,"Hybrid AR, transferred order",method_specific,0.5,4,152,0.526315789473684,0.489517241100227
-hybrid_AR_transferred,"Hybrid AR, transferred order",method_specific,0.5,5,152,0.506578947368421,0.488539253407209
-hybrid_AR_transferred,"Hybrid AR, transferred order",method_specific,0.5,6,152,0.552631578947368,0.485952227577934
-hybrid_AR_transferred,"Hybrid AR, transferred order",method_specific,0.5,7,152,0.625,0.511380762563449
-hybrid_AR_transferred,"Hybrid AR, transferred order",method_specific,0.5,8,152,0.578947368421053,0.584933183683109
-hybrid_AR_transferred,"Hybrid AR, transferred order",method_specific,0.5,9,152,0.513157894736842,0.622252346090231
-hybrid_AR_transferred,"Hybrid AR, transferred order",method_specific,0.5,10,152,0.546052631578947,0.622295074665476
-hybrid_AR_transferred,"Hybrid AR, transferred order",method_specific,0.5,11,152,0.519736842105263,0.610654991856855
-hybrid_AR_transferred,"Hybrid AR, transferred order",method_specific,0.5,12,152,0.572368421052632,0.610746497864939
-hybrid_AR_transferred,"Hybrid AR, transferred order",method_specific,0.5,13,152,0.585526315789474,0.603317703823682
-hybrid_AR_transferred,"Hybrid AR, transferred order",method_specific,0.5,14,152,0.598684210526316,0.603539033819253
-hybrid_AR_local,"Hybrid AR, local order",method_specific,0.95,1,152,0.907894736842105,0.943057140494682
-hybrid_AR_local,"Hybrid AR, local order",method_specific,0.95,2,152,0.921052631578947,0.981870036402303
-hybrid_AR_local,"Hybrid AR, local order",method_specific,0.95,3,152,0.927631578947368,0.915780864785951
-hybrid_AR_local,"Hybrid AR, local order",method_specific,0.95,4,152,0.888157894736842,0.937931909605599
-hybrid_AR_local,"Hybrid AR, local order",method_specific,0.95,5,152,0.894736842105263,0.943974078972038
-hybrid_AR_local,"Hybrid AR, local order",method_specific,0.95,6,152,0.881578947368421,0.940909738666014
-hybrid_AR_local,"Hybrid AR, local order",method_specific,0.95,7,152,0.881578947368421,0.953077017066963
-hybrid_AR_local,"Hybrid AR, local order",method_specific,0.95,8,152,0.907894736842105,1.18014444668243
-hybrid_AR_local,"Hybrid AR, local order",method_specific,0.95,9,152,0.947368421052632,1.26910149582372
-hybrid_AR_local,"Hybrid AR, local order",method_specific,0.95,10,152,0.921052631578947,1.23849531945643
-hybrid_AR_local,"Hybrid AR, local order",method_specific,0.95,11,152,0.921052631578947,1.20218929469596
-hybrid_AR_local,"Hybrid AR, local order",method_specific,0.95,12,152,0.921052631578947,1.23673921837136
-hybrid_AR_local,"Hybrid AR, local order",method_specific,0.95,13,152,0.907894736842105,1.22937646548739
-hybrid_AR_local,"Hybrid AR, local order",method_specific,0.95,14,152,0.907894736842105,1.22068953050436
-hybrid_AR_local,"Hybrid AR, local order",method_specific,0.9,1,152,0.894736842105263,0.738047694238509
-hybrid_AR_local,"Hybrid AR, local order",method_specific,0.9,2,152,0.881578947368421,0.772445115344595
-hybrid_AR_local,"Hybrid AR, local order",method_specific,0.9,3,152,0.875,0.737137880231942
-hybrid_AR_local,"Hybrid AR, local order",method_specific,0.9,4,152,0.848684210526316,0.741851116240236
-hybrid_AR_local,"Hybrid AR, local order",method_specific,0.9,5,152,0.861842105263158,0.74905913758449
-hybrid_AR_local,"Hybrid AR, local order",method_specific,0.9,6,152,0.848684210526316,0.747436201481378
-hybrid_AR_local,"Hybrid AR, local order",method_specific,0.9,7,152,0.835526315789474,0.74660833148111
-hybrid_AR_local,"Hybrid AR, local order",method_specific,0.9,8,152,0.881578947368421,0.958751340913403
-hybrid_AR_local,"Hybrid AR, local order",method_specific,0.9,9,152,0.888157894736842,1.02094673366069
-hybrid_AR_local,"Hybrid AR, local order",method_specific,0.9,10,152,0.901315789473684,0.992593684136752
-hybrid_AR_local,"Hybrid AR, local order",method_specific,0.9,11,152,0.914473684210526,0.976918775319318
-hybrid_AR_local,"Hybrid AR, local order",method_specific,0.9,12,152,0.875,0.988963136646982
-hybrid_AR_local,"Hybrid AR, local order",method_specific,0.9,13,152,0.881578947368421,0.994800614032498
-hybrid_AR_local,"Hybrid AR, local order",method_specific,0.9,14,152,0.888157894736842,0.975553740087536
-hybrid_AR_local,"Hybrid AR, local order",method_specific,0.8,1,152,0.796052631578947,0.536365299167549
-hybrid_AR_local,"Hybrid AR, local order",method_specific,0.8,2,152,0.828947368421053,0.567985506511283
-hybrid_AR_local,"Hybrid AR, local order",method_specific,0.8,3,152,0.796052631578947,0.547961292719691
-hybrid_AR_local,"Hybrid AR, local order",method_specific,0.8,4,152,0.802631578947368,0.553160514621676
-hybrid_AR_local,"Hybrid AR, local order",method_specific,0.8,5,152,0.756578947368421,0.554684631367888
-hybrid_AR_local,"Hybrid AR, local order",method_specific,0.8,6,152,0.776315789473684,0.549234175986775
-hybrid_AR_local,"Hybrid AR, local order",method_specific,0.8,7,152,0.789473684210526,0.549355812874268
-hybrid_AR_local,"Hybrid AR, local order",method_specific,0.8,8,152,0.782894736842105,0.729777188625331
-hybrid_AR_local,"Hybrid AR, local order",method_specific,0.8,9,152,0.815789473684211,0.76070415340388
-hybrid_AR_local,"Hybrid AR, local order",method_specific,0.8,10,152,0.815789473684211,0.749769072708138
-hybrid_AR_local,"Hybrid AR, local order",method_specific,0.8,11,152,0.835526315789474,0.741271115172875
-hybrid_AR_local,"Hybrid AR, local order",method_specific,0.8,12,152,0.802631578947368,0.73469650049312
-hybrid_AR_local,"Hybrid AR, local order",method_specific,0.8,13,152,0.828947368421053,0.750723977299987
-hybrid_AR_local,"Hybrid AR, local order",method_specific,0.8,14,152,0.815789473684211,0.741188784523132
-hybrid_AR_local,"Hybrid AR, local order",method_specific,0.5,1,152,0.552631578947368,0.265967341703876
-hybrid_AR_local,"Hybrid AR, local order",method_specific,0.5,2,152,0.585526315789474,0.279506808353761
-hybrid_AR_local,"Hybrid AR, local order",method_specific,0.5,3,152,0.552631578947368,0.273858781540764
-hybrid_AR_local,"Hybrid AR, local order",method_specific,0.5,4,152,0.539473684210526,0.276859372986151
-hybrid_AR_local,"Hybrid AR, local order",method_specific,0.5,5,152,0.565789473684211,0.277203504094207
-hybrid_AR_local,"Hybrid AR, local order",method_specific,0.5,6,152,0.546052631578947,0.273365656316346
-hybrid_AR_local,"Hybrid AR, local order",method_specific,0.5,7,152,0.526315789473684,0.273540209170717
-hybrid_AR_local,"Hybrid AR, local order",method_specific,0.5,8,152,0.552631578947368,0.378932423823843
-hybrid_AR_local,"Hybrid AR, local order",method_specific,0.5,9,152,0.559210526315789,0.387808323030163
-hybrid_AR_local,"Hybrid AR, local order",method_specific,0.5,10,152,0.546052631578947,0.388965571063746
-hybrid_AR_local,"Hybrid AR, local order",method_specific,0.5,11,152,0.559210526315789,0.382761911941156
-hybrid_AR_local,"Hybrid AR, local order",method_specific,0.5,12,152,0.552631578947368,0.375367459549759
-hybrid_AR_local,"Hybrid AR, local order",method_specific,0.5,13,152,0.559210526315789,0.381288644129598
-hybrid_AR_local,"Hybrid AR, local order",method_specific,0.5,14,152,0.559210526315789,0.37080061398463
-hybrid_ARX_transferred,"Hybrid ARX, transferred order",method_specific,0.95,1,152,0.907894736842105,1.41979713392298
-hybrid_ARX_transferred,"Hybrid ARX, transferred order",method_specific,0.95,2,152,0.934210526315789,1.83021934380966
-hybrid_ARX_transferred,"Hybrid ARX, transferred order",method_specific,0.95,3,152,0.934210526315789,1.80035111304817
-hybrid_ARX_transferred,"Hybrid ARX, transferred order",method_specific,0.95,4,152,0.960526315789474,1.86222960316806
-hybrid_ARX_transferred,"Hybrid ARX, transferred order",method_specific,0.95,5,152,0.960526315789474,1.91046342791277
-hybrid_ARX_transferred,"Hybrid ARX, transferred order",method_specific,0.95,6,152,0.934210526315789,1.875172744391
-hybrid_ARX_transferred,"Hybrid ARX, transferred order",method_specific,0.95,7,152,0.947368421052632,1.87405153569216
-hybrid_ARX_transferred,"Hybrid ARX, transferred order",method_specific,0.95,8,152,0.940789473684211,1.92330858251081
-hybrid_ARX_transferred,"Hybrid ARX, transferred order",method_specific,0.95,9,152,0.934210526315789,1.95233110988587
-hybrid_ARX_transferred,"Hybrid ARX, transferred order",method_specific,0.95,10,152,0.940789473684211,1.94184986556498
-hybrid_ARX_transferred,"Hybrid ARX, transferred order",method_specific,0.95,11,152,0.940789473684211,1.89001856809768
-hybrid_ARX_transferred,"Hybrid ARX, transferred order",method_specific,0.95,12,152,0.947368421052632,1.92839246413213
-hybrid_ARX_transferred,"Hybrid ARX, transferred order",method_specific,0.95,13,152,0.934210526315789,1.90756163002248
-hybrid_ARX_transferred,"Hybrid ARX, transferred order",method_specific,0.95,14,152,0.921052631578947,1.88385410955421
-hybrid_ARX_transferred,"Hybrid ARX, transferred order",method_specific,0.9,1,152,0.861842105263158,1.19659163206773
-hybrid_ARX_transferred,"Hybrid ARX, transferred order",method_specific,0.9,2,152,0.875,1.53056157898552
-hybrid_ARX_transferred,"Hybrid ARX, transferred order",method_specific,0.9,3,152,0.881578947368421,1.50744374687294
-hybrid_ARX_transferred,"Hybrid ARX, transferred order",method_specific,0.9,4,152,0.914473684210526,1.54147671403563
-hybrid_ARX_transferred,"Hybrid ARX, transferred order",method_specific,0.9,5,152,0.907894736842105,1.57044070318327
-hybrid_ARX_transferred,"Hybrid ARX, transferred order",method_specific,0.9,6,152,0.894736842105263,1.56693482644953
-hybrid_ARX_transferred,"Hybrid ARX, transferred order",method_specific,0.9,7,152,0.901315789473684,1.54571100110938
-hybrid_ARX_transferred,"Hybrid ARX, transferred order",method_specific,0.9,8,152,0.901315789473684,1.58647640411472
-hybrid_ARX_transferred,"Hybrid ARX, transferred order",method_specific,0.9,9,152,0.907894736842105,1.6034030410549
-hybrid_ARX_transferred,"Hybrid ARX, transferred order",method_specific,0.9,10,152,0.888157894736842,1.58804352720147
-hybrid_ARX_transferred,"Hybrid ARX, transferred order",method_specific,0.9,11,152,0.894736842105263,1.56518073819843
-hybrid_ARX_transferred,"Hybrid ARX, transferred order",method_specific,0.9,12,152,0.901315789473684,1.58770731903439
-hybrid_ARX_transferred,"Hybrid ARX, transferred order",method_specific,0.9,13,152,0.868421052631579,1.5648244372766
-hybrid_ARX_transferred,"Hybrid ARX, transferred order",method_specific,0.9,14,152,0.875,1.5556563696101
-hybrid_ARX_transferred,"Hybrid ARX, transferred order",method_specific,0.8,1,152,0.763157894736842,0.949999810329444
-hybrid_ARX_transferred,"Hybrid ARX, transferred order",method_specific,0.8,2,152,0.782894736842105,1.18599484409924
-hybrid_ARX_transferred,"Hybrid ARX, transferred order",method_specific,0.8,3,152,0.776315789473684,1.18686451329534
-hybrid_ARX_transferred,"Hybrid ARX, transferred order",method_specific,0.8,4,152,0.789473684210526,1.19581153047631
-hybrid_ARX_transferred,"Hybrid ARX, transferred order",method_specific,0.8,5,152,0.796052631578947,1.19901963969896
-hybrid_ARX_transferred,"Hybrid ARX, transferred order",method_specific,0.8,6,152,0.809210526315789,1.19328425579357
-hybrid_ARX_transferred,"Hybrid ARX, transferred order",method_specific,0.8,7,152,0.802631578947368,1.18851667608623
-hybrid_ARX_transferred,"Hybrid ARX, transferred order",method_specific,0.8,8,152,0.796052631578947,1.21786628858771
-hybrid_ARX_transferred,"Hybrid ARX, transferred order",method_specific,0.8,9,152,0.763157894736842,1.20521532575913
-hybrid_ARX_transferred,"Hybrid ARX, transferred order",method_specific,0.8,10,152,0.756578947368421,1.20204645749133
-hybrid_ARX_transferred,"Hybrid ARX, transferred order",method_specific,0.8,11,152,0.789473684210526,1.21289539742208
-hybrid_ARX_transferred,"Hybrid ARX, transferred order",method_specific,0.8,12,152,0.822368421052632,1.21985701169359
-hybrid_ARX_transferred,"Hybrid ARX, transferred order",method_specific,0.8,13,152,0.769736842105263,1.19772640929867
-hybrid_ARX_transferred,"Hybrid ARX, transferred order",method_specific,0.8,14,152,0.769736842105263,1.19535885991186
-hybrid_ARX_transferred,"Hybrid ARX, transferred order",method_specific,0.5,1,152,0.532894736842105,0.472202911797819
-hybrid_ARX_transferred,"Hybrid ARX, transferred order",method_specific,0.5,2,152,0.532894736842105,0.613373550135922
-hybrid_ARX_transferred,"Hybrid ARX, transferred order",method_specific,0.5,3,152,0.559210526315789,0.621184417457439
-hybrid_ARX_transferred,"Hybrid ARX, transferred order",method_specific,0.5,4,152,0.552631578947368,0.632933585833755
-hybrid_ARX_transferred,"Hybrid ARX, transferred order",method_specific,0.5,5,152,0.506578947368421,0.628138837143609
-hybrid_ARX_transferred,"Hybrid ARX, transferred order",method_specific,0.5,6,152,0.513157894736842,0.622404768386077
-hybrid_ARX_transferred,"Hybrid ARX, transferred order",method_specific,0.5,7,152,0.5,0.620445732217661
-hybrid_ARX_transferred,"Hybrid ARX, transferred order",method_specific,0.5,8,152,0.539473684210526,0.625237537844448
-hybrid_ARX_transferred,"Hybrid ARX, transferred order",method_specific,0.5,9,152,0.453947368421053,0.625350573424218
-hybrid_ARX_transferred,"Hybrid ARX, transferred order",method_specific,0.5,10,152,0.460526315789474,0.62734443159719
-hybrid_ARX_transferred,"Hybrid ARX, transferred order",method_specific,0.5,11,152,0.467105263157895,0.640849766680712
-hybrid_ARX_transferred,"Hybrid ARX, transferred order",method_specific,0.5,12,152,0.493421052631579,0.637172412387612
-hybrid_ARX_transferred,"Hybrid ARX, transferred order",method_specific,0.5,13,152,0.447368421052632,0.618558004319569
-hybrid_ARX_transferred,"Hybrid ARX, transferred order",method_specific,0.5,14,152,0.467105263157895,0.628017435841414
-hybrid_ARX_local,"Hybrid ARX, local order",method_specific,0.95,1,152,0.901315789473684,0.912930789516888
-hybrid_ARX_local,"Hybrid ARX, local order",method_specific,0.95,2,152,0.921052631578947,0.941562198819674
-hybrid_ARX_local,"Hybrid ARX, local order",method_specific,0.95,3,152,0.914473684210526,0.877535386773403
-hybrid_ARX_local,"Hybrid ARX, local order",method_specific,0.95,4,152,0.875,0.89460087651957
-hybrid_ARX_local,"Hybrid ARX, local order",method_specific,0.95,5,152,0.888157894736842,0.906687740345345
-hybrid_ARX_local,"Hybrid ARX, local order",method_specific,0.95,6,152,0.875,0.907392477514256
-hybrid_ARX_local,"Hybrid ARX, local order",method_specific,0.95,7,152,0.888157894736842,0.916136340967845
-hybrid_ARX_local,"Hybrid ARX, local order",method_specific,0.95,8,152,0.921052631578947,1.10202444515217
-hybrid_ARX_local,"Hybrid ARX, local order",method_specific,0.95,9,152,0.940789473684211,1.16828718226559
-hybrid_ARX_local,"Hybrid ARX, local order",method_specific,0.95,10,152,0.914473684210526,1.14283747261837
-hybrid_ARX_local,"Hybrid ARX, local order",method_specific,0.95,11,152,0.907894736842105,1.11207971415904
-hybrid_ARX_local,"Hybrid ARX, local order",method_specific,0.95,12,152,0.914473684210526,1.14600390599376
-hybrid_ARX_local,"Hybrid ARX, local order",method_specific,0.95,13,152,0.901315789473684,1.14187827652958
-hybrid_ARX_local,"Hybrid ARX, local order",method_specific,0.95,14,152,0.901315789473684,1.13384925785539
-hybrid_ARX_local,"Hybrid ARX, local order",method_specific,0.9,1,152,0.875,0.710220841107646
-hybrid_ARX_local,"Hybrid ARX, local order",method_specific,0.9,2,152,0.894736842105263,0.738159181139901
-hybrid_ARX_local,"Hybrid ARX, local order",method_specific,0.9,3,152,0.855263157894737,0.703308470928292
-hybrid_ARX_local,"Hybrid ARX, local order",method_specific,0.9,4,152,0.842105263157895,0.709680269093672
-hybrid_ARX_local,"Hybrid ARX, local order",method_specific,0.9,5,152,0.868421052631579,0.719073888373348
-hybrid_ARX_local,"Hybrid ARX, local order",method_specific,0.9,6,152,0.848684210526316,0.719894752632925
-hybrid_ARX_local,"Hybrid ARX, local order",method_specific,0.9,7,152,0.828947368421053,0.715367839803158
-hybrid_ARX_local,"Hybrid ARX, local order",method_specific,0.9,8,152,0.868421052631579,0.897671584617719
-hybrid_ARX_local,"Hybrid ARX, local order",method_specific,0.9,9,152,0.914473684210526,0.938877370546012
-hybrid_ARX_local,"Hybrid ARX, local order",method_specific,0.9,10,152,0.901315789473684,0.913426091897653
-hybrid_ARX_local,"Hybrid ARX, local order",method_specific,0.9,11,152,0.894736842105263,0.899657917952421
-hybrid_ARX_local,"Hybrid ARX, local order",method_specific,0.9,12,152,0.875,0.916609526079848
-hybrid_ARX_local,"Hybrid ARX, local order",method_specific,0.9,13,152,0.881578947368421,0.927354017036495
-hybrid_ARX_local,"Hybrid ARX, local order",method_specific,0.9,14,152,0.861842105263158,0.904717678323269
-hybrid_ARX_local,"Hybrid ARX, local order",method_specific,0.8,1,152,0.796052631578947,0.519266797064511
-hybrid_ARX_local,"Hybrid ARX, local order",method_specific,0.8,2,152,0.796052631578947,0.545025613693573
-hybrid_ARX_local,"Hybrid ARX, local order",method_specific,0.8,3,152,0.802631578947368,0.526023861181292
-hybrid_ARX_local,"Hybrid ARX, local order",method_specific,0.8,4,152,0.789473684210526,0.529077829815241
-hybrid_ARX_local,"Hybrid ARX, local order",method_specific,0.8,5,152,0.736842105263158,0.531995772910297
-hybrid_ARX_local,"Hybrid ARX, local order",method_specific,0.8,6,152,0.782894736842105,0.531735402453777
-hybrid_ARX_local,"Hybrid ARX, local order",method_specific,0.8,7,152,0.769736842105263,0.529206736218448
-hybrid_ARX_local,"Hybrid ARX, local order",method_specific,0.8,8,152,0.809210526315789,0.677532310553122
-hybrid_ARX_local,"Hybrid ARX, local order",method_specific,0.8,9,152,0.815789473684211,0.701815557580511
-hybrid_ARX_local,"Hybrid ARX, local order",method_specific,0.8,10,152,0.835526315789474,0.691540943381467
-hybrid_ARX_local,"Hybrid ARX, local order",method_specific,0.8,11,152,0.828947368421053,0.683743272667721
-hybrid_ARX_local,"Hybrid ARX, local order",method_specific,0.8,12,152,0.789473684210526,0.680136244063133
-hybrid_ARX_local,"Hybrid ARX, local order",method_specific,0.8,13,152,0.848684210526316,0.700984121485466
-hybrid_ARX_local,"Hybrid ARX, local order",method_specific,0.8,14,152,0.822368421052632,0.689426227013566
-hybrid_ARX_local,"Hybrid ARX, local order",method_specific,0.5,1,152,0.513157894736842,0.257203909357955
-hybrid_ARX_local,"Hybrid ARX, local order",method_specific,0.5,2,152,0.552631578947368,0.266125556622508
-hybrid_ARX_local,"Hybrid ARX, local order",method_specific,0.5,3,152,0.526315789473684,0.262011135736472
-hybrid_ARX_local,"Hybrid ARX, local order",method_specific,0.5,4,152,0.526315789473684,0.265555385202647
-hybrid_ARX_local,"Hybrid ARX, local order",method_specific,0.5,5,152,0.513157894736842,0.265722792922198
-hybrid_ARX_local,"Hybrid ARX, local order",method_specific,0.5,6,152,0.506578947368421,0.262666027430243
-hybrid_ARX_local,"Hybrid ARX, local order",method_specific,0.5,7,152,0.532894736842105,0.262629668495358
-hybrid_ARX_local,"Hybrid ARX, local order",method_specific,0.5,8,152,0.552631578947368,0.35513017357594
-hybrid_ARX_local,"Hybrid ARX, local order",method_specific,0.5,9,152,0.539473684210526,0.358831678852516
-hybrid_ARX_local,"Hybrid ARX, local order",method_specific,0.5,10,152,0.552631578947368,0.358750889163371
-hybrid_ARX_local,"Hybrid ARX, local order",method_specific,0.5,11,152,0.513157894736842,0.349541627298548
-hybrid_ARX_local,"Hybrid ARX, local order",method_specific,0.5,12,152,0.565789473684211,0.34972644242538
-hybrid_ARX_local,"Hybrid ARX, local order",method_specific,0.5,13,152,0.585526315789474,0.357874945876227
-hybrid_ARX_local,"Hybrid ARX, local order",method_specific,0.5,14,152,0.519736842105263,0.343697257148047
-hybrid_AR_transferred,"Hybrid AR, transferred order",common_matched,0.95,1,152,0.940789473684211,1.27579627354961
-hybrid_AR_transferred,"Hybrid AR, transferred order",common_matched,0.95,2,152,0.953947368421053,1.54001064639592
-hybrid_AR_transferred,"Hybrid AR, transferred order",common_matched,0.95,3,152,0.953947368421053,1.52617336646173
-hybrid_AR_transferred,"Hybrid AR, transferred order",common_matched,0.95,4,152,0.940789473684211,1.5337219316072
-hybrid_AR_transferred,"Hybrid AR, transferred order",common_matched,0.95,5,152,0.940789473684211,1.53527572674817
-hybrid_AR_transferred,"Hybrid AR, transferred order",common_matched,0.95,6,152,0.940789473684211,1.5217057936332
-hybrid_AR_transferred,"Hybrid AR, transferred order",common_matched,0.95,7,152,0.953947368421053,1.59808297524546
-hybrid_AR_transferred,"Hybrid AR, transferred order",common_matched,0.95,8,152,0.921052631578947,1.80999538545459
-hybrid_AR_transferred,"Hybrid AR, transferred order",common_matched,0.95,9,152,0.940789473684211,1.88921955882645
-hybrid_AR_transferred,"Hybrid AR, transferred order",common_matched,0.95,10,152,0.940789473684211,1.93238089792598
-hybrid_AR_transferred,"Hybrid AR, transferred order",common_matched,0.95,11,152,0.953947368421053,1.89472411074788
-hybrid_AR_transferred,"Hybrid AR, transferred order",common_matched,0.95,12,152,0.934210526315789,1.88694665404644
-hybrid_AR_transferred,"Hybrid AR, transferred order",common_matched,0.95,13,152,0.940789473684211,1.90120500614864
-hybrid_AR_transferred,"Hybrid AR, transferred order",common_matched,0.95,14,152,0.940789473684211,1.95731261432063
-hybrid_AR_transferred,"Hybrid AR, transferred order",common_matched,0.9,1,152,0.875,1.03669246140649
-hybrid_AR_transferred,"Hybrid AR, transferred order",common_matched,0.9,2,152,0.914473684210526,1.25655039929988
-hybrid_AR_transferred,"Hybrid AR, transferred order",common_matched,0.9,3,152,0.927631578947368,1.24918857141445
-hybrid_AR_transferred,"Hybrid AR, transferred order",common_matched,0.9,4,152,0.934210526315789,1.25599952148681
-hybrid_AR_transferred,"Hybrid AR, transferred order",common_matched,0.9,5,152,0.914473684210526,1.25665797612982
-hybrid_AR_transferred,"Hybrid AR, transferred order",common_matched,0.9,6,152,0.921052631578947,1.27653503654974
-hybrid_AR_transferred,"Hybrid AR, transferred order",common_matched,0.9,7,152,0.927631578947368,1.3019298882883
-hybrid_AR_transferred,"Hybrid AR, transferred order",common_matched,0.9,8,152,0.907894736842105,1.4842082109132
-hybrid_AR_transferred,"Hybrid AR, transferred order",common_matched,0.9,9,152,0.914473684210526,1.57210672820705
-hybrid_AR_transferred,"Hybrid AR, transferred order",common_matched,0.9,10,152,0.907894736842105,1.57862338359554
-hybrid_AR_transferred,"Hybrid AR, transferred order",common_matched,0.9,11,152,0.914473684210526,1.56278591847198
-hybrid_AR_transferred,"Hybrid AR, transferred order",common_matched,0.9,12,152,0.894736842105263,1.56727684962667
-hybrid_AR_transferred,"Hybrid AR, transferred order",common_matched,0.9,13,152,0.927631578947368,1.55625860671158
-hybrid_AR_transferred,"Hybrid AR, transferred order",common_matched,0.9,14,152,0.914473684210526,1.59816572525202
-hybrid_AR_transferred,"Hybrid AR, transferred order",common_matched,0.8,1,152,0.763157894736842,0.762503271802234
-hybrid_AR_transferred,"Hybrid AR, transferred order",common_matched,0.8,2,152,0.815789473684211,0.951984247144611
-hybrid_AR_transferred,"Hybrid AR, transferred order",common_matched,0.8,3,152,0.848684210526316,0.944446990971514
-hybrid_AR_transferred,"Hybrid AR, transferred order",common_matched,0.8,4,152,0.842105263157895,0.965601690981934
-hybrid_AR_transferred,"Hybrid AR, transferred order",common_matched,0.8,5,152,0.828947368421053,0.954119773063547
-hybrid_AR_transferred,"Hybrid AR, transferred order",common_matched,0.8,6,152,0.855263157894737,0.964807791366221
-hybrid_AR_transferred,"Hybrid AR, transferred order",common_matched,0.8,7,152,0.907894736842105,0.990864907784173
-hybrid_AR_transferred,"Hybrid AR, transferred order",common_matched,0.8,8,152,0.842105263157895,1.12315653178297
-hybrid_AR_transferred,"Hybrid AR, transferred order",common_matched,0.8,9,152,0.815789473684211,1.20329005961004
-hybrid_AR_transferred,"Hybrid AR, transferred order",common_matched,0.8,10,152,0.828947368421053,1.2096358629335
-hybrid_AR_transferred,"Hybrid AR, transferred order",common_matched,0.8,11,152,0.802631578947368,1.19168299457425
-hybrid_AR_transferred,"Hybrid AR, transferred order",common_matched,0.8,12,152,0.855263157894737,1.17931158798589
-hybrid_AR_transferred,"Hybrid AR, transferred order",common_matched,0.8,13,152,0.855263157894737,1.18508092273593
-hybrid_AR_transferred,"Hybrid AR, transferred order",common_matched,0.8,14,152,0.835526315789474,1.21078234054079
-hybrid_AR_transferred,"Hybrid AR, transferred order",common_matched,0.5,1,152,0.486842105263158,0.369188322400431
-hybrid_AR_transferred,"Hybrid AR, transferred order",common_matched,0.5,2,152,0.526315789473684,0.490044694051284
-hybrid_AR_transferred,"Hybrid AR, transferred order",common_matched,0.5,3,152,0.5,0.492891727481495
-hybrid_AR_transferred,"Hybrid AR, transferred order",common_matched,0.5,4,152,0.526315789473684,0.489517241100227
-hybrid_AR_transferred,"Hybrid AR, transferred order",common_matched,0.5,5,152,0.506578947368421,0.488539253407209
-hybrid_AR_transferred,"Hybrid AR, transferred order",common_matched,0.5,6,152,0.552631578947368,0.485952227577934
-hybrid_AR_transferred,"Hybrid AR, transferred order",common_matched,0.5,7,152,0.625,0.511380762563449
-hybrid_AR_transferred,"Hybrid AR, transferred order",common_matched,0.5,8,152,0.578947368421053,0.584933183683109
-hybrid_AR_transferred,"Hybrid AR, transferred order",common_matched,0.5,9,152,0.513157894736842,0.622252346090231
-hybrid_AR_transferred,"Hybrid AR, transferred order",common_matched,0.5,10,152,0.546052631578947,0.622295074665476
-hybrid_AR_transferred,"Hybrid AR, transferred order",common_matched,0.5,11,152,0.519736842105263,0.610654991856855
-hybrid_AR_transferred,"Hybrid AR, transferred order",common_matched,0.5,12,152,0.572368421052632,0.610746497864939
-hybrid_AR_transferred,"Hybrid AR, transferred order",common_matched,0.5,13,152,0.585526315789474,0.603317703823682
-hybrid_AR_transferred,"Hybrid AR, transferred order",common_matched,0.5,14,152,0.598684210526316,0.603539033819253
-hybrid_AR_local,"Hybrid AR, local order",common_matched,0.95,1,152,0.907894736842105,0.943057140494682
-hybrid_AR_local,"Hybrid AR, local order",common_matched,0.95,2,152,0.921052631578947,0.981870036402303
-hybrid_AR_local,"Hybrid AR, local order",common_matched,0.95,3,152,0.927631578947368,0.915780864785951
-hybrid_AR_local,"Hybrid AR, local order",common_matched,0.95,4,152,0.888157894736842,0.937931909605599
-hybrid_AR_local,"Hybrid AR, local order",common_matched,0.95,5,152,0.894736842105263,0.943974078972038
-hybrid_AR_local,"Hybrid AR, local order",common_matched,0.95,6,152,0.881578947368421,0.940909738666014
-hybrid_AR_local,"Hybrid AR, local order",common_matched,0.95,7,152,0.881578947368421,0.953077017066963
-hybrid_AR_local,"Hybrid AR, local order",common_matched,0.95,8,152,0.907894736842105,1.18014444668243
-hybrid_AR_local,"Hybrid AR, local order",common_matched,0.95,9,152,0.947368421052632,1.26910149582372
-hybrid_AR_local,"Hybrid AR, local order",common_matched,0.95,10,152,0.921052631578947,1.23849531945643
-hybrid_AR_local,"Hybrid AR, local order",common_matched,0.95,11,152,0.921052631578947,1.20218929469596
-hybrid_AR_local,"Hybrid AR, local order",common_matched,0.95,12,152,0.921052631578947,1.23673921837136
-hybrid_AR_local,"Hybrid AR, local order",common_matched,0.95,13,152,0.907894736842105,1.22937646548739
-hybrid_AR_local,"Hybrid AR, local order",common_matched,0.95,14,152,0.907894736842105,1.22068953050436
-hybrid_AR_local,"Hybrid AR, local order",common_matched,0.9,1,152,0.894736842105263,0.738047694238509
-hybrid_AR_local,"Hybrid AR, local order",common_matched,0.9,2,152,0.881578947368421,0.772445115344595
-hybrid_AR_local,"Hybrid AR, local order",common_matched,0.9,3,152,0.875,0.737137880231942
-hybrid_AR_local,"Hybrid AR, local order",common_matched,0.9,4,152,0.848684210526316,0.741851116240236
-hybrid_AR_local,"Hybrid AR, local order",common_matched,0.9,5,152,0.861842105263158,0.74905913758449
-hybrid_AR_local,"Hybrid AR, local order",common_matched,0.9,6,152,0.848684210526316,0.747436201481378
-hybrid_AR_local,"Hybrid AR, local order",common_matched,0.9,7,152,0.835526315789474,0.74660833148111
-hybrid_AR_local,"Hybrid AR, local order",common_matched,0.9,8,152,0.881578947368421,0.958751340913403
-hybrid_AR_local,"Hybrid AR, local order",common_matched,0.9,9,152,0.888157894736842,1.02094673366069
-hybrid_AR_local,"Hybrid AR, local order",common_matched,0.9,10,152,0.901315789473684,0.992593684136752
-hybrid_AR_local,"Hybrid AR, local order",common_matched,0.9,11,152,0.914473684210526,0.976918775319318
-hybrid_AR_local,"Hybrid AR, local order",common_matched,0.9,12,152,0.875,0.988963136646982
-hybrid_AR_local,"Hybrid AR, local order",common_matched,0.9,13,152,0.881578947368421,0.994800614032498
-hybrid_AR_local,"Hybrid AR, local order",common_matched,0.9,14,152,0.888157894736842,0.975553740087536
-hybrid_AR_local,"Hybrid AR, local order",common_matched,0.8,1,152,0.796052631578947,0.536365299167549
-hybrid_AR_local,"Hybrid AR, local order",common_matched,0.8,2,152,0.828947368421053,0.567985506511283
-hybrid_AR_local,"Hybrid AR, local order",common_matched,0.8,3,152,0.796052631578947,0.547961292719691
-hybrid_AR_local,"Hybrid AR, local order",common_matched,0.8,4,152,0.802631578947368,0.553160514621676
-hybrid_AR_local,"Hybrid AR, local order",common_matched,0.8,5,152,0.756578947368421,0.554684631367888
-hybrid_AR_local,"Hybrid AR, local order",common_matched,0.8,6,152,0.776315789473684,0.549234175986775
-hybrid_AR_local,"Hybrid AR, local order",common_matched,0.8,7,152,0.789473684210526,0.549355812874268
-hybrid_AR_local,"Hybrid AR, local order",common_matched,0.8,8,152,0.782894736842105,0.729777188625331
-hybrid_AR_local,"Hybrid AR, local order",common_matched,0.8,9,152,0.815789473684211,0.76070415340388
-hybrid_AR_local,"Hybrid AR, local order",common_matched,0.8,10,152,0.815789473684211,0.749769072708138
-hybrid_AR_local,"Hybrid AR, local order",common_matched,0.8,11,152,0.835526315789474,0.741271115172875
-hybrid_AR_local,"Hybrid AR, local order",common_matched,0.8,12,152,0.802631578947368,0.73469650049312
-hybrid_AR_local,"Hybrid AR, local order",common_matched,0.8,13,152,0.828947368421053,0.750723977299987
-hybrid_AR_local,"Hybrid AR, local order",common_matched,0.8,14,152,0.815789473684211,0.741188784523132
-hybrid_AR_local,"Hybrid AR, local order",common_matched,0.5,1,152,0.552631578947368,0.265967341703876
-hybrid_AR_local,"Hybrid AR, local order",common_matched,0.5,2,152,0.585526315789474,0.279506808353761
-hybrid_AR_local,"Hybrid AR, local order",common_matched,0.5,3,152,0.552631578947368,0.273858781540764
-hybrid_AR_local,"Hybrid AR, local order",common_matched,0.5,4,152,0.539473684210526,0.276859372986151
-hybrid_AR_local,"Hybrid AR, local order",common_matched,0.5,5,152,0.565789473684211,0.277203504094207
-hybrid_AR_local,"Hybrid AR, local order",common_matched,0.5,6,152,0.546052631578947,0.273365656316346
-hybrid_AR_local,"Hybrid AR, local order",common_matched,0.5,7,152,0.526315789473684,0.273540209170717
-hybrid_AR_local,"Hybrid AR, local order",common_matched,0.5,8,152,0.552631578947368,0.378932423823843
-hybrid_AR_local,"Hybrid AR, local order",common_matched,0.5,9,152,0.559210526315789,0.387808323030163
-hybrid_AR_local,"Hybrid AR, local order",common_matched,0.5,10,152,0.546052631578947,0.388965571063746
-hybrid_AR_local,"Hybrid AR, local order",common_matched,0.5,11,152,0.559210526315789,0.382761911941156
-hybrid_AR_local,"Hybrid AR, local order",common_matched,0.5,12,152,0.552631578947368,0.375367459549759
-hybrid_AR_local,"Hybrid AR, local order",common_matched,0.5,13,152,0.559210526315789,0.381288644129598
-hybrid_AR_local,"Hybrid AR, local order",common_matched,0.5,14,152,0.559210526315789,0.37080061398463
-hybrid_ARX_transferred,"Hybrid ARX, transferred order",common_matched,0.95,1,152,0.907894736842105,1.41979713392298
-hybrid_ARX_transferred,"Hybrid ARX, transferred order",common_matched,0.95,2,152,0.934210526315789,1.83021934380966
-hybrid_ARX_transferred,"Hybrid ARX, transferred order",common_matched,0.95,3,152,0.934210526315789,1.80035111304817
-hybrid_ARX_transferred,"Hybrid ARX, transferred order",common_matched,0.95,4,152,0.960526315789474,1.86222960316806
-hybrid_ARX_transferred,"Hybrid ARX, transferred order",common_matched,0.95,5,152,0.960526315789474,1.91046342791277
-hybrid_ARX_transferred,"Hybrid ARX, transferred order",common_matched,0.95,6,152,0.934210526315789,1.875172744391
-hybrid_ARX_transferred,"Hybrid ARX, transferred order",common_matched,0.95,7,152,0.947368421052632,1.87405153569216
-hybrid_ARX_transferred,"Hybrid ARX, transferred order",common_matched,0.95,8,152,0.940789473684211,1.92330858251081
-hybrid_ARX_transferred,"Hybrid ARX, transferred order",common_matched,0.95,9,152,0.934210526315789,1.95233110988587
-hybrid_ARX_transferred,"Hybrid ARX, transferred order",common_matched,0.95,10,152,0.940789473684211,1.94184986556498
-hybrid_ARX_transferred,"Hybrid ARX, transferred order",common_matched,0.95,11,152,0.940789473684211,1.89001856809768
-hybrid_ARX_transferred,"Hybrid ARX, transferred order",common_matched,0.95,12,152,0.947368421052632,1.92839246413213
-hybrid_ARX_transferred,"Hybrid ARX, transferred order",common_matched,0.95,13,152,0.934210526315789,1.90756163002248
-hybrid_ARX_transferred,"Hybrid ARX, transferred order",common_matched,0.95,14,152,0.921052631578947,1.88385410955421
-hybrid_ARX_transferred,"Hybrid ARX, transferred order",common_matched,0.9,1,152,0.861842105263158,1.19659163206773
-hybrid_ARX_transferred,"Hybrid ARX, transferred order",common_matched,0.9,2,152,0.875,1.53056157898552
-hybrid_ARX_transferred,"Hybrid ARX, transferred order",common_matched,0.9,3,152,0.881578947368421,1.50744374687294
-hybrid_ARX_transferred,"Hybrid ARX, transferred order",common_matched,0.9,4,152,0.914473684210526,1.54147671403563
-hybrid_ARX_transferred,"Hybrid ARX, transferred order",common_matched,0.9,5,152,0.907894736842105,1.57044070318327
-hybrid_ARX_transferred,"Hybrid ARX, transferred order",common_matched,0.9,6,152,0.894736842105263,1.56693482644953
-hybrid_ARX_transferred,"Hybrid ARX, transferred order",common_matched,0.9,7,152,0.901315789473684,1.54571100110938
-hybrid_ARX_transferred,"Hybrid ARX, transferred order",common_matched,0.9,8,152,0.901315789473684,1.58647640411472
-hybrid_ARX_transferred,"Hybrid ARX, transferred order",common_matched,0.9,9,152,0.907894736842105,1.6034030410549
-hybrid_ARX_transferred,"Hybrid ARX, transferred order",common_matched,0.9,10,152,0.888157894736842,1.58804352720147
-hybrid_ARX_transferred,"Hybrid ARX, transferred order",common_matched,0.9,11,152,0.894736842105263,1.56518073819843
-hybrid_ARX_transferred,"Hybrid ARX, transferred order",common_matched,0.9,12,152,0.901315789473684,1.58770731903439
-hybrid_ARX_transferred,"Hybrid ARX, transferred order",common_matched,0.9,13,152,0.868421052631579,1.5648244372766
-hybrid_ARX_transferred,"Hybrid ARX, transferred order",common_matched,0.9,14,152,0.875,1.5556563696101
-hybrid_ARX_transferred,"Hybrid ARX, transferred order",common_matched,0.8,1,152,0.763157894736842,0.949999810329444
-hybrid_ARX_transferred,"Hybrid ARX, transferred order",common_matched,0.8,2,152,0.782894736842105,1.18599484409924
-hybrid_ARX_transferred,"Hybrid ARX, transferred order",common_matched,0.8,3,152,0.776315789473684,1.18686451329534
-hybrid_ARX_transferred,"Hybrid ARX, transferred order",common_matched,0.8,4,152,0.789473684210526,1.19581153047631
-hybrid_ARX_transferred,"Hybrid ARX, transferred order",common_matched,0.8,5,152,0.796052631578947,1.19901963969896
-hybrid_ARX_transferred,"Hybrid ARX, transferred order",common_matched,0.8,6,152,0.809210526315789,1.19328425579357
-hybrid_ARX_transferred,"Hybrid ARX, transferred order",common_matched,0.8,7,152,0.802631578947368,1.18851667608623
-hybrid_ARX_transferred,"Hybrid ARX, transferred order",common_matched,0.8,8,152,0.796052631578947,1.21786628858771
-hybrid_ARX_transferred,"Hybrid ARX, transferred order",common_matched,0.8,9,152,0.763157894736842,1.20521532575913
-hybrid_ARX_transferred,"Hybrid ARX, transferred order",common_matched,0.8,10,152,0.756578947368421,1.20204645749133
-hybrid_ARX_transferred,"Hybrid ARX, transferred order",common_matched,0.8,11,152,0.789473684210526,1.21289539742208
-hybrid_ARX_transferred,"Hybrid ARX, transferred order",common_matched,0.8,12,152,0.822368421052632,1.21985701169359
-hybrid_ARX_transferred,"Hybrid ARX, transferred order",common_matched,0.8,13,152,0.769736842105263,1.19772640929867
-hybrid_ARX_transferred,"Hybrid ARX, transferred order",common_matched,0.8,14,152,0.769736842105263,1.19535885991186
-hybrid_ARX_transferred,"Hybrid ARX, transferred order",common_matched,0.5,1,152,0.532894736842105,0.472202911797819
-hybrid_ARX_transferred,"Hybrid ARX, transferred order",common_matched,0.5,2,152,0.532894736842105,0.613373550135922
-hybrid_ARX_transferred,"Hybrid ARX, transferred order",common_matched,0.5,3,152,0.559210526315789,0.621184417457439
-hybrid_ARX_transferred,"Hybrid ARX, transferred order",common_matched,0.5,4,152,0.552631578947368,0.632933585833755
-hybrid_ARX_transferred,"Hybrid ARX, transferred order",common_matched,0.5,5,152,0.506578947368421,0.628138837143609
-hybrid_ARX_transferred,"Hybrid ARX, transferred order",common_matched,0.5,6,152,0.513157894736842,0.622404768386077
-hybrid_ARX_transferred,"Hybrid ARX, transferred order",common_matched,0.5,7,152,0.5,0.620445732217661
-hybrid_ARX_transferred,"Hybrid ARX, transferred order",common_matched,0.5,8,152,0.539473684210526,0.625237537844448
-hybrid_ARX_transferred,"Hybrid ARX, transferred order",common_matched,0.5,9,152,0.453947368421053,0.625350573424218
-hybrid_ARX_transferred,"Hybrid ARX, transferred order",common_matched,0.5,10,152,0.460526315789474,0.62734443159719
-hybrid_ARX_transferred,"Hybrid ARX, transferred order",common_matched,0.5,11,152,0.467105263157895,0.640849766680712
-hybrid_ARX_transferred,"Hybrid ARX, transferred order",common_matched,0.5,12,152,0.493421052631579,0.637172412387612
-hybrid_ARX_transferred,"Hybrid ARX, transferred order",common_matched,0.5,13,152,0.447368421052632,0.618558004319569
-hybrid_ARX_transferred,"Hybrid ARX, transferred order",common_matched,0.5,14,152,0.467105263157895,0.628017435841414
-hybrid_ARX_local,"Hybrid ARX, local order",common_matched,0.95,1,152,0.901315789473684,0.912930789516888
-hybrid_ARX_local,"Hybrid ARX, local order",common_matched,0.95,2,152,0.921052631578947,0.941562198819674
-hybrid_ARX_local,"Hybrid ARX, local order",common_matched,0.95,3,152,0.914473684210526,0.877535386773403
-hybrid_ARX_local,"Hybrid ARX, local order",common_matched,0.95,4,152,0.875,0.89460087651957
-hybrid_ARX_local,"Hybrid ARX, local order",common_matched,0.95,5,152,0.888157894736842,0.906687740345345
-hybrid_ARX_local,"Hybrid ARX, local order",common_matched,0.95,6,152,0.875,0.907392477514256
-hybrid_ARX_local,"Hybrid ARX, local order",common_matched,0.95,7,152,0.888157894736842,0.916136340967845
-hybrid_ARX_local,"Hybrid ARX, local order",common_matched,0.95,8,152,0.921052631578947,1.10202444515217
-hybrid_ARX_local,"Hybrid ARX, local order",common_matched,0.95,9,152,0.940789473684211,1.16828718226559
-hybrid_ARX_local,"Hybrid ARX, local order",common_matched,0.95,10,152,0.914473684210526,1.14283747261837
-hybrid_ARX_local,"Hybrid ARX, local order",common_matched,0.95,11,152,0.907894736842105,1.11207971415904
-hybrid_ARX_local,"Hybrid ARX, local order",common_matched,0.95,12,152,0.914473684210526,1.14600390599376
-hybrid_ARX_local,"Hybrid ARX, local order",common_matched,0.95,13,152,0.901315789473684,1.14187827652958
-hybrid_ARX_local,"Hybrid ARX, local order",common_matched,0.95,14,152,0.901315789473684,1.13384925785539
-hybrid_ARX_local,"Hybrid ARX, local order",common_matched,0.9,1,152,0.875,0.710220841107646
-hybrid_ARX_local,"Hybrid ARX, local order",common_matched,0.9,2,152,0.894736842105263,0.738159181139901
-hybrid_ARX_local,"Hybrid ARX, local order",common_matched,0.9,3,152,0.855263157894737,0.703308470928292
-hybrid_ARX_local,"Hybrid ARX, local order",common_matched,0.9,4,152,0.842105263157895,0.709680269093672
-hybrid_ARX_local,"Hybrid ARX, local order",common_matched,0.9,5,152,0.868421052631579,0.719073888373348
-hybrid_ARX_local,"Hybrid ARX, local order",common_matched,0.9,6,152,0.848684210526316,0.719894752632925
-hybrid_ARX_local,"Hybrid ARX, local order",common_matched,0.9,7,152,0.828947368421053,0.715367839803158
-hybrid_ARX_local,"Hybrid ARX, local order",common_matched,0.9,8,152,0.868421052631579,0.897671584617719
-hybrid_ARX_local,"Hybrid ARX, local order",common_matched,0.9,9,152,0.914473684210526,0.938877370546012
-hybrid_ARX_local,"Hybrid ARX, local order",common_matched,0.9,10,152,0.901315789473684,0.913426091897653
-hybrid_ARX_local,"Hybrid ARX, local order",common_matched,0.9,11,152,0.894736842105263,0.899657917952421
-hybrid_ARX_local,"Hybrid ARX, local order",common_matched,0.9,12,152,0.875,0.916609526079848
-hybrid_ARX_local,"Hybrid ARX, local order",common_matched,0.9,13,152,0.881578947368421,0.927354017036495
-hybrid_ARX_local,"Hybrid ARX, local order",common_matched,0.9,14,152,0.861842105263158,0.904717678323269
-hybrid_ARX_local,"Hybrid ARX, local order",common_matched,0.8,1,152,0.796052631578947,0.519266797064511
-hybrid_ARX_local,"Hybrid ARX, local order",common_matched,0.8,2,152,0.796052631578947,0.545025613693573
-hybrid_ARX_local,"Hybrid ARX, local order",common_matched,0.8,3,152,0.802631578947368,0.526023861181292
-hybrid_ARX_local,"Hybrid ARX, local order",common_matched,0.8,4,152,0.789473684210526,0.529077829815241
-hybrid_ARX_local,"Hybrid ARX, local order",common_matched,0.8,5,152,0.736842105263158,0.531995772910297
-hybrid_ARX_local,"Hybrid ARX, local order",common_matched,0.8,6,152,0.782894736842105,0.531735402453777
-hybrid_ARX_local,"Hybrid ARX, local order",common_matched,0.8,7,152,0.769736842105263,0.529206736218448
-hybrid_ARX_local,"Hybrid ARX, local order",common_matched,0.8,8,152,0.809210526315789,0.677532310553122
-hybrid_ARX_local,"Hybrid ARX, local order",common_matched,0.8,9,152,0.815789473684211,0.701815557580511
-hybrid_ARX_local,"Hybrid ARX, local order",common_matched,0.8,10,152,0.835526315789474,0.691540943381467
-hybrid_ARX_local,"Hybrid ARX, local order",common_matched,0.8,11,152,0.828947368421053,0.683743272667721
-hybrid_ARX_local,"Hybrid ARX, local order",common_matched,0.8,12,152,0.789473684210526,0.680136244063133
-hybrid_ARX_local,"Hybrid ARX, local order",common_matched,0.8,13,152,0.848684210526316,0.700984121485466
-hybrid_ARX_local,"Hybrid ARX, local order",common_matched,0.8,14,152,0.822368421052632,0.689426227013566
-hybrid_ARX_local,"Hybrid ARX, local order",common_matched,0.5,1,152,0.513157894736842,0.257203909357955
-hybrid_ARX_local,"Hybrid ARX, local order",common_matched,0.5,2,152,0.552631578947368,0.266125556622508
-hybrid_ARX_local,"Hybrid ARX, local order",common_matched,0.5,3,152,0.526315789473684,0.262011135736472
-hybrid_ARX_local,"Hybrid ARX, local order",common_matched,0.5,4,152,0.526315789473684,0.265555385202647
-hybrid_ARX_local,"Hybrid ARX, local order",common_matched,0.5,5,152,0.513157894736842,0.265722792922198
-hybrid_ARX_local,"Hybrid ARX, local order",common_matched,0.5,6,152,0.506578947368421,0.262666027430243
-hybrid_ARX_local,"Hybrid ARX, local order",common_matched,0.5,7,152,0.532894736842105,0.262629668495358
-hybrid_ARX_local,"Hybrid ARX, local order",common_matched,0.5,8,152,0.552631578947368,0.35513017357594
-hybrid_ARX_local,"Hybrid ARX, local order",common_matched,0.5,9,152,0.539473684210526,0.358831678852516
-hybrid_ARX_local,"Hybrid ARX, local order",common_matched,0.5,10,152,0.552631578947368,0.358750889163371
-hybrid_ARX_local,"Hybrid ARX, local order",common_matched,0.5,11,152,0.513157894736842,0.349541627298548
-hybrid_ARX_local,"Hybrid ARX, local order",common_matched,0.5,12,152,0.565789473684211,0.34972644242538
-hybrid_ARX_local,"Hybrid ARX, local order",common_matched,0.5,13,152,0.585526315789474,0.357874945876227
-hybrid_ARX_local,"Hybrid ARX, local order",common_matched,0.5,14,152,0.519736842105263,0.343697257148047
+Assessment,Method,MethodName,Population,NominalCoverage,Lead,NumOrigins,EmpiricalCoverage,MeanIntervalWidth
+full_period,hybrid_AR_transferred,"Hybrid AR, transferred order",method_specific,0.95,1,54,0.851851851851852,0.849184880285998
+full_period,hybrid_AR_transferred,"Hybrid AR, transferred order",method_specific,0.95,2,54,0.981481481481482,1.72775700136472
+full_period,hybrid_AR_transferred,"Hybrid AR, transferred order",method_specific,0.95,3,54,0.962962962962963,1.9281754428005
+full_period,hybrid_AR_transferred,"Hybrid AR, transferred order",method_specific,0.95,4,54,0.925925925925926,1.82106608661227
+full_period,hybrid_AR_transferred,"Hybrid AR, transferred order",method_specific,0.95,5,54,0.962962962962963,1.83857721768268
+full_period,hybrid_AR_transferred,"Hybrid AR, transferred order",method_specific,0.95,6,54,0.962962962962963,1.08033780849561
+full_period,hybrid_AR_transferred,"Hybrid AR, transferred order",method_specific,0.95,7,54,0.907407407407407,0.926898163317384
+full_period,hybrid_AR_transferred,"Hybrid AR, transferred order",method_specific,0.95,8,54,0.962962962962963,1.46229070615731
+full_period,hybrid_AR_transferred,"Hybrid AR, transferred order",method_specific,0.95,9,54,0.981481481481482,2.02565222883884
+full_period,hybrid_AR_transferred,"Hybrid AR, transferred order",method_specific,0.95,10,54,0.962962962962963,2.09374828851879
+full_period,hybrid_AR_transferred,"Hybrid AR, transferred order",method_specific,0.95,11,54,0.925925925925926,2.33030283807634
+full_period,hybrid_AR_transferred,"Hybrid AR, transferred order",method_specific,0.95,12,54,0.962962962962963,1.96172916726655
+full_period,hybrid_AR_transferred,"Hybrid AR, transferred order",method_specific,0.95,13,54,0.981481481481482,1.38897922301365
+full_period,hybrid_AR_transferred,"Hybrid AR, transferred order",method_specific,0.95,14,54,0.740740740740741,1.43379573309243
+full_period,hybrid_AR_transferred,"Hybrid AR, transferred order",method_specific,0.9,1,54,0.814814814814815,0.688850202551883
+full_period,hybrid_AR_transferred,"Hybrid AR, transferred order",method_specific,0.9,2,54,0.944444444444444,1.42492630462647
+full_period,hybrid_AR_transferred,"Hybrid AR, transferred order",method_specific,0.9,3,54,0.907407407407407,1.57416872225814
+full_period,hybrid_AR_transferred,"Hybrid AR, transferred order",method_specific,0.9,4,54,0.925925925925926,1.50153137677751
+full_period,hybrid_AR_transferred,"Hybrid AR, transferred order",method_specific,0.9,5,54,0.944444444444444,1.48671940555226
+full_period,hybrid_AR_transferred,"Hybrid AR, transferred order",method_specific,0.9,6,54,0.962962962962963,0.879469559861202
+full_period,hybrid_AR_transferred,"Hybrid AR, transferred order",method_specific,0.9,7,54,0.777777777777778,0.772059939791644
+full_period,hybrid_AR_transferred,"Hybrid AR, transferred order",method_specific,0.9,8,54,0.925925925925926,1.21713852807378
+full_period,hybrid_AR_transferred,"Hybrid AR, transferred order",method_specific,0.9,9,54,0.925925925925926,1.63611411889181
+full_period,hybrid_AR_transferred,"Hybrid AR, transferred order",method_specific,0.9,10,54,0.907407407407407,1.74572409621132
+full_period,hybrid_AR_transferred,"Hybrid AR, transferred order",method_specific,0.9,11,54,0.907407407407407,1.88439116138398
+full_period,hybrid_AR_transferred,"Hybrid AR, transferred order",method_specific,0.9,12,54,0.925925925925926,1.61330922971257
+full_period,hybrid_AR_transferred,"Hybrid AR, transferred order",method_specific,0.9,13,54,0.944444444444444,1.14685377368312
+full_period,hybrid_AR_transferred,"Hybrid AR, transferred order",method_specific,0.9,14,54,0.666666666666667,1.17441701606377
+full_period,hybrid_AR_transferred,"Hybrid AR, transferred order",method_specific,0.8,1,54,0.666666666666667,0.504843114830937
+full_period,hybrid_AR_transferred,"Hybrid AR, transferred order",method_specific,0.8,2,54,0.851851851851852,1.06889148572414
+full_period,hybrid_AR_transferred,"Hybrid AR, transferred order",method_specific,0.8,3,54,0.833333333333333,1.18533814881632
+full_period,hybrid_AR_transferred,"Hybrid AR, transferred order",method_specific,0.8,4,54,0.87037037037037,1.13089225789675
+full_period,hybrid_AR_transferred,"Hybrid AR, transferred order",method_specific,0.8,5,54,0.87037037037037,1.10845891605641
+full_period,hybrid_AR_transferred,"Hybrid AR, transferred order",method_specific,0.8,6,54,0.833333333333333,0.657494469957842
+full_period,hybrid_AR_transferred,"Hybrid AR, transferred order",method_specific,0.8,7,54,0.62962962962963,0.592358743960091
+full_period,hybrid_AR_transferred,"Hybrid AR, transferred order",method_specific,0.8,8,54,0.87037037037037,0.920400141371006
+full_period,hybrid_AR_transferred,"Hybrid AR, transferred order",method_specific,0.8,9,54,0.925925925925926,1.24689088674088
+full_period,hybrid_AR_transferred,"Hybrid AR, transferred order",method_specific,0.8,10,54,0.814814814814815,1.314379972807
+full_period,hybrid_AR_transferred,"Hybrid AR, transferred order",method_specific,0.8,11,54,0.87037037037037,1.46976315720887
+full_period,hybrid_AR_transferred,"Hybrid AR, transferred order",method_specific,0.8,12,54,0.888888888888889,1.20625097583838
+full_period,hybrid_AR_transferred,"Hybrid AR, transferred order",method_specific,0.8,13,54,0.87037037037037,0.873693014182348
+full_period,hybrid_AR_transferred,"Hybrid AR, transferred order",method_specific,0.8,14,54,0.407407407407407,0.888726328713083
+full_period,hybrid_AR_transferred,"Hybrid AR, transferred order",method_specific,0.5,1,54,0.407407407407407,0.252584958972094
+full_period,hybrid_AR_transferred,"Hybrid AR, transferred order",method_specific,0.5,2,54,0.555555555555556,0.555393011991859
+full_period,hybrid_AR_transferred,"Hybrid AR, transferred order",method_specific,0.5,3,54,0.703703703703704,0.595784639469273
+full_period,hybrid_AR_transferred,"Hybrid AR, transferred order",method_specific,0.5,4,54,0.722222222222222,0.564248370347278
+full_period,hybrid_AR_transferred,"Hybrid AR, transferred order",method_specific,0.5,5,54,0.648148148148148,0.578240014948632
+full_period,hybrid_AR_transferred,"Hybrid AR, transferred order",method_specific,0.5,6,54,0.481481481481481,0.334976850100394
+full_period,hybrid_AR_transferred,"Hybrid AR, transferred order",method_specific,0.5,7,54,0.240740740740741,0.306402002987362
+full_period,hybrid_AR_transferred,"Hybrid AR, transferred order",method_specific,0.5,8,54,0.555555555555556,0.461436415064057
+full_period,hybrid_AR_transferred,"Hybrid AR, transferred order",method_specific,0.5,9,54,0.425925925925926,0.653819682056525
+full_period,hybrid_AR_transferred,"Hybrid AR, transferred order",method_specific,0.5,10,54,0.481481481481481,0.694952073356056
+full_period,hybrid_AR_transferred,"Hybrid AR, transferred order",method_specific,0.5,11,54,0.703703703703704,0.771172952332271
+full_period,hybrid_AR_transferred,"Hybrid AR, transferred order",method_specific,0.5,12,54,0.62962962962963,0.62612093945036
+full_period,hybrid_AR_transferred,"Hybrid AR, transferred order",method_specific,0.5,13,54,0.611111111111111,0.445720335221709
+full_period,hybrid_AR_transferred,"Hybrid AR, transferred order",method_specific,0.5,14,54,0.0925925925925926,0.440824446961143
+full_period,hybrid_ARX_transferred,"Hybrid ARX, transferred order",method_specific,0.95,1,54,0.703703703703704,0.804504928903777
+full_period,hybrid_ARX_transferred,"Hybrid ARX, transferred order",method_specific,0.95,2,54,0.851851851851852,1.68696677578747
+full_period,hybrid_ARX_transferred,"Hybrid ARX, transferred order",method_specific,0.95,3,54,0.962962962962963,2.06956101093419
+full_period,hybrid_ARX_transferred,"Hybrid ARX, transferred order",method_specific,0.95,4,54,0.944444444444444,2.23510037183159
+full_period,hybrid_ARX_transferred,"Hybrid ARX, transferred order",method_specific,0.95,5,54,0.981481481481482,2.1357148113777
+full_period,hybrid_ARX_transferred,"Hybrid ARX, transferred order",method_specific,0.95,6,54,0.981481481481482,1.85380976009284
+full_period,hybrid_ARX_transferred,"Hybrid ARX, transferred order",method_specific,0.95,7,54,0.703703703703704,1.72843012696493
+full_period,hybrid_ARX_transferred,"Hybrid ARX, transferred order",method_specific,0.95,8,54,0.944444444444444,1.74930391038457
+full_period,hybrid_ARX_transferred,"Hybrid ARX, transferred order",method_specific,0.95,9,54,0.944444444444444,1.82481551211434
+full_period,hybrid_ARX_transferred,"Hybrid ARX, transferred order",method_specific,0.95,10,54,0.962962962962963,1.85857425648574
+full_period,hybrid_ARX_transferred,"Hybrid ARX, transferred order",method_specific,0.95,11,54,0.962962962962963,1.88669830146502
+full_period,hybrid_ARX_transferred,"Hybrid ARX, transferred order",method_specific,0.95,12,54,0.962962962962963,1.96547586883519
+full_period,hybrid_ARX_transferred,"Hybrid ARX, transferred order",method_specific,0.95,13,54,0.962962962962963,1.89827055025735
+full_period,hybrid_ARX_transferred,"Hybrid ARX, transferred order",method_specific,0.95,14,54,0.648148148148148,1.82355055031896
+full_period,hybrid_ARX_transferred,"Hybrid ARX, transferred order",method_specific,0.9,1,54,0.666666666666667,0.69835149680668
+full_period,hybrid_ARX_transferred,"Hybrid ARX, transferred order",method_specific,0.9,2,54,0.777777777777778,1.42766170102258
+full_period,hybrid_ARX_transferred,"Hybrid ARX, transferred order",method_specific,0.9,3,54,0.907407407407407,1.74427192827608
+full_period,hybrid_ARX_transferred,"Hybrid ARX, transferred order",method_specific,0.9,4,54,0.925925925925926,1.82337800472947
+full_period,hybrid_ARX_transferred,"Hybrid ARX, transferred order",method_specific,0.9,5,54,0.981481481481482,1.72879646954803
+full_period,hybrid_ARX_transferred,"Hybrid ARX, transferred order",method_specific,0.9,6,54,0.944444444444444,1.54403499021175
+full_period,hybrid_ARX_transferred,"Hybrid ARX, transferred order",method_specific,0.9,7,54,0.574074074074074,1.41602939158281
+full_period,hybrid_ARX_transferred,"Hybrid ARX, transferred order",method_specific,0.9,8,54,0.925925925925926,1.45783274459757
+full_period,hybrid_ARX_transferred,"Hybrid ARX, transferred order",method_specific,0.9,9,54,0.907407407407407,1.51798716490153
+full_period,hybrid_ARX_transferred,"Hybrid ARX, transferred order",method_specific,0.9,10,54,0.888888888888889,1.55816350838718
+full_period,hybrid_ARX_transferred,"Hybrid ARX, transferred order",method_specific,0.9,11,54,0.925925925925926,1.59978064617867
+full_period,hybrid_ARX_transferred,"Hybrid ARX, transferred order",method_specific,0.9,12,54,0.888888888888889,1.57109734621773
+full_period,hybrid_ARX_transferred,"Hybrid ARX, transferred order",method_specific,0.9,13,54,0.944444444444444,1.5840157793092
+full_period,hybrid_ARX_transferred,"Hybrid ARX, transferred order",method_specific,0.9,14,54,0.518518518518518,1.51243567436175
+full_period,hybrid_ARX_transferred,"Hybrid ARX, transferred order",method_specific,0.8,1,54,0.555555555555556,0.537290865668417
+full_period,hybrid_ARX_transferred,"Hybrid ARX, transferred order",method_specific,0.8,2,54,0.62962962962963,1.09060562153336
+full_period,hybrid_ARX_transferred,"Hybrid ARX, transferred order",method_specific,0.8,3,54,0.814814814814815,1.34342237496359
+full_period,hybrid_ARX_transferred,"Hybrid ARX, transferred order",method_specific,0.8,4,54,0.888888888888889,1.3953835566039
+full_period,hybrid_ARX_transferred,"Hybrid ARX, transferred order",method_specific,0.8,5,54,0.944444444444444,1.33998619232806
+full_period,hybrid_ARX_transferred,"Hybrid ARX, transferred order",method_specific,0.8,6,54,0.87037037037037,1.18725212901145
+full_period,hybrid_ARX_transferred,"Hybrid ARX, transferred order",method_specific,0.8,7,54,0.333333333333333,1.10074433446748
+full_period,hybrid_ARX_transferred,"Hybrid ARX, transferred order",method_specific,0.8,8,54,0.87037037037037,1.11966630800126
+full_period,hybrid_ARX_transferred,"Hybrid ARX, transferred order",method_specific,0.8,9,54,0.722222222222222,1.13831169772948
+full_period,hybrid_ARX_transferred,"Hybrid ARX, transferred order",method_specific,0.8,10,54,0.740740740740741,1.19772758622484
+full_period,hybrid_ARX_transferred,"Hybrid ARX, transferred order",method_specific,0.8,11,54,0.833333333333333,1.20116596016667
+full_period,hybrid_ARX_transferred,"Hybrid ARX, transferred order",method_specific,0.8,12,54,0.87037037037037,1.20522159690646
+full_period,hybrid_ARX_transferred,"Hybrid ARX, transferred order",method_specific,0.8,13,54,0.87037037037037,1.18973122483245
+full_period,hybrid_ARX_transferred,"Hybrid ARX, transferred order",method_specific,0.8,14,54,0.203703703703704,1.14239265126464
+full_period,hybrid_ARX_transferred,"Hybrid ARX, transferred order",method_specific,0.5,1,54,0.37037037037037,0.278048896922748
+full_period,hybrid_ARX_transferred,"Hybrid ARX, transferred order",method_specific,0.5,2,54,0.314814814814815,0.553745236866718
+full_period,hybrid_ARX_transferred,"Hybrid ARX, transferred order",method_specific,0.5,3,54,0.574074074074074,0.713319735073635
+full_period,hybrid_ARX_transferred,"Hybrid ARX, transferred order",method_specific,0.5,4,54,0.722222222222222,0.759766375932909
+full_period,hybrid_ARX_transferred,"Hybrid ARX, transferred order",method_specific,0.5,5,54,0.666666666666667,0.695282501574168
+full_period,hybrid_ARX_transferred,"Hybrid ARX, transferred order",method_specific,0.5,6,54,0.685185185185185,0.62346337111635
+full_period,hybrid_ARX_transferred,"Hybrid ARX, transferred order",method_specific,0.5,7,54,0.037037037037037,0.583811771853216
+full_period,hybrid_ARX_transferred,"Hybrid ARX, transferred order",method_specific,0.5,8,54,0.648148148148148,0.578655255835445
+full_period,hybrid_ARX_transferred,"Hybrid ARX, transferred order",method_specific,0.5,9,54,0.277777777777778,0.593324818448718
+full_period,hybrid_ARX_transferred,"Hybrid ARX, transferred order",method_specific,0.5,10,54,0.314814814814815,0.613818703672684
+full_period,hybrid_ARX_transferred,"Hybrid ARX, transferred order",method_specific,0.5,11,54,0.5,0.629592658848216
+full_period,hybrid_ARX_transferred,"Hybrid ARX, transferred order",method_specific,0.5,12,54,0.574074074074074,0.623107738902329
+full_period,hybrid_ARX_transferred,"Hybrid ARX, transferred order",method_specific,0.5,13,54,0.592592592592593,0.598593004899026
+full_period,hybrid_ARX_transferred,"Hybrid ARX, transferred order",method_specific,0.5,14,54,0.0740740740740741,0.6063243806509
+full_period,hybrid_AR_transferred,"Hybrid AR, transferred order",common_matched,0.95,1,54,0.851851851851852,0.849184880285998
+full_period,hybrid_AR_transferred,"Hybrid AR, transferred order",common_matched,0.95,2,54,0.981481481481482,1.72775700136472
+full_period,hybrid_AR_transferred,"Hybrid AR, transferred order",common_matched,0.95,3,54,0.962962962962963,1.9281754428005
+full_period,hybrid_AR_transferred,"Hybrid AR, transferred order",common_matched,0.95,4,54,0.925925925925926,1.82106608661227
+full_period,hybrid_AR_transferred,"Hybrid AR, transferred order",common_matched,0.95,5,54,0.962962962962963,1.83857721768268
+full_period,hybrid_AR_transferred,"Hybrid AR, transferred order",common_matched,0.95,6,54,0.962962962962963,1.08033780849561
+full_period,hybrid_AR_transferred,"Hybrid AR, transferred order",common_matched,0.95,7,54,0.907407407407407,0.926898163317384
+full_period,hybrid_AR_transferred,"Hybrid AR, transferred order",common_matched,0.95,8,54,0.962962962962963,1.46229070615731
+full_period,hybrid_AR_transferred,"Hybrid AR, transferred order",common_matched,0.95,9,54,0.981481481481482,2.02565222883884
+full_period,hybrid_AR_transferred,"Hybrid AR, transferred order",common_matched,0.95,10,54,0.962962962962963,2.09374828851879
+full_period,hybrid_AR_transferred,"Hybrid AR, transferred order",common_matched,0.95,11,54,0.925925925925926,2.33030283807634
+full_period,hybrid_AR_transferred,"Hybrid AR, transferred order",common_matched,0.95,12,54,0.962962962962963,1.96172916726655
+full_period,hybrid_AR_transferred,"Hybrid AR, transferred order",common_matched,0.95,13,54,0.981481481481482,1.38897922301365
+full_period,hybrid_AR_transferred,"Hybrid AR, transferred order",common_matched,0.95,14,54,0.740740740740741,1.43379573309243
+full_period,hybrid_AR_transferred,"Hybrid AR, transferred order",common_matched,0.9,1,54,0.814814814814815,0.688850202551883
+full_period,hybrid_AR_transferred,"Hybrid AR, transferred order",common_matched,0.9,2,54,0.944444444444444,1.42492630462647
+full_period,hybrid_AR_transferred,"Hybrid AR, transferred order",common_matched,0.9,3,54,0.907407407407407,1.57416872225814
+full_period,hybrid_AR_transferred,"Hybrid AR, transferred order",common_matched,0.9,4,54,0.925925925925926,1.50153137677751
+full_period,hybrid_AR_transferred,"Hybrid AR, transferred order",common_matched,0.9,5,54,0.944444444444444,1.48671940555226
+full_period,hybrid_AR_transferred,"Hybrid AR, transferred order",common_matched,0.9,6,54,0.962962962962963,0.879469559861202
+full_period,hybrid_AR_transferred,"Hybrid AR, transferred order",common_matched,0.9,7,54,0.777777777777778,0.772059939791644
+full_period,hybrid_AR_transferred,"Hybrid AR, transferred order",common_matched,0.9,8,54,0.925925925925926,1.21713852807378
+full_period,hybrid_AR_transferred,"Hybrid AR, transferred order",common_matched,0.9,9,54,0.925925925925926,1.63611411889181
+full_period,hybrid_AR_transferred,"Hybrid AR, transferred order",common_matched,0.9,10,54,0.907407407407407,1.74572409621132
+full_period,hybrid_AR_transferred,"Hybrid AR, transferred order",common_matched,0.9,11,54,0.907407407407407,1.88439116138398
+full_period,hybrid_AR_transferred,"Hybrid AR, transferred order",common_matched,0.9,12,54,0.925925925925926,1.61330922971257
+full_period,hybrid_AR_transferred,"Hybrid AR, transferred order",common_matched,0.9,13,54,0.944444444444444,1.14685377368312
+full_period,hybrid_AR_transferred,"Hybrid AR, transferred order",common_matched,0.9,14,54,0.666666666666667,1.17441701606377
+full_period,hybrid_AR_transferred,"Hybrid AR, transferred order",common_matched,0.8,1,54,0.666666666666667,0.504843114830937
+full_period,hybrid_AR_transferred,"Hybrid AR, transferred order",common_matched,0.8,2,54,0.851851851851852,1.06889148572414
+full_period,hybrid_AR_transferred,"Hybrid AR, transferred order",common_matched,0.8,3,54,0.833333333333333,1.18533814881632
+full_period,hybrid_AR_transferred,"Hybrid AR, transferred order",common_matched,0.8,4,54,0.87037037037037,1.13089225789675
+full_period,hybrid_AR_transferred,"Hybrid AR, transferred order",common_matched,0.8,5,54,0.87037037037037,1.10845891605641
+full_period,hybrid_AR_transferred,"Hybrid AR, transferred order",common_matched,0.8,6,54,0.833333333333333,0.657494469957842
+full_period,hybrid_AR_transferred,"Hybrid AR, transferred order",common_matched,0.8,7,54,0.62962962962963,0.592358743960091
+full_period,hybrid_AR_transferred,"Hybrid AR, transferred order",common_matched,0.8,8,54,0.87037037037037,0.920400141371006
+full_period,hybrid_AR_transferred,"Hybrid AR, transferred order",common_matched,0.8,9,54,0.925925925925926,1.24689088674088
+full_period,hybrid_AR_transferred,"Hybrid AR, transferred order",common_matched,0.8,10,54,0.814814814814815,1.314379972807
+full_period,hybrid_AR_transferred,"Hybrid AR, transferred order",common_matched,0.8,11,54,0.87037037037037,1.46976315720887
+full_period,hybrid_AR_transferred,"Hybrid AR, transferred order",common_matched,0.8,12,54,0.888888888888889,1.20625097583838
+full_period,hybrid_AR_transferred,"Hybrid AR, transferred order",common_matched,0.8,13,54,0.87037037037037,0.873693014182348
+full_period,hybrid_AR_transferred,"Hybrid AR, transferred order",common_matched,0.8,14,54,0.407407407407407,0.888726328713083
+full_period,hybrid_AR_transferred,"Hybrid AR, transferred order",common_matched,0.5,1,54,0.407407407407407,0.252584958972094
+full_period,hybrid_AR_transferred,"Hybrid AR, transferred order",common_matched,0.5,2,54,0.555555555555556,0.555393011991859
+full_period,hybrid_AR_transferred,"Hybrid AR, transferred order",common_matched,0.5,3,54,0.703703703703704,0.595784639469273
+full_period,hybrid_AR_transferred,"Hybrid AR, transferred order",common_matched,0.5,4,54,0.722222222222222,0.564248370347278
+full_period,hybrid_AR_transferred,"Hybrid AR, transferred order",common_matched,0.5,5,54,0.648148148148148,0.578240014948632
+full_period,hybrid_AR_transferred,"Hybrid AR, transferred order",common_matched,0.5,6,54,0.481481481481481,0.334976850100394
+full_period,hybrid_AR_transferred,"Hybrid AR, transferred order",common_matched,0.5,7,54,0.240740740740741,0.306402002987362
+full_period,hybrid_AR_transferred,"Hybrid AR, transferred order",common_matched,0.5,8,54,0.555555555555556,0.461436415064057
+full_period,hybrid_AR_transferred,"Hybrid AR, transferred order",common_matched,0.5,9,54,0.425925925925926,0.653819682056525
+full_period,hybrid_AR_transferred,"Hybrid AR, transferred order",common_matched,0.5,10,54,0.481481481481481,0.694952073356056
+full_period,hybrid_AR_transferred,"Hybrid AR, transferred order",common_matched,0.5,11,54,0.703703703703704,0.771172952332271
+full_period,hybrid_AR_transferred,"Hybrid AR, transferred order",common_matched,0.5,12,54,0.62962962962963,0.62612093945036
+full_period,hybrid_AR_transferred,"Hybrid AR, transferred order",common_matched,0.5,13,54,0.611111111111111,0.445720335221709
+full_period,hybrid_AR_transferred,"Hybrid AR, transferred order",common_matched,0.5,14,54,0.0925925925925926,0.440824446961143
+full_period,hybrid_ARX_transferred,"Hybrid ARX, transferred order",common_matched,0.95,1,54,0.703703703703704,0.804504928903777
+full_period,hybrid_ARX_transferred,"Hybrid ARX, transferred order",common_matched,0.95,2,54,0.851851851851852,1.68696677578747
+full_period,hybrid_ARX_transferred,"Hybrid ARX, transferred order",common_matched,0.95,3,54,0.962962962962963,2.06956101093419
+full_period,hybrid_ARX_transferred,"Hybrid ARX, transferred order",common_matched,0.95,4,54,0.944444444444444,2.23510037183159
+full_period,hybrid_ARX_transferred,"Hybrid ARX, transferred order",common_matched,0.95,5,54,0.981481481481482,2.1357148113777
+full_period,hybrid_ARX_transferred,"Hybrid ARX, transferred order",common_matched,0.95,6,54,0.981481481481482,1.85380976009284
+full_period,hybrid_ARX_transferred,"Hybrid ARX, transferred order",common_matched,0.95,7,54,0.703703703703704,1.72843012696493
+full_period,hybrid_ARX_transferred,"Hybrid ARX, transferred order",common_matched,0.95,8,54,0.944444444444444,1.74930391038457
+full_period,hybrid_ARX_transferred,"Hybrid ARX, transferred order",common_matched,0.95,9,54,0.944444444444444,1.82481551211434
+full_period,hybrid_ARX_transferred,"Hybrid ARX, transferred order",common_matched,0.95,10,54,0.962962962962963,1.85857425648574
+full_period,hybrid_ARX_transferred,"Hybrid ARX, transferred order",common_matched,0.95,11,54,0.962962962962963,1.88669830146502
+full_period,hybrid_ARX_transferred,"Hybrid ARX, transferred order",common_matched,0.95,12,54,0.962962962962963,1.96547586883519
+full_period,hybrid_ARX_transferred,"Hybrid ARX, transferred order",common_matched,0.95,13,54,0.962962962962963,1.89827055025735
+full_period,hybrid_ARX_transferred,"Hybrid ARX, transferred order",common_matched,0.95,14,54,0.648148148148148,1.82355055031896
+full_period,hybrid_ARX_transferred,"Hybrid ARX, transferred order",common_matched,0.9,1,54,0.666666666666667,0.69835149680668
+full_period,hybrid_ARX_transferred,"Hybrid ARX, transferred order",common_matched,0.9,2,54,0.777777777777778,1.42766170102258
+full_period,hybrid_ARX_transferred,"Hybrid ARX, transferred order",common_matched,0.9,3,54,0.907407407407407,1.74427192827608
+full_period,hybrid_ARX_transferred,"Hybrid ARX, transferred order",common_matched,0.9,4,54,0.925925925925926,1.82337800472947
+full_period,hybrid_ARX_transferred,"Hybrid ARX, transferred order",common_matched,0.9,5,54,0.981481481481482,1.72879646954803
+full_period,hybrid_ARX_transferred,"Hybrid ARX, transferred order",common_matched,0.9,6,54,0.944444444444444,1.54403499021175
+full_period,hybrid_ARX_transferred,"Hybrid ARX, transferred order",common_matched,0.9,7,54,0.574074074074074,1.41602939158281
+full_period,hybrid_ARX_transferred,"Hybrid ARX, transferred order",common_matched,0.9,8,54,0.925925925925926,1.45783274459757
+full_period,hybrid_ARX_transferred,"Hybrid ARX, transferred order",common_matched,0.9,9,54,0.907407407407407,1.51798716490153
+full_period,hybrid_ARX_transferred,"Hybrid ARX, transferred order",common_matched,0.9,10,54,0.888888888888889,1.55816350838718
+full_period,hybrid_ARX_transferred,"Hybrid ARX, transferred order",common_matched,0.9,11,54,0.925925925925926,1.59978064617867
+full_period,hybrid_ARX_transferred,"Hybrid ARX, transferred order",common_matched,0.9,12,54,0.888888888888889,1.57109734621773
+full_period,hybrid_ARX_transferred,"Hybrid ARX, transferred order",common_matched,0.9,13,54,0.944444444444444,1.5840157793092
+full_period,hybrid_ARX_transferred,"Hybrid ARX, transferred order",common_matched,0.9,14,54,0.518518518518518,1.51243567436175
+full_period,hybrid_ARX_transferred,"Hybrid ARX, transferred order",common_matched,0.8,1,54,0.555555555555556,0.537290865668417
+full_period,hybrid_ARX_transferred,"Hybrid ARX, transferred order",common_matched,0.8,2,54,0.62962962962963,1.09060562153336
+full_period,hybrid_ARX_transferred,"Hybrid ARX, transferred order",common_matched,0.8,3,54,0.814814814814815,1.34342237496359
+full_period,hybrid_ARX_transferred,"Hybrid ARX, transferred order",common_matched,0.8,4,54,0.888888888888889,1.3953835566039
+full_period,hybrid_ARX_transferred,"Hybrid ARX, transferred order",common_matched,0.8,5,54,0.944444444444444,1.33998619232806
+full_period,hybrid_ARX_transferred,"Hybrid ARX, transferred order",common_matched,0.8,6,54,0.87037037037037,1.18725212901145
+full_period,hybrid_ARX_transferred,"Hybrid ARX, transferred order",common_matched,0.8,7,54,0.333333333333333,1.10074433446748
+full_period,hybrid_ARX_transferred,"Hybrid ARX, transferred order",common_matched,0.8,8,54,0.87037037037037,1.11966630800126
+full_period,hybrid_ARX_transferred,"Hybrid ARX, transferred order",common_matched,0.8,9,54,0.722222222222222,1.13831169772948
+full_period,hybrid_ARX_transferred,"Hybrid ARX, transferred order",common_matched,0.8,10,54,0.740740740740741,1.19772758622484
+full_period,hybrid_ARX_transferred,"Hybrid ARX, transferred order",common_matched,0.8,11,54,0.833333333333333,1.20116596016667
+full_period,hybrid_ARX_transferred,"Hybrid ARX, transferred order",common_matched,0.8,12,54,0.87037037037037,1.20522159690646
+full_period,hybrid_ARX_transferred,"Hybrid ARX, transferred order",common_matched,0.8,13,54,0.87037037037037,1.18973122483245
+full_period,hybrid_ARX_transferred,"Hybrid ARX, transferred order",common_matched,0.8,14,54,0.203703703703704,1.14239265126464
+full_period,hybrid_ARX_transferred,"Hybrid ARX, transferred order",common_matched,0.5,1,54,0.37037037037037,0.278048896922748
+full_period,hybrid_ARX_transferred,"Hybrid ARX, transferred order",common_matched,0.5,2,54,0.314814814814815,0.553745236866718
+full_period,hybrid_ARX_transferred,"Hybrid ARX, transferred order",common_matched,0.5,3,54,0.574074074074074,0.713319735073635
+full_period,hybrid_ARX_transferred,"Hybrid ARX, transferred order",common_matched,0.5,4,54,0.722222222222222,0.759766375932909
+full_period,hybrid_ARX_transferred,"Hybrid ARX, transferred order",common_matched,0.5,5,54,0.666666666666667,0.695282501574168
+full_period,hybrid_ARX_transferred,"Hybrid ARX, transferred order",common_matched,0.5,6,54,0.685185185185185,0.62346337111635
+full_period,hybrid_ARX_transferred,"Hybrid ARX, transferred order",common_matched,0.5,7,54,0.037037037037037,0.583811771853216
+full_period,hybrid_ARX_transferred,"Hybrid ARX, transferred order",common_matched,0.5,8,54,0.648148148148148,0.578655255835445
+full_period,hybrid_ARX_transferred,"Hybrid ARX, transferred order",common_matched,0.5,9,54,0.277777777777778,0.593324818448718
+full_period,hybrid_ARX_transferred,"Hybrid ARX, transferred order",common_matched,0.5,10,54,0.314814814814815,0.613818703672684
+full_period,hybrid_ARX_transferred,"Hybrid ARX, transferred order",common_matched,0.5,11,54,0.5,0.629592658848216
+full_period,hybrid_ARX_transferred,"Hybrid ARX, transferred order",common_matched,0.5,12,54,0.574074074074074,0.623107738902329
+full_period,hybrid_ARX_transferred,"Hybrid ARX, transferred order",common_matched,0.5,13,54,0.592592592592593,0.598593004899026
+full_period,hybrid_ARX_transferred,"Hybrid ARX, transferred order",common_matched,0.5,14,54,0.0740740740740741,0.6063243806509
+post_calibration,hybrid_AR_transferred,"Hybrid AR, transferred order",method_specific,0.95,1,22,1,0.920865726809326
+post_calibration,hybrid_AR_transferred,"Hybrid AR, transferred order",method_specific,0.95,2,22,1,1.90849987925044
+post_calibration,hybrid_AR_transferred,"Hybrid AR, transferred order",method_specific,0.95,3,22,0.954545454545455,2.0665034993804
+post_calibration,hybrid_AR_transferred,"Hybrid AR, transferred order",method_specific,0.95,4,22,0.909090909090909,1.78890677478174
+post_calibration,hybrid_AR_transferred,"Hybrid AR, transferred order",method_specific,0.95,5,22,0.909090909090909,1.76812032915891
+post_calibration,hybrid_AR_transferred,"Hybrid AR, transferred order",method_specific,0.95,6,22,0.954545454545455,1.06094765229342
+post_calibration,hybrid_AR_transferred,"Hybrid AR, transferred order",method_specific,0.95,7,22,0.863636363636364,0.978013677200808
+post_calibration,hybrid_AR_transferred,"Hybrid AR, transferred order",method_specific,0.95,8,22,0.954545454545455,1.63653280638106
+post_calibration,hybrid_AR_transferred,"Hybrid AR, transferred order",method_specific,0.95,9,22,1,2.16260011559061
+post_calibration,hybrid_AR_transferred,"Hybrid AR, transferred order",method_specific,0.95,10,22,0.954545454545455,2.16748103081156
+post_calibration,hybrid_AR_transferred,"Hybrid AR, transferred order",method_specific,0.95,11,22,0.954545454545455,2.32054431907403
+post_calibration,hybrid_AR_transferred,"Hybrid AR, transferred order",method_specific,0.95,12,22,0.954545454545455,1.96291702491062
+post_calibration,hybrid_AR_transferred,"Hybrid AR, transferred order",method_specific,0.95,13,22,0.954545454545455,1.41305113098231
+post_calibration,hybrid_AR_transferred,"Hybrid AR, transferred order",method_specific,0.95,14,22,0.727272727272727,1.52687149257292
+post_calibration,hybrid_AR_transferred,"Hybrid AR, transferred order",method_specific,0.9,1,22,1,0.764397045981176
+post_calibration,hybrid_AR_transferred,"Hybrid AR, transferred order",method_specific,0.9,2,22,1,1.58963144947036
+post_calibration,hybrid_AR_transferred,"Hybrid AR, transferred order",method_specific,0.9,3,22,0.954545454545455,1.6662074371714
+post_calibration,hybrid_AR_transferred,"Hybrid AR, transferred order",method_specific,0.9,4,22,0.909090909090909,1.47580680064191
+post_calibration,hybrid_AR_transferred,"Hybrid AR, transferred order",method_specific,0.9,5,22,0.863636363636364,1.44495081481992
+post_calibration,hybrid_AR_transferred,"Hybrid AR, transferred order",method_specific,0.9,6,22,0.954545454545455,0.878898290644517
+post_calibration,hybrid_AR_transferred,"Hybrid AR, transferred order",method_specific,0.9,7,22,0.727272727272727,0.818035841588917
+post_calibration,hybrid_AR_transferred,"Hybrid AR, transferred order",method_specific,0.9,8,22,0.954545454545455,1.35150548573894
+post_calibration,hybrid_AR_transferred,"Hybrid AR, transferred order",method_specific,0.9,9,22,1,1.78969992213633
+post_calibration,hybrid_AR_transferred,"Hybrid AR, transferred order",method_specific,0.9,10,22,0.954545454545455,1.81271259794337
+post_calibration,hybrid_AR_transferred,"Hybrid AR, transferred order",method_specific,0.9,11,22,0.909090909090909,1.91358432283969
+post_calibration,hybrid_AR_transferred,"Hybrid AR, transferred order",method_specific,0.9,12,22,0.909090909090909,1.64472369966839
+post_calibration,hybrid_AR_transferred,"Hybrid AR, transferred order",method_specific,0.9,13,22,0.954545454545455,1.2102364529559
+post_calibration,hybrid_AR_transferred,"Hybrid AR, transferred order",method_specific,0.9,14,22,0.636363636363636,1.25772544131482
+post_calibration,hybrid_AR_transferred,"Hybrid AR, transferred order",method_specific,0.8,1,22,0.863636363636364,0.566858071875785
+post_calibration,hybrid_AR_transferred,"Hybrid AR, transferred order",method_specific,0.8,2,22,0.954545454545455,1.20566637579472
+post_calibration,hybrid_AR_transferred,"Hybrid AR, transferred order",method_specific,0.8,3,22,0.863636363636364,1.21969707594106
+post_calibration,hybrid_AR_transferred,"Hybrid AR, transferred order",method_specific,0.8,4,22,0.863636363636364,1.10992746502223
+post_calibration,hybrid_AR_transferred,"Hybrid AR, transferred order",method_specific,0.8,5,22,0.772727272727273,1.06473219049315
+post_calibration,hybrid_AR_transferred,"Hybrid AR, transferred order",method_specific,0.8,6,22,0.909090909090909,0.673237494431602
+post_calibration,hybrid_AR_transferred,"Hybrid AR, transferred order",method_specific,0.8,7,22,0.590909090909091,0.623456725289352
+post_calibration,hybrid_AR_transferred,"Hybrid AR, transferred order",method_specific,0.8,8,22,0.909090909090909,1.03045046080517
+post_calibration,hybrid_AR_transferred,"Hybrid AR, transferred order",method_specific,0.8,9,22,1,1.33579287559357
+post_calibration,hybrid_AR_transferred,"Hybrid AR, transferred order",method_specific,0.8,10,22,0.909090909090909,1.35492411670398
+post_calibration,hybrid_AR_transferred,"Hybrid AR, transferred order",method_specific,0.8,11,22,0.818181818181818,1.4643804342431
+post_calibration,hybrid_AR_transferred,"Hybrid AR, transferred order",method_specific,0.8,12,22,0.909090909090909,1.23461325718454
+post_calibration,hybrid_AR_transferred,"Hybrid AR, transferred order",method_specific,0.8,13,22,0.954545454545455,0.936242788068106
+post_calibration,hybrid_AR_transferred,"Hybrid AR, transferred order",method_specific,0.8,14,22,0.272727272727273,0.953699896490773
+post_calibration,hybrid_AR_transferred,"Hybrid AR, transferred order",method_specific,0.5,1,22,0.681818181818182,0.270798826863202
+post_calibration,hybrid_AR_transferred,"Hybrid AR, transferred order",method_specific,0.5,2,22,0.545454545454545,0.626851025239328
+post_calibration,hybrid_AR_transferred,"Hybrid AR, transferred order",method_specific,0.5,3,22,0.772727272727273,0.607788464913049
+post_calibration,hybrid_AR_transferred,"Hybrid AR, transferred order",method_specific,0.5,4,22,0.727272727272727,0.549352983076639
+post_calibration,hybrid_AR_transferred,"Hybrid AR, transferred order",method_specific,0.5,5,22,0.545454545454545,0.573715109243517
+post_calibration,hybrid_AR_transferred,"Hybrid AR, transferred order",method_specific,0.5,6,22,0.454545454545455,0.329367292640514
+post_calibration,hybrid_AR_transferred,"Hybrid AR, transferred order",method_specific,0.5,7,22,0.0454545454545455,0.311611951137256
+post_calibration,hybrid_AR_transferred,"Hybrid AR, transferred order",method_specific,0.5,8,22,0.409090909090909,0.500997342580311
+post_calibration,hybrid_AR_transferred,"Hybrid AR, transferred order",method_specific,0.5,9,22,0.409090909090909,0.708620661422181
+post_calibration,hybrid_AR_transferred,"Hybrid AR, transferred order",method_specific,0.5,10,22,0.636363636363636,0.722804912069644
+post_calibration,hybrid_AR_transferred,"Hybrid AR, transferred order",method_specific,0.5,11,22,0.681818181818182,0.725123565469337
+post_calibration,hybrid_AR_transferred,"Hybrid AR, transferred order",method_specific,0.5,12,22,0.772727272727273,0.607332067897346
+post_calibration,hybrid_AR_transferred,"Hybrid AR, transferred order",method_specific,0.5,13,22,0.727272727272727,0.455196669426779
+post_calibration,hybrid_AR_transferred,"Hybrid AR, transferred order",method_specific,0.5,14,22,0,0.449533914112134
+post_calibration,hybrid_ARX_transferred,"Hybrid ARX, transferred order",method_specific,0.95,1,22,0.909090909090909,0.893424586473733
+post_calibration,hybrid_ARX_transferred,"Hybrid ARX, transferred order",method_specific,0.95,2,22,1,1.88613771454397
+post_calibration,hybrid_ARX_transferred,"Hybrid ARX, transferred order",method_specific,0.95,3,22,1,2.12272195472607
+post_calibration,hybrid_ARX_transferred,"Hybrid ARX, transferred order",method_specific,0.95,4,22,0.954545454545455,2.3708087949322
+post_calibration,hybrid_ARX_transferred,"Hybrid ARX, transferred order",method_specific,0.95,5,22,0.954545454545455,2.18363574255604
+post_calibration,hybrid_ARX_transferred,"Hybrid ARX, transferred order",method_specific,0.95,6,22,0.954545454545455,1.91467147628693
+post_calibration,hybrid_ARX_transferred,"Hybrid ARX, transferred order",method_specific,0.95,7,22,0.772727272727273,1.78199390248062
+post_calibration,hybrid_ARX_transferred,"Hybrid ARX, transferred order",method_specific,0.95,8,22,0.954545454545455,1.84786234571205
+post_calibration,hybrid_ARX_transferred,"Hybrid ARX, transferred order",method_specific,0.95,9,22,1,1.87486619685044
+post_calibration,hybrid_ARX_transferred,"Hybrid ARX, transferred order",method_specific,0.95,10,22,1,1.93232820819523
+post_calibration,hybrid_ARX_transferred,"Hybrid ARX, transferred order",method_specific,0.95,11,22,0.954545454545455,1.93828463449778
+post_calibration,hybrid_ARX_transferred,"Hybrid ARX, transferred order",method_specific,0.95,12,22,0.954545454545455,1.95189491754736
+post_calibration,hybrid_ARX_transferred,"Hybrid ARX, transferred order",method_specific,0.95,13,22,0.954545454545455,1.95123287262728
+post_calibration,hybrid_ARX_transferred,"Hybrid ARX, transferred order",method_specific,0.95,14,22,0.590909090909091,1.85821300115526
+post_calibration,hybrid_ARX_transferred,"Hybrid ARX, transferred order",method_specific,0.9,1,22,0.909090909090909,0.77752003247796
+post_calibration,hybrid_ARX_transferred,"Hybrid ARX, transferred order",method_specific,0.9,2,22,0.863636363636364,1.59305369429431
+post_calibration,hybrid_ARX_transferred,"Hybrid ARX, transferred order",method_specific,0.9,3,22,1,1.83511949692826
+post_calibration,hybrid_ARX_transferred,"Hybrid ARX, transferred order",method_specific,0.9,4,22,0.954545454545455,1.91079313570946
+post_calibration,hybrid_ARX_transferred,"Hybrid ARX, transferred order",method_specific,0.9,5,22,0.954545454545455,1.75597426221605
+post_calibration,hybrid_ARX_transferred,"Hybrid ARX, transferred order",method_specific,0.9,6,22,0.909090909090909,1.59328794388635
+post_calibration,hybrid_ARX_transferred,"Hybrid ARX, transferred order",method_specific,0.9,7,22,0.454545454545455,1.47326362340172
+post_calibration,hybrid_ARX_transferred,"Hybrid ARX, transferred order",method_specific,0.9,8,22,0.954545454545455,1.51773598721424
+post_calibration,hybrid_ARX_transferred,"Hybrid ARX, transferred order",method_specific,0.9,9,22,0.954545454545455,1.53767410790307
+post_calibration,hybrid_ARX_transferred,"Hybrid ARX, transferred order",method_specific,0.9,10,22,1,1.56285056268535
+post_calibration,hybrid_ARX_transferred,"Hybrid ARX, transferred order",method_specific,0.9,11,22,0.954545454545455,1.63090959153407
+post_calibration,hybrid_ARX_transferred,"Hybrid ARX, transferred order",method_specific,0.9,12,22,0.954545454545455,1.61932003201237
+post_calibration,hybrid_ARX_transferred,"Hybrid ARX, transferred order",method_specific,0.9,13,22,0.909090909090909,1.62271669674474
+post_calibration,hybrid_ARX_transferred,"Hybrid ARX, transferred order",method_specific,0.9,14,22,0.454545454545455,1.54208975738794
+post_calibration,hybrid_ARX_transferred,"Hybrid ARX, transferred order",method_specific,0.8,1,22,0.863636363636364,0.604460621693451
+post_calibration,hybrid_ARX_transferred,"Hybrid ARX, transferred order",method_specific,0.8,2,22,0.681818181818182,1.23359094513966
+post_calibration,hybrid_ARX_transferred,"Hybrid ARX, transferred order",method_specific,0.8,3,22,0.954545454545455,1.44306975647122
+post_calibration,hybrid_ARX_transferred,"Hybrid ARX, transferred order",method_specific,0.8,4,22,0.954545454545455,1.45615603020579
+post_calibration,hybrid_ARX_transferred,"Hybrid ARX, transferred order",method_specific,0.8,5,22,0.954545454545455,1.3825743627625
+post_calibration,hybrid_ARX_transferred,"Hybrid ARX, transferred order",method_specific,0.8,6,22,0.909090909090909,1.24940177450412
+post_calibration,hybrid_ARX_transferred,"Hybrid ARX, transferred order",method_specific,0.8,7,22,0.181818181818182,1.16210390367944
+post_calibration,hybrid_ARX_transferred,"Hybrid ARX, transferred order",method_specific,0.8,8,22,0.863636363636364,1.16487515307543
+post_calibration,hybrid_ARX_transferred,"Hybrid ARX, transferred order",method_specific,0.8,9,22,0.727272727272727,1.13593268002349
+post_calibration,hybrid_ARX_transferred,"Hybrid ARX, transferred order",method_specific,0.8,10,22,0.954545454545455,1.19342705856562
+post_calibration,hybrid_ARX_transferred,"Hybrid ARX, transferred order",method_specific,0.8,11,22,0.909090909090909,1.22047280240306
+post_calibration,hybrid_ARX_transferred,"Hybrid ARX, transferred order",method_specific,0.8,12,22,0.954545454545455,1.28464446637145
+post_calibration,hybrid_ARX_transferred,"Hybrid ARX, transferred order",method_specific,0.8,13,22,0.909090909090909,1.24259361546974
+post_calibration,hybrid_ARX_transferred,"Hybrid ARX, transferred order",method_specific,0.8,14,22,0.0454545454545455,1.17054446860114
+post_calibration,hybrid_ARX_transferred,"Hybrid ARX, transferred order",method_specific,0.5,1,22,0.545454545454545,0.295681791965027
+post_calibration,hybrid_ARX_transferred,"Hybrid ARX, transferred order",method_specific,0.5,2,22,0.272727272727273,0.619546972839566
+post_calibration,hybrid_ARX_transferred,"Hybrid ARX, transferred order",method_specific,0.5,3,22,0.772727272727273,0.777855543303159
+post_calibration,hybrid_ARX_transferred,"Hybrid ARX, transferred order",method_specific,0.5,4,22,0.863636363636364,0.793723673567054
+post_calibration,hybrid_ARX_transferred,"Hybrid ARX, transferred order",method_specific,0.5,5,22,0.772727272727273,0.735005412000481
+post_calibration,hybrid_ARX_transferred,"Hybrid ARX, transferred order",method_specific,0.5,6,22,0.727272727272727,0.647964626564583
+post_calibration,hybrid_ARX_transferred,"Hybrid ARX, transferred order",method_specific,0.5,7,22,0.0454545454545455,0.614533592900741
+post_calibration,hybrid_ARX_transferred,"Hybrid ARX, transferred order",method_specific,0.5,8,22,0.545454545454545,0.600463833976897
+post_calibration,hybrid_ARX_transferred,"Hybrid ARX, transferred order",method_specific,0.5,9,22,0.181818181818182,0.599009570731629
+post_calibration,hybrid_ARX_transferred,"Hybrid ARX, transferred order",method_specific,0.5,10,22,0.409090909090909,0.617864880683086
+post_calibration,hybrid_ARX_transferred,"Hybrid ARX, transferred order",method_specific,0.5,11,22,0.636363636363636,0.66917801658999
+post_calibration,hybrid_ARX_transferred,"Hybrid ARX, transferred order",method_specific,0.5,12,22,0.727272727272727,0.681721044090271
+post_calibration,hybrid_ARX_transferred,"Hybrid ARX, transferred order",method_specific,0.5,13,22,0.681818181818182,0.627971708552662
+post_calibration,hybrid_ARX_transferred,"Hybrid ARX, transferred order",method_specific,0.5,14,22,0.0454545454545455,0.613172926799304
+post_calibration,hybrid_AR_selected,"Hybrid AR, empirically selected order",method_specific,0.95,1,22,0.954545454545455,0.712291934346245
+post_calibration,hybrid_AR_selected,"Hybrid AR, empirically selected order",method_specific,0.95,2,22,1,1.38876861760223
+post_calibration,hybrid_AR_selected,"Hybrid AR, empirically selected order",method_specific,0.95,3,22,0.954545454545455,1.32676771998585
+post_calibration,hybrid_AR_selected,"Hybrid AR, empirically selected order",method_specific,0.95,4,22,0.909090909090909,1.03378956389718
+post_calibration,hybrid_AR_selected,"Hybrid AR, empirically selected order",method_specific,0.95,5,22,0.818181818181818,0.976967677289315
+post_calibration,hybrid_AR_selected,"Hybrid AR, empirically selected order",method_specific,0.95,6,22,0.772727272727273,0.677709046160167
+post_calibration,hybrid_AR_selected,"Hybrid AR, empirically selected order",method_specific,0.95,7,22,0.818181818181818,0.425934600912735
+post_calibration,hybrid_AR_selected,"Hybrid AR, empirically selected order",method_specific,0.95,8,22,0.863636363636364,0.838777324848749
+post_calibration,hybrid_AR_selected,"Hybrid AR, empirically selected order",method_specific,0.95,9,22,1,1.71410653104876
+post_calibration,hybrid_AR_selected,"Hybrid AR, empirically selected order",method_specific,0.95,10,22,0.954545454545455,1.76052449068625
+post_calibration,hybrid_AR_selected,"Hybrid AR, empirically selected order",method_specific,0.95,11,22,0.909090909090909,1.37551267035967
+post_calibration,hybrid_AR_selected,"Hybrid AR, empirically selected order",method_specific,0.95,12,22,0.863636363636364,1.27987190140373
+post_calibration,hybrid_AR_selected,"Hybrid AR, empirically selected order",method_specific,0.95,13,22,0.909090909090909,0.898037506747834
+post_calibration,hybrid_AR_selected,"Hybrid AR, empirically selected order",method_specific,0.95,14,22,0.727272727272727,0.620094337863229
+post_calibration,hybrid_AR_selected,"Hybrid AR, empirically selected order",method_specific,0.9,1,22,0.954545454545455,0.512071705635427
+post_calibration,hybrid_AR_selected,"Hybrid AR, empirically selected order",method_specific,0.9,2,22,0.954545454545455,1.03962946386715
+post_calibration,hybrid_AR_selected,"Hybrid AR, empirically selected order",method_specific,0.9,3,22,0.863636363636364,1.07225814755686
+post_calibration,hybrid_AR_selected,"Hybrid AR, empirically selected order",method_specific,0.9,4,22,0.863636363636364,0.819753811513281
+post_calibration,hybrid_AR_selected,"Hybrid AR, empirically selected order",method_specific,0.9,5,22,0.818181818181818,0.767082219685847
+post_calibration,hybrid_AR_selected,"Hybrid AR, empirically selected order",method_specific,0.9,6,22,0.727272727272727,0.53086143697373
+post_calibration,hybrid_AR_selected,"Hybrid AR, empirically selected order",method_specific,0.9,7,22,0.681818181818182,0.336642055705371
+post_calibration,hybrid_AR_selected,"Hybrid AR, empirically selected order",method_specific,0.9,8,22,0.863636363636364,0.68548221126385
+post_calibration,hybrid_AR_selected,"Hybrid AR, empirically selected order",method_specific,0.9,9,22,1,1.3558973450521
+post_calibration,hybrid_AR_selected,"Hybrid AR, empirically selected order",method_specific,0.9,10,22,0.954545454545455,1.44254902246955
+post_calibration,hybrid_AR_selected,"Hybrid AR, empirically selected order",method_specific,0.9,11,22,0.909090909090909,1.05640234067421
+post_calibration,hybrid_AR_selected,"Hybrid AR, empirically selected order",method_specific,0.9,12,22,0.863636363636364,1.03447371054262
+post_calibration,hybrid_AR_selected,"Hybrid AR, empirically selected order",method_specific,0.9,13,22,0.863636363636364,0.733498085627204
+post_calibration,hybrid_AR_selected,"Hybrid AR, empirically selected order",method_specific,0.9,14,22,0.636363636363636,0.49556409747924
+post_calibration,hybrid_AR_selected,"Hybrid AR, empirically selected order",method_specific,0.8,1,22,0.863636363636364,0.37006709571444
+post_calibration,hybrid_AR_selected,"Hybrid AR, empirically selected order",method_specific,0.8,2,22,0.909090909090909,0.776448486990267
+post_calibration,hybrid_AR_selected,"Hybrid AR, empirically selected order",method_specific,0.8,3,22,0.818181818181818,0.762714749967433
+post_calibration,hybrid_AR_selected,"Hybrid AR, empirically selected order",method_specific,0.8,4,22,0.818181818181818,0.624297739655514
+post_calibration,hybrid_AR_selected,"Hybrid AR, empirically selected order",method_specific,0.8,5,22,0.681818181818182,0.572658908216846
+post_calibration,hybrid_AR_selected,"Hybrid AR, empirically selected order",method_specific,0.8,6,22,0.636363636363636,0.407115512260132
+post_calibration,hybrid_AR_selected,"Hybrid AR, empirically selected order",method_specific,0.8,7,22,0.590909090909091,0.252658874511641
+post_calibration,hybrid_AR_selected,"Hybrid AR, empirically selected order",method_specific,0.8,8,22,0.818181818181818,0.516341099090608
+post_calibration,hybrid_AR_selected,"Hybrid AR, empirically selected order",method_specific,0.8,9,22,1,1.00103480103062
+post_calibration,hybrid_AR_selected,"Hybrid AR, empirically selected order",method_specific,0.8,10,22,0.863636363636364,1.10539990584186
+post_calibration,hybrid_AR_selected,"Hybrid AR, empirically selected order",method_specific,0.8,11,22,0.909090909090909,0.802570208329921
+post_calibration,hybrid_AR_selected,"Hybrid AR, empirically selected order",method_specific,0.8,12,22,0.772727272727273,0.764474887608049
+post_calibration,hybrid_AR_selected,"Hybrid AR, empirically selected order",method_specific,0.8,13,22,0.818181818181818,0.560699846659176
+post_calibration,hybrid_AR_selected,"Hybrid AR, empirically selected order",method_specific,0.8,14,22,0.5,0.379592578473011
+post_calibration,hybrid_AR_selected,"Hybrid AR, empirically selected order",method_specific,0.5,1,22,0.5,0.179292179114124
+post_calibration,hybrid_AR_selected,"Hybrid AR, empirically selected order",method_specific,0.5,2,22,0.590909090909091,0.378880987309907
+post_calibration,hybrid_AR_selected,"Hybrid AR, empirically selected order",method_specific,0.5,3,22,0.636363636363636,0.377399297709529
+post_calibration,hybrid_AR_selected,"Hybrid AR, empirically selected order",method_specific,0.5,4,22,0.636363636363636,0.310432561904424
+post_calibration,hybrid_AR_selected,"Hybrid AR, empirically selected order",method_specific,0.5,5,22,0.545454545454545,0.288722729432972
+post_calibration,hybrid_AR_selected,"Hybrid AR, empirically selected order",method_specific,0.5,6,22,0.454545454545455,0.194886326019404
+post_calibration,hybrid_AR_selected,"Hybrid AR, empirically selected order",method_specific,0.5,7,22,0.318181818181818,0.122391072185871
+post_calibration,hybrid_AR_selected,"Hybrid AR, empirically selected order",method_specific,0.5,8,22,0.545454545454545,0.268083666621018
+post_calibration,hybrid_AR_selected,"Hybrid AR, empirically selected order",method_specific,0.5,9,22,0.545454545454545,0.499451043442739
+post_calibration,hybrid_AR_selected,"Hybrid AR, empirically selected order",method_specific,0.5,10,22,0.636363636363636,0.525374319564092
+post_calibration,hybrid_AR_selected,"Hybrid AR, empirically selected order",method_specific,0.5,11,22,0.636363636363636,0.421032272233954
+post_calibration,hybrid_AR_selected,"Hybrid AR, empirically selected order",method_specific,0.5,12,22,0.636363636363636,0.385941527658151
+post_calibration,hybrid_AR_selected,"Hybrid AR, empirically selected order",method_specific,0.5,13,22,0.636363636363636,0.293559921352897
+post_calibration,hybrid_AR_selected,"Hybrid AR, empirically selected order",method_specific,0.5,14,22,0.181818181818182,0.191953435365852
+post_calibration,hybrid_ARX_selected,"Hybrid ARX, empirically selected order",method_specific,0.95,1,22,0.954545454545455,0.675484321029544
+post_calibration,hybrid_ARX_selected,"Hybrid ARX, empirically selected order",method_specific,0.95,2,22,0.954545454545455,1.35400301579181
+post_calibration,hybrid_ARX_selected,"Hybrid ARX, empirically selected order",method_specific,0.95,3,22,0.909090909090909,1.27914008342698
+post_calibration,hybrid_ARX_selected,"Hybrid ARX, empirically selected order",method_specific,0.95,4,22,0.909090909090909,0.987148389574351
+post_calibration,hybrid_ARX_selected,"Hybrid ARX, empirically selected order",method_specific,0.95,5,22,0.818181818181818,0.924279071800015
+post_calibration,hybrid_ARX_selected,"Hybrid ARX, empirically selected order",method_specific,0.95,6,22,0.818181818181818,0.653810356174408
+post_calibration,hybrid_ARX_selected,"Hybrid ARX, empirically selected order",method_specific,0.95,7,22,0.818181818181818,0.402626561186775
+post_calibration,hybrid_ARX_selected,"Hybrid ARX, empirically selected order",method_specific,0.95,8,22,0.909090909090909,0.762817275709693
+post_calibration,hybrid_ARX_selected,"Hybrid ARX, empirically selected order",method_specific,0.95,9,22,1,1.57162395962318
+post_calibration,hybrid_ARX_selected,"Hybrid ARX, empirically selected order",method_specific,0.95,10,22,0.909090909090909,1.63712124743835
+post_calibration,hybrid_ARX_selected,"Hybrid ARX, empirically selected order",method_specific,0.95,11,22,0.909090909090909,1.26366154459095
+post_calibration,hybrid_ARX_selected,"Hybrid ARX, empirically selected order",method_specific,0.95,12,22,0.863636363636364,1.17098381896542
+post_calibration,hybrid_ARX_selected,"Hybrid ARX, empirically selected order",method_specific,0.95,13,22,0.863636363636364,0.831381789756687
+post_calibration,hybrid_ARX_selected,"Hybrid ARX, empirically selected order",method_specific,0.95,14,22,0.772727272727273,0.566982130149878
+post_calibration,hybrid_ARX_selected,"Hybrid ARX, empirically selected order",method_specific,0.9,1,22,0.909090909090909,0.486552625099867
+post_calibration,hybrid_ARX_selected,"Hybrid ARX, empirically selected order",method_specific,0.9,2,22,0.954545454545455,0.989659074027734
+post_calibration,hybrid_ARX_selected,"Hybrid ARX, empirically selected order",method_specific,0.9,3,22,0.863636363636364,1.0306429753553
+post_calibration,hybrid_ARX_selected,"Hybrid ARX, empirically selected order",method_specific,0.9,4,22,0.863636363636364,0.782051875632918
+post_calibration,hybrid_ARX_selected,"Hybrid ARX, empirically selected order",method_specific,0.9,5,22,0.818181818181818,0.734896182412767
+post_calibration,hybrid_ARX_selected,"Hybrid ARX, empirically selected order",method_specific,0.9,6,22,0.727272727272727,0.511477448504286
+post_calibration,hybrid_ARX_selected,"Hybrid ARX, empirically selected order",method_specific,0.9,7,22,0.636363636363636,0.31737506744803
+post_calibration,hybrid_ARX_selected,"Hybrid ARX, empirically selected order",method_specific,0.9,8,22,0.909090909090909,0.630080128222719
+post_calibration,hybrid_ARX_selected,"Hybrid ARX, empirically selected order",method_specific,0.9,9,22,1,1.26917601928032
+post_calibration,hybrid_ARX_selected,"Hybrid ARX, empirically selected order",method_specific,0.9,10,22,0.909090909090909,1.33729392957586
+post_calibration,hybrid_ARX_selected,"Hybrid ARX, empirically selected order",method_specific,0.9,11,22,0.909090909090909,0.973342415881171
+post_calibration,hybrid_ARX_selected,"Hybrid ARX, empirically selected order",method_specific,0.9,12,22,0.818181818181818,0.944724684705832
+post_calibration,hybrid_ARX_selected,"Hybrid ARX, empirically selected order",method_specific,0.9,13,22,0.863636363636364,0.681144372385798
+post_calibration,hybrid_ARX_selected,"Hybrid ARX, empirically selected order",method_specific,0.9,14,22,0.636363636363636,0.451230423230911
+post_calibration,hybrid_ARX_selected,"Hybrid ARX, empirically selected order",method_specific,0.8,1,22,0.818181818181818,0.354942535480532
+post_calibration,hybrid_ARX_selected,"Hybrid ARX, empirically selected order",method_specific,0.8,2,22,0.863636363636364,0.757049088359039
+post_calibration,hybrid_ARX_selected,"Hybrid ARX, empirically selected order",method_specific,0.8,3,22,0.863636363636364,0.741418126713818
+post_calibration,hybrid_ARX_selected,"Hybrid ARX, empirically selected order",method_specific,0.8,4,22,0.818181818181818,0.598018281852089
+post_calibration,hybrid_ARX_selected,"Hybrid ARX, empirically selected order",method_specific,0.8,5,22,0.772727272727273,0.547952288873611
+post_calibration,hybrid_ARX_selected,"Hybrid ARX, empirically selected order",method_specific,0.8,6,22,0.590909090909091,0.390556798446399
+post_calibration,hybrid_ARX_selected,"Hybrid ARX, empirically selected order",method_specific,0.8,7,22,0.590909090909091,0.239723217380206
+post_calibration,hybrid_ARX_selected,"Hybrid ARX, empirically selected order",method_specific,0.8,8,22,0.772727272727273,0.475284221049947
+post_calibration,hybrid_ARX_selected,"Hybrid ARX, empirically selected order",method_specific,0.8,9,22,0.772727272727273,0.925789791817204
+post_calibration,hybrid_ARX_selected,"Hybrid ARX, empirically selected order",method_specific,0.8,10,22,0.863636363636364,1.02986007881767
+post_calibration,hybrid_ARX_selected,"Hybrid ARX, empirically selected order",method_specific,0.8,11,22,0.863636363636364,0.735800113446011
+post_calibration,hybrid_ARX_selected,"Hybrid ARX, empirically selected order",method_specific,0.8,12,22,0.727272727272727,0.70366765233737
+post_calibration,hybrid_ARX_selected,"Hybrid ARX, empirically selected order",method_specific,0.8,13,22,0.818181818181818,0.522372296720649
+post_calibration,hybrid_ARX_selected,"Hybrid ARX, empirically selected order",method_specific,0.8,14,22,0.636363636363636,0.344118830934394
+post_calibration,hybrid_ARX_selected,"Hybrid ARX, empirically selected order",method_specific,0.5,1,22,0.5,0.172005167163735
+post_calibration,hybrid_ARX_selected,"Hybrid ARX, empirically selected order",method_specific,0.5,2,22,0.454545454545455,0.360669150897682
+post_calibration,hybrid_ARX_selected,"Hybrid ARX, empirically selected order",method_specific,0.5,3,22,0.590909090909091,0.362975554547847
+post_calibration,hybrid_ARX_selected,"Hybrid ARX, empirically selected order",method_specific,0.5,4,22,0.636363636363636,0.299088109797345
+post_calibration,hybrid_ARX_selected,"Hybrid ARX, empirically selected order",method_specific,0.5,5,22,0.5,0.276819107466385
+post_calibration,hybrid_ARX_selected,"Hybrid ARX, empirically selected order",method_specific,0.5,6,22,0.363636363636364,0.190170846855577
+post_calibration,hybrid_ARX_selected,"Hybrid ARX, empirically selected order",method_specific,0.5,7,22,0.454545454545455,0.117768153566727
+post_calibration,hybrid_ARX_selected,"Hybrid ARX, empirically selected order",method_specific,0.5,8,22,0.545454545454545,0.247028963228613
+post_calibration,hybrid_ARX_selected,"Hybrid ARX, empirically selected order",method_specific,0.5,9,22,0.454545454545455,0.47484147896815
+post_calibration,hybrid_ARX_selected,"Hybrid ARX, empirically selected order",method_specific,0.5,10,22,0.681818181818182,0.498060835098816
+post_calibration,hybrid_ARX_selected,"Hybrid ARX, empirically selected order",method_specific,0.5,11,22,0.727272727272727,0.383238021271068
+post_calibration,hybrid_ARX_selected,"Hybrid ARX, empirically selected order",method_specific,0.5,12,22,0.681818181818182,0.361028214794038
+post_calibration,hybrid_ARX_selected,"Hybrid ARX, empirically selected order",method_specific,0.5,13,22,0.636363636363636,0.274956260034261
+post_calibration,hybrid_ARX_selected,"Hybrid ARX, empirically selected order",method_specific,0.5,14,22,0.272727272727273,0.173193951868321
+post_calibration,hybrid_AR_transferred,"Hybrid AR, transferred order",common_matched,0.95,1,22,1,0.920865726809326
+post_calibration,hybrid_AR_transferred,"Hybrid AR, transferred order",common_matched,0.95,2,22,1,1.90849987925044
+post_calibration,hybrid_AR_transferred,"Hybrid AR, transferred order",common_matched,0.95,3,22,0.954545454545455,2.0665034993804
+post_calibration,hybrid_AR_transferred,"Hybrid AR, transferred order",common_matched,0.95,4,22,0.909090909090909,1.78890677478174
+post_calibration,hybrid_AR_transferred,"Hybrid AR, transferred order",common_matched,0.95,5,22,0.909090909090909,1.76812032915891
+post_calibration,hybrid_AR_transferred,"Hybrid AR, transferred order",common_matched,0.95,6,22,0.954545454545455,1.06094765229342
+post_calibration,hybrid_AR_transferred,"Hybrid AR, transferred order",common_matched,0.95,7,22,0.863636363636364,0.978013677200808
+post_calibration,hybrid_AR_transferred,"Hybrid AR, transferred order",common_matched,0.95,8,22,0.954545454545455,1.63653280638106
+post_calibration,hybrid_AR_transferred,"Hybrid AR, transferred order",common_matched,0.95,9,22,1,2.16260011559061
+post_calibration,hybrid_AR_transferred,"Hybrid AR, transferred order",common_matched,0.95,10,22,0.954545454545455,2.16748103081156
+post_calibration,hybrid_AR_transferred,"Hybrid AR, transferred order",common_matched,0.95,11,22,0.954545454545455,2.32054431907403
+post_calibration,hybrid_AR_transferred,"Hybrid AR, transferred order",common_matched,0.95,12,22,0.954545454545455,1.96291702491062
+post_calibration,hybrid_AR_transferred,"Hybrid AR, transferred order",common_matched,0.95,13,22,0.954545454545455,1.41305113098231
+post_calibration,hybrid_AR_transferred,"Hybrid AR, transferred order",common_matched,0.95,14,22,0.727272727272727,1.52687149257292
+post_calibration,hybrid_AR_transferred,"Hybrid AR, transferred order",common_matched,0.9,1,22,1,0.764397045981176
+post_calibration,hybrid_AR_transferred,"Hybrid AR, transferred order",common_matched,0.9,2,22,1,1.58963144947036
+post_calibration,hybrid_AR_transferred,"Hybrid AR, transferred order",common_matched,0.9,3,22,0.954545454545455,1.6662074371714
+post_calibration,hybrid_AR_transferred,"Hybrid AR, transferred order",common_matched,0.9,4,22,0.909090909090909,1.47580680064191
+post_calibration,hybrid_AR_transferred,"Hybrid AR, transferred order",common_matched,0.9,5,22,0.863636363636364,1.44495081481992
+post_calibration,hybrid_AR_transferred,"Hybrid AR, transferred order",common_matched,0.9,6,22,0.954545454545455,0.878898290644517
+post_calibration,hybrid_AR_transferred,"Hybrid AR, transferred order",common_matched,0.9,7,22,0.727272727272727,0.818035841588917
+post_calibration,hybrid_AR_transferred,"Hybrid AR, transferred order",common_matched,0.9,8,22,0.954545454545455,1.35150548573894
+post_calibration,hybrid_AR_transferred,"Hybrid AR, transferred order",common_matched,0.9,9,22,1,1.78969992213633
+post_calibration,hybrid_AR_transferred,"Hybrid AR, transferred order",common_matched,0.9,10,22,0.954545454545455,1.81271259794337
+post_calibration,hybrid_AR_transferred,"Hybrid AR, transferred order",common_matched,0.9,11,22,0.909090909090909,1.91358432283969
+post_calibration,hybrid_AR_transferred,"Hybrid AR, transferred order",common_matched,0.9,12,22,0.909090909090909,1.64472369966839
+post_calibration,hybrid_AR_transferred,"Hybrid AR, transferred order",common_matched,0.9,13,22,0.954545454545455,1.2102364529559
+post_calibration,hybrid_AR_transferred,"Hybrid AR, transferred order",common_matched,0.9,14,22,0.636363636363636,1.25772544131482
+post_calibration,hybrid_AR_transferred,"Hybrid AR, transferred order",common_matched,0.8,1,22,0.863636363636364,0.566858071875785
+post_calibration,hybrid_AR_transferred,"Hybrid AR, transferred order",common_matched,0.8,2,22,0.954545454545455,1.20566637579472
+post_calibration,hybrid_AR_transferred,"Hybrid AR, transferred order",common_matched,0.8,3,22,0.863636363636364,1.21969707594106
+post_calibration,hybrid_AR_transferred,"Hybrid AR, transferred order",common_matched,0.8,4,22,0.863636363636364,1.10992746502223
+post_calibration,hybrid_AR_transferred,"Hybrid AR, transferred order",common_matched,0.8,5,22,0.772727272727273,1.06473219049315
+post_calibration,hybrid_AR_transferred,"Hybrid AR, transferred order",common_matched,0.8,6,22,0.909090909090909,0.673237494431602
+post_calibration,hybrid_AR_transferred,"Hybrid AR, transferred order",common_matched,0.8,7,22,0.590909090909091,0.623456725289352
+post_calibration,hybrid_AR_transferred,"Hybrid AR, transferred order",common_matched,0.8,8,22,0.909090909090909,1.03045046080517
+post_calibration,hybrid_AR_transferred,"Hybrid AR, transferred order",common_matched,0.8,9,22,1,1.33579287559357
+post_calibration,hybrid_AR_transferred,"Hybrid AR, transferred order",common_matched,0.8,10,22,0.909090909090909,1.35492411670398
+post_calibration,hybrid_AR_transferred,"Hybrid AR, transferred order",common_matched,0.8,11,22,0.818181818181818,1.4643804342431
+post_calibration,hybrid_AR_transferred,"Hybrid AR, transferred order",common_matched,0.8,12,22,0.909090909090909,1.23461325718454
+post_calibration,hybrid_AR_transferred,"Hybrid AR, transferred order",common_matched,0.8,13,22,0.954545454545455,0.936242788068106
+post_calibration,hybrid_AR_transferred,"Hybrid AR, transferred order",common_matched,0.8,14,22,0.272727272727273,0.953699896490773
+post_calibration,hybrid_AR_transferred,"Hybrid AR, transferred order",common_matched,0.5,1,22,0.681818181818182,0.270798826863202
+post_calibration,hybrid_AR_transferred,"Hybrid AR, transferred order",common_matched,0.5,2,22,0.545454545454545,0.626851025239328
+post_calibration,hybrid_AR_transferred,"Hybrid AR, transferred order",common_matched,0.5,3,22,0.772727272727273,0.607788464913049
+post_calibration,hybrid_AR_transferred,"Hybrid AR, transferred order",common_matched,0.5,4,22,0.727272727272727,0.549352983076639
+post_calibration,hybrid_AR_transferred,"Hybrid AR, transferred order",common_matched,0.5,5,22,0.545454545454545,0.573715109243517
+post_calibration,hybrid_AR_transferred,"Hybrid AR, transferred order",common_matched,0.5,6,22,0.454545454545455,0.329367292640514
+post_calibration,hybrid_AR_transferred,"Hybrid AR, transferred order",common_matched,0.5,7,22,0.0454545454545455,0.311611951137256
+post_calibration,hybrid_AR_transferred,"Hybrid AR, transferred order",common_matched,0.5,8,22,0.409090909090909,0.500997342580311
+post_calibration,hybrid_AR_transferred,"Hybrid AR, transferred order",common_matched,0.5,9,22,0.409090909090909,0.708620661422181
+post_calibration,hybrid_AR_transferred,"Hybrid AR, transferred order",common_matched,0.5,10,22,0.636363636363636,0.722804912069644
+post_calibration,hybrid_AR_transferred,"Hybrid AR, transferred order",common_matched,0.5,11,22,0.681818181818182,0.725123565469337
+post_calibration,hybrid_AR_transferred,"Hybrid AR, transferred order",common_matched,0.5,12,22,0.772727272727273,0.607332067897346
+post_calibration,hybrid_AR_transferred,"Hybrid AR, transferred order",common_matched,0.5,13,22,0.727272727272727,0.455196669426779
+post_calibration,hybrid_AR_transferred,"Hybrid AR, transferred order",common_matched,0.5,14,22,0,0.449533914112134
+post_calibration,hybrid_ARX_transferred,"Hybrid ARX, transferred order",common_matched,0.95,1,22,0.909090909090909,0.893424586473733
+post_calibration,hybrid_ARX_transferred,"Hybrid ARX, transferred order",common_matched,0.95,2,22,1,1.88613771454397
+post_calibration,hybrid_ARX_transferred,"Hybrid ARX, transferred order",common_matched,0.95,3,22,1,2.12272195472607
+post_calibration,hybrid_ARX_transferred,"Hybrid ARX, transferred order",common_matched,0.95,4,22,0.954545454545455,2.3708087949322
+post_calibration,hybrid_ARX_transferred,"Hybrid ARX, transferred order",common_matched,0.95,5,22,0.954545454545455,2.18363574255604
+post_calibration,hybrid_ARX_transferred,"Hybrid ARX, transferred order",common_matched,0.95,6,22,0.954545454545455,1.91467147628693
+post_calibration,hybrid_ARX_transferred,"Hybrid ARX, transferred order",common_matched,0.95,7,22,0.772727272727273,1.78199390248062
+post_calibration,hybrid_ARX_transferred,"Hybrid ARX, transferred order",common_matched,0.95,8,22,0.954545454545455,1.84786234571205
+post_calibration,hybrid_ARX_transferred,"Hybrid ARX, transferred order",common_matched,0.95,9,22,1,1.87486619685044
+post_calibration,hybrid_ARX_transferred,"Hybrid ARX, transferred order",common_matched,0.95,10,22,1,1.93232820819523
+post_calibration,hybrid_ARX_transferred,"Hybrid ARX, transferred order",common_matched,0.95,11,22,0.954545454545455,1.93828463449778
+post_calibration,hybrid_ARX_transferred,"Hybrid ARX, transferred order",common_matched,0.95,12,22,0.954545454545455,1.95189491754736
+post_calibration,hybrid_ARX_transferred,"Hybrid ARX, transferred order",common_matched,0.95,13,22,0.954545454545455,1.95123287262728
+post_calibration,hybrid_ARX_transferred,"Hybrid ARX, transferred order",common_matched,0.95,14,22,0.590909090909091,1.85821300115526
+post_calibration,hybrid_ARX_transferred,"Hybrid ARX, transferred order",common_matched,0.9,1,22,0.909090909090909,0.77752003247796
+post_calibration,hybrid_ARX_transferred,"Hybrid ARX, transferred order",common_matched,0.9,2,22,0.863636363636364,1.59305369429431
+post_calibration,hybrid_ARX_transferred,"Hybrid ARX, transferred order",common_matched,0.9,3,22,1,1.83511949692826
+post_calibration,hybrid_ARX_transferred,"Hybrid ARX, transferred order",common_matched,0.9,4,22,0.954545454545455,1.91079313570946
+post_calibration,hybrid_ARX_transferred,"Hybrid ARX, transferred order",common_matched,0.9,5,22,0.954545454545455,1.75597426221605
+post_calibration,hybrid_ARX_transferred,"Hybrid ARX, transferred order",common_matched,0.9,6,22,0.909090909090909,1.59328794388635
+post_calibration,hybrid_ARX_transferred,"Hybrid ARX, transferred order",common_matched,0.9,7,22,0.454545454545455,1.47326362340172
+post_calibration,hybrid_ARX_transferred,"Hybrid ARX, transferred order",common_matched,0.9,8,22,0.954545454545455,1.51773598721424
+post_calibration,hybrid_ARX_transferred,"Hybrid ARX, transferred order",common_matched,0.9,9,22,0.954545454545455,1.53767410790307
+post_calibration,hybrid_ARX_transferred,"Hybrid ARX, transferred order",common_matched,0.9,10,22,1,1.56285056268535
+post_calibration,hybrid_ARX_transferred,"Hybrid ARX, transferred order",common_matched,0.9,11,22,0.954545454545455,1.63090959153407
+post_calibration,hybrid_ARX_transferred,"Hybrid ARX, transferred order",common_matched,0.9,12,22,0.954545454545455,1.61932003201237
+post_calibration,hybrid_ARX_transferred,"Hybrid ARX, transferred order",common_matched,0.9,13,22,0.909090909090909,1.62271669674474
+post_calibration,hybrid_ARX_transferred,"Hybrid ARX, transferred order",common_matched,0.9,14,22,0.454545454545455,1.54208975738794
+post_calibration,hybrid_ARX_transferred,"Hybrid ARX, transferred order",common_matched,0.8,1,22,0.863636363636364,0.604460621693451
+post_calibration,hybrid_ARX_transferred,"Hybrid ARX, transferred order",common_matched,0.8,2,22,0.681818181818182,1.23359094513966
+post_calibration,hybrid_ARX_transferred,"Hybrid ARX, transferred order",common_matched,0.8,3,22,0.954545454545455,1.44306975647122
+post_calibration,hybrid_ARX_transferred,"Hybrid ARX, transferred order",common_matched,0.8,4,22,0.954545454545455,1.45615603020579
+post_calibration,hybrid_ARX_transferred,"Hybrid ARX, transferred order",common_matched,0.8,5,22,0.954545454545455,1.3825743627625
+post_calibration,hybrid_ARX_transferred,"Hybrid ARX, transferred order",common_matched,0.8,6,22,0.909090909090909,1.24940177450412
+post_calibration,hybrid_ARX_transferred,"Hybrid ARX, transferred order",common_matched,0.8,7,22,0.181818181818182,1.16210390367944
+post_calibration,hybrid_ARX_transferred,"Hybrid ARX, transferred order",common_matched,0.8,8,22,0.863636363636364,1.16487515307543
+post_calibration,hybrid_ARX_transferred,"Hybrid ARX, transferred order",common_matched,0.8,9,22,0.727272727272727,1.13593268002349
+post_calibration,hybrid_ARX_transferred,"Hybrid ARX, transferred order",common_matched,0.8,10,22,0.954545454545455,1.19342705856562
+post_calibration,hybrid_ARX_transferred,"Hybrid ARX, transferred order",common_matched,0.8,11,22,0.909090909090909,1.22047280240306
+post_calibration,hybrid_ARX_transferred,"Hybrid ARX, transferred order",common_matched,0.8,12,22,0.954545454545455,1.28464446637145
+post_calibration,hybrid_ARX_transferred,"Hybrid ARX, transferred order",common_matched,0.8,13,22,0.909090909090909,1.24259361546974
+post_calibration,hybrid_ARX_transferred,"Hybrid ARX, transferred order",common_matched,0.8,14,22,0.0454545454545455,1.17054446860114
+post_calibration,hybrid_ARX_transferred,"Hybrid ARX, transferred order",common_matched,0.5,1,22,0.545454545454545,0.295681791965027
+post_calibration,hybrid_ARX_transferred,"Hybrid ARX, transferred order",common_matched,0.5,2,22,0.272727272727273,0.619546972839566
+post_calibration,hybrid_ARX_transferred,"Hybrid ARX, transferred order",common_matched,0.5,3,22,0.772727272727273,0.777855543303159
+post_calibration,hybrid_ARX_transferred,"Hybrid ARX, transferred order",common_matched,0.5,4,22,0.863636363636364,0.793723673567054
+post_calibration,hybrid_ARX_transferred,"Hybrid ARX, transferred order",common_matched,0.5,5,22,0.772727272727273,0.735005412000481
+post_calibration,hybrid_ARX_transferred,"Hybrid ARX, transferred order",common_matched,0.5,6,22,0.727272727272727,0.647964626564583
+post_calibration,hybrid_ARX_transferred,"Hybrid ARX, transferred order",common_matched,0.5,7,22,0.0454545454545455,0.614533592900741
+post_calibration,hybrid_ARX_transferred,"Hybrid ARX, transferred order",common_matched,0.5,8,22,0.545454545454545,0.600463833976897
+post_calibration,hybrid_ARX_transferred,"Hybrid ARX, transferred order",common_matched,0.5,9,22,0.181818181818182,0.599009570731629
+post_calibration,hybrid_ARX_transferred,"Hybrid ARX, transferred order",common_matched,0.5,10,22,0.409090909090909,0.617864880683086
+post_calibration,hybrid_ARX_transferred,"Hybrid ARX, transferred order",common_matched,0.5,11,22,0.636363636363636,0.66917801658999
+post_calibration,hybrid_ARX_transferred,"Hybrid ARX, transferred order",common_matched,0.5,12,22,0.727272727272727,0.681721044090271
+post_calibration,hybrid_ARX_transferred,"Hybrid ARX, transferred order",common_matched,0.5,13,22,0.681818181818182,0.627971708552662
+post_calibration,hybrid_ARX_transferred,"Hybrid ARX, transferred order",common_matched,0.5,14,22,0.0454545454545455,0.613172926799304
+post_calibration,hybrid_AR_selected,"Hybrid AR, empirically selected order",common_matched,0.95,1,22,0.954545454545455,0.712291934346245
+post_calibration,hybrid_AR_selected,"Hybrid AR, empirically selected order",common_matched,0.95,2,22,1,1.38876861760223
+post_calibration,hybrid_AR_selected,"Hybrid AR, empirically selected order",common_matched,0.95,3,22,0.954545454545455,1.32676771998585
+post_calibration,hybrid_AR_selected,"Hybrid AR, empirically selected order",common_matched,0.95,4,22,0.909090909090909,1.03378956389718
+post_calibration,hybrid_AR_selected,"Hybrid AR, empirically selected order",common_matched,0.95,5,22,0.818181818181818,0.976967677289315
+post_calibration,hybrid_AR_selected,"Hybrid AR, empirically selected order",common_matched,0.95,6,22,0.772727272727273,0.677709046160167
+post_calibration,hybrid_AR_selected,"Hybrid AR, empirically selected order",common_matched,0.95,7,22,0.818181818181818,0.425934600912735
+post_calibration,hybrid_AR_selected,"Hybrid AR, empirically selected order",common_matched,0.95,8,22,0.863636363636364,0.838777324848749
+post_calibration,hybrid_AR_selected,"Hybrid AR, empirically selected order",common_matched,0.95,9,22,1,1.71410653104876
+post_calibration,hybrid_AR_selected,"Hybrid AR, empirically selected order",common_matched,0.95,10,22,0.954545454545455,1.76052449068625
+post_calibration,hybrid_AR_selected,"Hybrid AR, empirically selected order",common_matched,0.95,11,22,0.909090909090909,1.37551267035967
+post_calibration,hybrid_AR_selected,"Hybrid AR, empirically selected order",common_matched,0.95,12,22,0.863636363636364,1.27987190140373
+post_calibration,hybrid_AR_selected,"Hybrid AR, empirically selected order",common_matched,0.95,13,22,0.909090909090909,0.898037506747834
+post_calibration,hybrid_AR_selected,"Hybrid AR, empirically selected order",common_matched,0.95,14,22,0.727272727272727,0.620094337863229
+post_calibration,hybrid_AR_selected,"Hybrid AR, empirically selected order",common_matched,0.9,1,22,0.954545454545455,0.512071705635427
+post_calibration,hybrid_AR_selected,"Hybrid AR, empirically selected order",common_matched,0.9,2,22,0.954545454545455,1.03962946386715
+post_calibration,hybrid_AR_selected,"Hybrid AR, empirically selected order",common_matched,0.9,3,22,0.863636363636364,1.07225814755686
+post_calibration,hybrid_AR_selected,"Hybrid AR, empirically selected order",common_matched,0.9,4,22,0.863636363636364,0.819753811513281
+post_calibration,hybrid_AR_selected,"Hybrid AR, empirically selected order",common_matched,0.9,5,22,0.818181818181818,0.767082219685847
+post_calibration,hybrid_AR_selected,"Hybrid AR, empirically selected order",common_matched,0.9,6,22,0.727272727272727,0.53086143697373
+post_calibration,hybrid_AR_selected,"Hybrid AR, empirically selected order",common_matched,0.9,7,22,0.681818181818182,0.336642055705371
+post_calibration,hybrid_AR_selected,"Hybrid AR, empirically selected order",common_matched,0.9,8,22,0.863636363636364,0.68548221126385
+post_calibration,hybrid_AR_selected,"Hybrid AR, empirically selected order",common_matched,0.9,9,22,1,1.3558973450521
+post_calibration,hybrid_AR_selected,"Hybrid AR, empirically selected order",common_matched,0.9,10,22,0.954545454545455,1.44254902246955
+post_calibration,hybrid_AR_selected,"Hybrid AR, empirically selected order",common_matched,0.9,11,22,0.909090909090909,1.05640234067421
+post_calibration,hybrid_AR_selected,"Hybrid AR, empirically selected order",common_matched,0.9,12,22,0.863636363636364,1.03447371054262
+post_calibration,hybrid_AR_selected,"Hybrid AR, empirically selected order",common_matched,0.9,13,22,0.863636363636364,0.733498085627204
+post_calibration,hybrid_AR_selected,"Hybrid AR, empirically selected order",common_matched,0.9,14,22,0.636363636363636,0.49556409747924
+post_calibration,hybrid_AR_selected,"Hybrid AR, empirically selected order",common_matched,0.8,1,22,0.863636363636364,0.37006709571444
+post_calibration,hybrid_AR_selected,"Hybrid AR, empirically selected order",common_matched,0.8,2,22,0.909090909090909,0.776448486990267
+post_calibration,hybrid_AR_selected,"Hybrid AR, empirically selected order",common_matched,0.8,3,22,0.818181818181818,0.762714749967433
+post_calibration,hybrid_AR_selected,"Hybrid AR, empirically selected order",common_matched,0.8,4,22,0.818181818181818,0.624297739655514
+post_calibration,hybrid_AR_selected,"Hybrid AR, empirically selected order",common_matched,0.8,5,22,0.681818181818182,0.572658908216846
+post_calibration,hybrid_AR_selected,"Hybrid AR, empirically selected order",common_matched,0.8,6,22,0.636363636363636,0.407115512260132
+post_calibration,hybrid_AR_selected,"Hybrid AR, empirically selected order",common_matched,0.8,7,22,0.590909090909091,0.252658874511641
+post_calibration,hybrid_AR_selected,"Hybrid AR, empirically selected order",common_matched,0.8,8,22,0.818181818181818,0.516341099090608
+post_calibration,hybrid_AR_selected,"Hybrid AR, empirically selected order",common_matched,0.8,9,22,1,1.00103480103062
+post_calibration,hybrid_AR_selected,"Hybrid AR, empirically selected order",common_matched,0.8,10,22,0.863636363636364,1.10539990584186
+post_calibration,hybrid_AR_selected,"Hybrid AR, empirically selected order",common_matched,0.8,11,22,0.909090909090909,0.802570208329921
+post_calibration,hybrid_AR_selected,"Hybrid AR, empirically selected order",common_matched,0.8,12,22,0.772727272727273,0.764474887608049
+post_calibration,hybrid_AR_selected,"Hybrid AR, empirically selected order",common_matched,0.8,13,22,0.818181818181818,0.560699846659176
+post_calibration,hybrid_AR_selected,"Hybrid AR, empirically selected order",common_matched,0.8,14,22,0.5,0.379592578473011
+post_calibration,hybrid_AR_selected,"Hybrid AR, empirically selected order",common_matched,0.5,1,22,0.5,0.179292179114124
+post_calibration,hybrid_AR_selected,"Hybrid AR, empirically selected order",common_matched,0.5,2,22,0.590909090909091,0.378880987309907
+post_calibration,hybrid_AR_selected,"Hybrid AR, empirically selected order",common_matched,0.5,3,22,0.636363636363636,0.377399297709529
+post_calibration,hybrid_AR_selected,"Hybrid AR, empirically selected order",common_matched,0.5,4,22,0.636363636363636,0.310432561904424
+post_calibration,hybrid_AR_selected,"Hybrid AR, empirically selected order",common_matched,0.5,5,22,0.545454545454545,0.288722729432972
+post_calibration,hybrid_AR_selected,"Hybrid AR, empirically selected order",common_matched,0.5,6,22,0.454545454545455,0.194886326019404
+post_calibration,hybrid_AR_selected,"Hybrid AR, empirically selected order",common_matched,0.5,7,22,0.318181818181818,0.122391072185871
+post_calibration,hybrid_AR_selected,"Hybrid AR, empirically selected order",common_matched,0.5,8,22,0.545454545454545,0.268083666621018
+post_calibration,hybrid_AR_selected,"Hybrid AR, empirically selected order",common_matched,0.5,9,22,0.545454545454545,0.499451043442739
+post_calibration,hybrid_AR_selected,"Hybrid AR, empirically selected order",common_matched,0.5,10,22,0.636363636363636,0.525374319564092
+post_calibration,hybrid_AR_selected,"Hybrid AR, empirically selected order",common_matched,0.5,11,22,0.636363636363636,0.421032272233954
+post_calibration,hybrid_AR_selected,"Hybrid AR, empirically selected order",common_matched,0.5,12,22,0.636363636363636,0.385941527658151
+post_calibration,hybrid_AR_selected,"Hybrid AR, empirically selected order",common_matched,0.5,13,22,0.636363636363636,0.293559921352897
+post_calibration,hybrid_AR_selected,"Hybrid AR, empirically selected order",common_matched,0.5,14,22,0.181818181818182,0.191953435365852
+post_calibration,hybrid_ARX_selected,"Hybrid ARX, empirically selected order",common_matched,0.95,1,22,0.954545454545455,0.675484321029544
+post_calibration,hybrid_ARX_selected,"Hybrid ARX, empirically selected order",common_matched,0.95,2,22,0.954545454545455,1.35400301579181
+post_calibration,hybrid_ARX_selected,"Hybrid ARX, empirically selected order",common_matched,0.95,3,22,0.909090909090909,1.27914008342698
+post_calibration,hybrid_ARX_selected,"Hybrid ARX, empirically selected order",common_matched,0.95,4,22,0.909090909090909,0.987148389574351
+post_calibration,hybrid_ARX_selected,"Hybrid ARX, empirically selected order",common_matched,0.95,5,22,0.818181818181818,0.924279071800015
+post_calibration,hybrid_ARX_selected,"Hybrid ARX, empirically selected order",common_matched,0.95,6,22,0.818181818181818,0.653810356174408
+post_calibration,hybrid_ARX_selected,"Hybrid ARX, empirically selected order",common_matched,0.95,7,22,0.818181818181818,0.402626561186775
+post_calibration,hybrid_ARX_selected,"Hybrid ARX, empirically selected order",common_matched,0.95,8,22,0.909090909090909,0.762817275709693
+post_calibration,hybrid_ARX_selected,"Hybrid ARX, empirically selected order",common_matched,0.95,9,22,1,1.57162395962318
+post_calibration,hybrid_ARX_selected,"Hybrid ARX, empirically selected order",common_matched,0.95,10,22,0.909090909090909,1.63712124743835
+post_calibration,hybrid_ARX_selected,"Hybrid ARX, empirically selected order",common_matched,0.95,11,22,0.909090909090909,1.26366154459095
+post_calibration,hybrid_ARX_selected,"Hybrid ARX, empirically selected order",common_matched,0.95,12,22,0.863636363636364,1.17098381896542
+post_calibration,hybrid_ARX_selected,"Hybrid ARX, empirically selected order",common_matched,0.95,13,22,0.863636363636364,0.831381789756687
+post_calibration,hybrid_ARX_selected,"Hybrid ARX, empirically selected order",common_matched,0.95,14,22,0.772727272727273,0.566982130149878
+post_calibration,hybrid_ARX_selected,"Hybrid ARX, empirically selected order",common_matched,0.9,1,22,0.909090909090909,0.486552625099867
+post_calibration,hybrid_ARX_selected,"Hybrid ARX, empirically selected order",common_matched,0.9,2,22,0.954545454545455,0.989659074027734
+post_calibration,hybrid_ARX_selected,"Hybrid ARX, empirically selected order",common_matched,0.9,3,22,0.863636363636364,1.0306429753553
+post_calibration,hybrid_ARX_selected,"Hybrid ARX, empirically selected order",common_matched,0.9,4,22,0.863636363636364,0.782051875632918
+post_calibration,hybrid_ARX_selected,"Hybrid ARX, empirically selected order",common_matched,0.9,5,22,0.818181818181818,0.734896182412767
+post_calibration,hybrid_ARX_selected,"Hybrid ARX, empirically selected order",common_matched,0.9,6,22,0.727272727272727,0.511477448504286
+post_calibration,hybrid_ARX_selected,"Hybrid ARX, empirically selected order",common_matched,0.9,7,22,0.636363636363636,0.31737506744803
+post_calibration,hybrid_ARX_selected,"Hybrid ARX, empirically selected order",common_matched,0.9,8,22,0.909090909090909,0.630080128222719
+post_calibration,hybrid_ARX_selected,"Hybrid ARX, empirically selected order",common_matched,0.9,9,22,1,1.26917601928032
+post_calibration,hybrid_ARX_selected,"Hybrid ARX, empirically selected order",common_matched,0.9,10,22,0.909090909090909,1.33729392957586
+post_calibration,hybrid_ARX_selected,"Hybrid ARX, empirically selected order",common_matched,0.9,11,22,0.909090909090909,0.973342415881171
+post_calibration,hybrid_ARX_selected,"Hybrid ARX, empirically selected order",common_matched,0.9,12,22,0.818181818181818,0.944724684705832
+post_calibration,hybrid_ARX_selected,"Hybrid ARX, empirically selected order",common_matched,0.9,13,22,0.863636363636364,0.681144372385798
+post_calibration,hybrid_ARX_selected,"Hybrid ARX, empirically selected order",common_matched,0.9,14,22,0.636363636363636,0.451230423230911
+post_calibration,hybrid_ARX_selected,"Hybrid ARX, empirically selected order",common_matched,0.8,1,22,0.818181818181818,0.354942535480532
+post_calibration,hybrid_ARX_selected,"Hybrid ARX, empirically selected order",common_matched,0.8,2,22,0.863636363636364,0.757049088359039
+post_calibration,hybrid_ARX_selected,"Hybrid ARX, empirically selected order",common_matched,0.8,3,22,0.863636363636364,0.741418126713818
+post_calibration,hybrid_ARX_selected,"Hybrid ARX, empirically selected order",common_matched,0.8,4,22,0.818181818181818,0.598018281852089
+post_calibration,hybrid_ARX_selected,"Hybrid ARX, empirically selected order",common_matched,0.8,5,22,0.772727272727273,0.547952288873611
+post_calibration,hybrid_ARX_selected,"Hybrid ARX, empirically selected order",common_matched,0.8,6,22,0.590909090909091,0.390556798446399
+post_calibration,hybrid_ARX_selected,"Hybrid ARX, empirically selected order",common_matched,0.8,7,22,0.590909090909091,0.239723217380206
+post_calibration,hybrid_ARX_selected,"Hybrid ARX, empirically selected order",common_matched,0.8,8,22,0.772727272727273,0.475284221049947
+post_calibration,hybrid_ARX_selected,"Hybrid ARX, empirically selected order",common_matched,0.8,9,22,0.772727272727273,0.925789791817204
+post_calibration,hybrid_ARX_selected,"Hybrid ARX, empirically selected order",common_matched,0.8,10,22,0.863636363636364,1.02986007881767
+post_calibration,hybrid_ARX_selected,"Hybrid ARX, empirically selected order",common_matched,0.8,11,22,0.863636363636364,0.735800113446011
+post_calibration,hybrid_ARX_selected,"Hybrid ARX, empirically selected order",common_matched,0.8,12,22,0.727272727272727,0.70366765233737
+post_calibration,hybrid_ARX_selected,"Hybrid ARX, empirically selected order",common_matched,0.8,13,22,0.818181818181818,0.522372296720649
+post_calibration,hybrid_ARX_selected,"Hybrid ARX, empirically selected order",common_matched,0.8,14,22,0.636363636363636,0.344118830934394
+post_calibration,hybrid_ARX_selected,"Hybrid ARX, empirically selected order",common_matched,0.5,1,22,0.5,0.172005167163735
+post_calibration,hybrid_ARX_selected,"Hybrid ARX, empirically selected order",common_matched,0.5,2,22,0.454545454545455,0.360669150897682
+post_calibration,hybrid_ARX_selected,"Hybrid ARX, empirically selected order",common_matched,0.5,3,22,0.590909090909091,0.362975554547847
+post_calibration,hybrid_ARX_selected,"Hybrid ARX, empirically selected order",common_matched,0.5,4,22,0.636363636363636,0.299088109797345
+post_calibration,hybrid_ARX_selected,"Hybrid ARX, empirically selected order",common_matched,0.5,5,22,0.5,0.276819107466385
+post_calibration,hybrid_ARX_selected,"Hybrid ARX, empirically selected order",common_matched,0.5,6,22,0.363636363636364,0.190170846855577
+post_calibration,hybrid_ARX_selected,"Hybrid ARX, empirically selected order",common_matched,0.5,7,22,0.454545454545455,0.117768153566727
+post_calibration,hybrid_ARX_selected,"Hybrid ARX, empirically selected order",common_matched,0.5,8,22,0.545454545454545,0.247028963228613
+post_calibration,hybrid_ARX_selected,"Hybrid ARX, empirically selected order",common_matched,0.5,9,22,0.454545454545455,0.47484147896815
+post_calibration,hybrid_ARX_selected,"Hybrid ARX, empirically selected order",common_matched,0.5,10,22,0.681818181818182,0.498060835098816
+post_calibration,hybrid_ARX_selected,"Hybrid ARX, empirically selected order",common_matched,0.5,11,22,0.727272727272727,0.383238021271068
+post_calibration,hybrid_ARX_selected,"Hybrid ARX, empirically selected order",common_matched,0.5,12,22,0.681818181818182,0.361028214794038
+post_calibration,hybrid_ARX_selected,"Hybrid ARX, empirically selected order",common_matched,0.5,13,22,0.636363636363636,0.274956260034261
+post_calibration,hybrid_ARX_selected,"Hybrid ARX, empirically selected order",common_matched,0.5,14,22,0.272727272727273,0.173193951868321

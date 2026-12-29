@@ -1,33 +1,49 @@
-Method,MethodName,Population,NominalCoverage,NumOrigins,EmpiricalCoverage,MeanIntervalWidth
-hybrid_AR_transferred,"Hybrid AR, transferred order",method_specific,0.95,152,0.942669172932331,1.70018221007942
-hybrid_AR_transferred,"Hybrid AR, transferred order",method_specific,0.9,152,0.914003759398496,1.39664137695382
-hybrid_AR_transferred,"Hybrid AR, transferred order",method_specific,0.8,152,0.835526315789474,1.05980492666269
-hybrid_AR_transferred,"Hybrid AR, transferred order",method_specific,0.5,152,0.545582706766917,0.541803790027541
-hybrid_AR_local,"Hybrid AR, local order",method_specific,0.95,152,0.909774436090226,1.08523832550109
-hybrid_AR_local,"Hybrid AR, local order",method_specific,0.9,152,0.87687969924812,0.867222392957103
-hybrid_AR_local,"Hybrid AR, local order",method_specific,0.8,152,0.803101503759398,0.647634144676829
-hybrid_AR_local,"Hybrid AR, local order",method_specific,0.5,152,0.554041353383459,0.327587615834908
-hybrid_ARX_transferred,"Hybrid ARX, transferred order",method_specific,0.95,152,0.93843984962406,1.85711437369378
-hybrid_ARX_transferred,"Hybrid ARX, transferred order",method_specific,0.9,152,0.890977443609023,1.53646085994247
-hybrid_ARX_transferred,"Hybrid ARX, transferred order",method_specific,0.8,152,0.784774436090226,1.18217550142453
-hybrid_ARX_transferred,"Hybrid ARX, transferred order",method_specific,0.5,152,0.50187969924812,0.615229568933389
-hybrid_ARX_local,"Hybrid ARX, local order",method_specific,0.95,152,0.904605263157895,1.02170043321649
-hybrid_ARX_local,"Hybrid ARX, local order",method_specific,0.9,152,0.87218045112782,0.815287102109454
-hybrid_ARX_local,"Hybrid ARX, local order",method_specific,0.8,152,0.801691729323308,0.609822192148723
-hybrid_ARX_local,"Hybrid ARX, local order",method_specific,0.5,152,0.535714285714286,0.308247677864815
-hybrid_AR_transferred,"Hybrid AR, transferred order",common_matched,0.95,152,0.942669172932331,1.70018221007942
-hybrid_AR_transferred,"Hybrid AR, transferred order",common_matched,0.9,152,0.914003759398496,1.39664137695382
-hybrid_AR_transferred,"Hybrid AR, transferred order",common_matched,0.8,152,0.835526315789474,1.05980492666269
-hybrid_AR_transferred,"Hybrid AR, transferred order",common_matched,0.5,152,0.545582706766917,0.541803790027541
-hybrid_AR_local,"Hybrid AR, local order",common_matched,0.95,152,0.909774436090226,1.08523832550109
-hybrid_AR_local,"Hybrid AR, local order",common_matched,0.9,152,0.87687969924812,0.867222392957103
-hybrid_AR_local,"Hybrid AR, local order",common_matched,0.8,152,0.803101503759398,0.647634144676829
-hybrid_AR_local,"Hybrid AR, local order",common_matched,0.5,152,0.554041353383459,0.327587615834908
-hybrid_ARX_transferred,"Hybrid ARX, transferred order",common_matched,0.95,152,0.93843984962406,1.85711437369378
-hybrid_ARX_transferred,"Hybrid ARX, transferred order",common_matched,0.9,152,0.890977443609023,1.53646085994247
-hybrid_ARX_transferred,"Hybrid ARX, transferred order",common_matched,0.8,152,0.784774436090226,1.18217550142453
-hybrid_ARX_transferred,"Hybrid ARX, transferred order",common_matched,0.5,152,0.50187969924812,0.615229568933389
-hybrid_ARX_local,"Hybrid ARX, local order",common_matched,0.95,152,0.904605263157895,1.02170043321649
-hybrid_ARX_local,"Hybrid ARX, local order",common_matched,0.9,152,0.87218045112782,0.815287102109454
-hybrid_ARX_local,"Hybrid ARX, local order",common_matched,0.8,152,0.801691729323308,0.609822192148723
-hybrid_ARX_local,"Hybrid ARX, local order",common_matched,0.5,152,0.535714285714286,0.308247677864815
+Assessment,Method,MethodName,Population,NominalCoverage,NumOrigins,EmpiricalCoverage,MeanIntervalWidth
+full_period,hybrid_AR_transferred,"Hybrid AR, transferred order",method_specific,0.95,54,0.933862433862434,1.63346391325165
+full_period,hybrid_AR_transferred,"Hybrid AR, transferred order",method_specific,0.9,54,0.891534391534392,1.33897667395996
+full_period,hybrid_AR_transferred,"Hybrid AR, transferred order",method_specific,0.8,54,0.80026455026455,1.01202725815029
+full_period,hybrid_AR_transferred,"Hybrid AR, transferred order",method_specific,0.5,54,0.518518518518518,0.520119763804215
+full_period,hybrid_ARX_transferred,"Hybrid ARX, transferred order",method_specific,0.95,54,0.894179894179894,1.8229126239824
+full_period,hybrid_ARX_transferred,"Hybrid ARX, transferred order",method_specific,0.9,54,0.841269841269841,1.51313120329507
+full_period,hybrid_ARX_transferred,"Hybrid ARX, transferred order",method_specific,0.8,54,0.724867724867725,1.15635014997872
+full_period,hybrid_ARX_transferred,"Hybrid ARX, transferred order",method_specific,0.5,54,0.453703703703704,0.603632460756933
+full_period,hybrid_AR_transferred,"Hybrid AR, transferred order",common_matched,0.95,54,0.933862433862434,1.63346391325165
+full_period,hybrid_AR_transferred,"Hybrid AR, transferred order",common_matched,0.9,54,0.891534391534392,1.33897667395996
+full_period,hybrid_AR_transferred,"Hybrid AR, transferred order",common_matched,0.8,54,0.80026455026455,1.01202725815029
+full_period,hybrid_AR_transferred,"Hybrid AR, transferred order",common_matched,0.5,54,0.518518518518518,0.520119763804215
+full_period,hybrid_ARX_transferred,"Hybrid ARX, transferred order",common_matched,0.95,54,0.894179894179894,1.8229126239824
+full_period,hybrid_ARX_transferred,"Hybrid ARX, transferred order",common_matched,0.9,54,0.841269841269841,1.51313120329507
+full_period,hybrid_ARX_transferred,"Hybrid ARX, transferred order",common_matched,0.8,54,0.724867724867725,1.15635014997872
+full_period,hybrid_ARX_transferred,"Hybrid ARX, transferred order",common_matched,0.5,54,0.453703703703704,0.603632460756933
+post_calibration,hybrid_AR_transferred,"Hybrid AR, transferred order",method_specific,0.95,22,0.935064935064935,1.69156110422844
+post_calibration,hybrid_AR_transferred,"Hybrid AR, transferred order",method_specific,0.9,22,0.909090909090909,1.40129397163683
+post_calibration,hybrid_AR_transferred,"Hybrid AR, transferred order",method_specific,0.8,22,0.827922077922078,1.05526280199551
+post_calibration,hybrid_AR_transferred,"Hybrid AR, transferred order",method_specific,0.5,22,0.529220779220779,0.531363913292231
+post_calibration,hybrid_ARX_transferred,"Hybrid ARX, transferred order",method_specific,0.95,22,0.925324675324675,1.89343402489893
+post_calibration,hybrid_ARX_transferred,"Hybrid ARX, transferred order",method_specific,0.9,22,0.873376623376623,1.56945063745685
+post_calibration,hybrid_ARX_transferred,"Hybrid ARX, transferred order",method_specific,0.8,22,0.775974025974026,1.21027483135472
+post_calibration,hybrid_ARX_transferred,"Hybrid ARX, transferred order",method_specific,0.5,22,0.516233766233766,0.635263828183175
+post_calibration,hybrid_AR_selected,"Hybrid AR, empirically selected order",method_specific,0.95,22,0.88961038961039,1.07351099451085
+post_calibration,hybrid_AR_selected,"Hybrid AR, empirically selected order",method_specific,0.9,22,0.853896103896104,0.848726118146174
+post_calibration,hybrid_AR_selected,"Hybrid AR, empirically selected order",method_specific,0.8,22,0.785714285714286,0.635433906739251
+post_calibration,hybrid_AR_selected,"Hybrid AR, empirically selected order",method_specific,0.5,22,0.535714285714286,0.316957238565352
+post_calibration,hybrid_ARX_selected,"Hybrid ARX, empirically selected order",method_specific,0.95,22,0.886363636363636,1.00579025465843
+post_calibration,hybrid_ARX_selected,"Hybrid ARX, empirically selected order",method_specific,0.9,22,0.844155844155844,0.795689087268822
+post_calibration,hybrid_ARX_selected,"Hybrid ARX, empirically selected order",method_specific,0.8,22,0.769480519480519,0.597610951587781
+post_calibration,hybrid_ARX_selected,"Hybrid ARX, empirically selected order",method_specific,0.5,22,0.535714285714286,0.299417415397041
+post_calibration,hybrid_AR_transferred,"Hybrid AR, transferred order",common_matched,0.95,22,0.935064935064935,1.69156110422844
+post_calibration,hybrid_AR_transferred,"Hybrid AR, transferred order",common_matched,0.9,22,0.909090909090909,1.40129397163683
+post_calibration,hybrid_AR_transferred,"Hybrid AR, transferred order",common_matched,0.8,22,0.827922077922078,1.05526280199551
+post_calibration,hybrid_AR_transferred,"Hybrid AR, transferred order",common_matched,0.5,22,0.529220779220779,0.531363913292231
+post_calibration,hybrid_ARX_transferred,"Hybrid ARX, transferred order",common_matched,0.95,22,0.925324675324675,1.89343402489893
+post_calibration,hybrid_ARX_transferred,"Hybrid ARX, transferred order",common_matched,0.9,22,0.873376623376623,1.56945063745685
+post_calibration,hybrid_ARX_transferred,"Hybrid ARX, transferred order",common_matched,0.8,22,0.775974025974026,1.21027483135472
+post_calibration,hybrid_ARX_transferred,"Hybrid ARX, transferred order",common_matched,0.5,22,0.516233766233766,0.635263828183175
+post_calibration,hybrid_AR_selected,"Hybrid AR, empirically selected order",common_matched,0.95,22,0.88961038961039,1.07351099451085
+post_calibration,hybrid_AR_selected,"Hybrid AR, empirically selected order",common_matched,0.9,22,0.853896103896104,0.848726118146174
+post_calibration,hybrid_AR_selected,"Hybrid AR, empirically selected order",common_matched,0.8,22,0.785714285714286,0.635433906739251
+post_calibration,hybrid_AR_selected,"Hybrid AR, empirically selected order",common_matched,0.5,22,0.535714285714286,0.316957238565352
+post_calibration,hybrid_ARX_selected,"Hybrid ARX, empirically selected order",common_matched,0.95,22,0.886363636363636,1.00579025465843
+post_calibration,hybrid_ARX_selected,"Hybrid ARX, empirically selected order",common_matched,0.9,22,0.844155844155844,0.795689087268822
+post_calibration,hybrid_ARX_selected,"Hybrid ARX, empirically selected order",common_matched,0.8,22,0.769480519480519,0.597610951587781
+post_calibration,hybrid_ARX_selected,"Hybrid ARX, empirically selected order",common_matched,0.5,22,0.535714285714286,0.299417415397041

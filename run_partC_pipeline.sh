@@ -34,11 +34,16 @@ Description:
 
   The pipeline prepares the Swedish WHO COVID-19 incidence series and
   reconstructs the SIRS states and effective Rt of the calibration period by
-  causal inversion, selects local model orders on the calibration period,
-  generates the evaluation forecasts of the hybrid models and the forecasting
-  references, evaluates them against reported incidence and reconstructed Rt,
-  and generates the Part C figures. Each stage reads the artifacts saved by
-  the preceding stages, and the pipeline stops at the first failed stage.
+  causal inversion, and selects empirical model orders at the weekly origins
+  of the calibration period, independently of the orders transferred from
+  Part A. It then forecasts at weekly origins with expanding estimation
+  windows: the transferred-order hybrid models and the calibration-free
+  references over the full period, and the models of empirically selected
+  order after the calibration period. The forecasts are evaluated against
+  reported incidence and reconstructed Rt, separately for the full period and
+  for the matched post-calibration origins, and the Part C figures are
+  generated. Each stage reads the artifacts saved by the preceding stages, and
+  the pipeline stops at the first failed stage.
 
   The pipeline expects the WHO dataset and its provenance metadata:
     data/partC/raw/WHO-COVID-19-global-daily-data.csv
@@ -377,14 +382,14 @@ run_matlab_script \
 run_matlab_script \
   2 \
   "partC_02_select_local_orders" \
-  "Select local model orders" \
-  "Selecting Part C local model orders"
+  "Select empirical model orders" \
+  "Selecting Part C empirical model orders"
 
 run_matlab_script \
   3 \
   "partC_03_run_forecasts" \
-  "Generate evaluation forecasts" \
-  "Generating Part C evaluation forecasts"
+  "Generate weekly forecasts" \
+  "Generating Part C weekly forecasts"
 
 run_matlab_script \
   4 \

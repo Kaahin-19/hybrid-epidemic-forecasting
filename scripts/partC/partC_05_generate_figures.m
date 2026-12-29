@@ -3,9 +3,10 @@
 %   Description:
 %       Exports the Part C thesis figures from the saved preparation, forecast,
 %       and evaluation artifacts. The figures show the reported incidence with
-%       the reconstructed effective Rt, the forecast errors by lead on common
-%       matched origins, and the incidence forecasts issued a fixed number of
-%       days ahead. Unavailable forecasts are left as gaps.
+%       the reconstructed effective Rt and, separately for the full empirical
+%       and the post-calibration assessment, the forecast errors by lead on
+%       common matched origins and the incidence forecasts issued a fixed number
+%       of days ahead. Unavailable forecasts are left as gaps.
 %
 %   Workflow:
 %       1. Initialize the configuration and shared styling.
@@ -33,23 +34,25 @@ evaluation = load(cfg.output.evaluation_artifact_path, 'support', 'tables');
 methods = local_method_style([artifact.forecasts.method_id].', [artifact.forecasts.method_name].');
 
 %% 3. Figures
-local_figure_history(prepared, artifact.history, cfg.study, style, fullfile(cfg.output.fig_dir, 'partC_05_empirical_history.pdf'));
+local_figure_history(prepared, artifact.history, evaluation.support.origin_dates(1), cfg.study, style, fullfile(cfg.output.fig_dir, 'partC_05_empirical_history.pdf'));
 
-if any(evaluation.support.incidence_common) && any(evaluation.support.rt_common)
-    local_figure_lead_errors(evaluation.tables, methods, style, fullfile(cfg.output.fig_dir, 'partC_05_errors_by_lead.pdf'));
-else
-    fprintf('Errors by lead not drawn: no common matched origins.\n');
-end
+for assessment = evaluation.support.assessments.'
+    if any(assessment.incidence_common) && any(assessment.rt_common)
+        local_figure_lead_errors(evaluation.tables, assessment.assessment_id, methods, style, fullfile(cfg.output.fig_dir, sprintf('partC_05_errors_by_lead_%s.pdf', assessment.assessment_id)));
+    else
+        fprintf('%s: errors by lead not drawn, no common matched origins.\n', assessment.assessment_name);
+    end
 
-for lead = cfg.visualization.fixed_leads.'
-    local_figure_fixed_lead(artifact, evaluation.support.incidence_evaluable, lead, methods, style, fullfile(cfg.output.fig_dir, sprintf('partC_05_incidence_forecasts_%d_days_ahead.pdf', lead)));
+    for lead = cfg.visualization.fixed_leads.'
+        local_figure_fixed_lead(artifact, assessment, evaluation.support.incidence_evaluable, lead, cfg.study.calibration_end_date, methods, style, fullfile(cfg.output.fig_dir, sprintf('partC_05_incidence_forecasts_%d_days_ahead_%s.pdf', lead, assessment.assessment_id)));
+    end
 end
 
 fprintf('Figures saved to: %s\n', cfg.output.fig_dir);
 fprintf('=== Part C Figure Generation Complete ===\n\n');
 
 %% 4. Local Functions
-function local_figure_history(prepared, history, study, style, output_path)
+function local_figure_history(prepared, history, first_origin_date, study, style, output_path)
 %LOCAL_FIGURE_HISTORY Reported incidence and reconstructed effective Rt over the study period.
 fig = figure('Visible', 'off', 'Units', 'centimeters', 'Position', [2, 2, 17.0, 11.0], 'Color', 'w');
 tl = tiledlayout(fig, 2, 1, 'Padding', 'compact', 'TileSpacing', 'compact');
@@ -72,9 +75,10 @@ for p = 1:numel(panels)
     ax.YAxis.Exponent = 0;
     xticks(ax, datetime(2020, 4, 1):calmonths(2):study.end_date);
     xtickformat(ax, 'MMM yyyy');
-    xline(ax, study.calibration_end_date, ':', 'Color', [0.3, 0.3, 0.3], 'LineWidth', 1.0, 'HandleVisibility', 'off');
-    local_period_label(ax, study.start_date, study.calibration_end_date, "Calibration period", style);
-    local_period_label(ax, study.calibration_end_date, study.end_date, "Evaluation period", style);
+    xline(ax, [first_origin_date, study.calibration_end_date], ':', 'Color', [0.3, 0.3, 0.3], 'LineWidth', 1.0, 'HandleVisibility', 'off');
+    local_period_label(ax, study.start_date, first_origin_date, "Initial history", style);
+    local_period_label(ax, first_origin_date, study.calibration_end_date, "Calibration period", style);
+    local_period_label(ax, study.calibration_end_date, study.end_date, "Post-calibration period", style);
 end
 
 exportgraphics(fig, output_path, 'ContentType', 'vector');
@@ -87,16 +91,16 @@ y_limits = ylim(ax);
 text(ax, first_date + (last_date - first_date) / 2, y_limits(2) - 0.03 * diff(y_limits), label, 'HorizontalAlignment', 'center', 'VerticalAlignment', 'top', 'FontName', style.font_name, 'FontSize', style.tick_font_size, 'Color', [0.3, 0.3, 0.3]);
 end
 
-function local_figure_lead_errors(tables, methods, style, output_path)
-%LOCAL_FIGURE_LEAD_ERRORS Incidence MAE and effective-Rt WIS by lead on common matched origins.
+function local_figure_lead_errors(tables, assessment_id, methods, style, output_path)
+%LOCAL_FIGURE_LEAD_ERRORS Incidence MAE and effective-Rt WIS by lead on the common matched origins of one assessment.
 fig = figure('Visible', 'off', 'Units', 'centimeters', 'Position', [2, 2, 17.0, 10.0], 'Color', 'w');
 tl = tiledlayout(fig, 1, 2, 'Padding', 'compact', 'TileSpacing', 'compact');
 
-panels = struct('rows', {tables.daily_incidence_by_lead, tables.reproduction_number_by_lead}, 'metric', {"MAE", "WIS"}, 'title', {"Reported incidence", "Reconstructed {\itR}_t"}, 'y_label', {"MAE (cases per day)", "Mean WIS"});
+panels = struct('rows', {tables.daily_incidence_by_lead, tables.reproduction_number_by_lead}, 'metric', {"MAE", "WIS"}, 'title', {"Reported incidence", "Reconstructed {\itR}_t"}, 'y_label', {"MAE (cases per day, log scale)", "Mean WIS (log scale)"});
 
 for p = 1:numel(panels)
     ax = nexttile(tl);
-    rows = panels(p).rows(panels(p).rows.Population == "common_matched", :);
+    rows = panels(p).rows(panels(p).rows.Assessment == assessment_id & panels(p).rows.Population == "common_matched", :);
     drawn = find(ismember([methods.method_id], unique(rows.Method)));
     series = repmat(local_series_template(), numel(drawn), 1);
 
@@ -115,7 +119,7 @@ for p = 1:numel(panels)
     title(ax, panels(p).title, 'FontName', style.font_name, 'FontSize', style.panel_font_size, 'FontWeight', 'normal', 'Interpreter', 'tex');
 
     if p == 1
-        lg = legend(ax, handles, labels, 'Interpreter', 'tex', 'FontName', style.font_name, 'FontSize', style.legend_font_size, 'Box', 'off', 'Orientation', 'horizontal', 'NumColumns', 3);
+        lg = legend(ax, handles, labels, 'Interpreter', 'tex', 'FontName', style.font_name, 'FontSize', style.legend_font_size, 'Box', 'off', 'Orientation', 'horizontal', 'NumColumns', 2);
         lg.Layout.Tile = 'north';
     end
 end
@@ -125,18 +129,20 @@ exportgraphics(fig, output_path, 'ContentType', 'vector');
 close(fig);
 end
 
-function local_figure_fixed_lead(artifact, evaluable, lead, methods, style, output_path)
-%LOCAL_FIGURE_FIXED_LEAD Incidence forecasts issued a fixed number of days before every target date.
-dates = artifact.target_dates(lead, :).';
-observed = artifact.targets.incidence_reported(lead, :).';
+function local_figure_fixed_lead(artifact, assessment, evaluable, lead, calibration_end_date, methods, style, output_path)
+%LOCAL_FIGURE_FIXED_LEAD Incidence forecasts of one assessment issued a fixed number of days before every target date.
+dates = artifact.target_dates(lead, assessment.origins).';
+observed = artifact.targets.incidence_reported(lead, assessment.origins).';
 incidence_pred = cat(3, artifact.forecasts.incidence_reported_pred);
 predicted = permute(incidence_pred(lead, :, :), [2, 3, 1]);
 predicted(~evaluable) = NaN;
+predicted = predicted(assessment.origins, :);
 
 is_hybrid = [artifact.forecasts.forecast_type] == "hybrid";
-panels = {find(is_hybrid), find(~is_hybrid)};
+panels = {find(assessment.methods & is_hybrid), find(assessment.methods & ~is_hybrid)};
 titles = ["Hybrid models", "Forecasting references"];
-y_limits = [min([observed; predicted(:)]) / 1.3, 1.3 * max([observed; predicted(:)])];
+drawn = [observed; reshape(predicted(:, assessment.methods), [], 1)];
+y_limits = [min(drawn) / 1.3, 1.3 * max(drawn)];
 
 fig = figure('Visible', 'off', 'Units', 'centimeters', 'Position', [2, 2, 17.0, 15.0], 'Color', 'w');
 tl = tiledlayout(fig, 2, 1, 'Padding', 'compact', 'TileSpacing', 'compact');
@@ -151,18 +157,21 @@ for p = 1:numel(panels)
     for k = 1:numel(panels{p})
         m = panels{p}(k);
         series(k + 1) = local_method_series(dates, predicted(:, m), methods(m), style);
+        series(k + 1).marker = methods(m).marker;
+        series(k + 1).marker_size = style.fixed_lead_marker_size;
     end
 
     [handles, labels] = plot_series(ax, struct('series', series, 'style', local_panel_style("", "", style)));
     set(ax, 'YScale', 'log', 'YLim', y_limits);
     xlim(ax, [dates(1), dates(end)]);
     xtickformat(ax, 'MMM yyyy');
-    legend(ax, handles, labels, 'Interpreter', 'tex', 'FontName', style.font_name, 'FontSize', style.legend_font_size, 'Box', 'off', 'Location', 'northoutside', 'Orientation', 'horizontal', 'NumColumns', 3);
+    xline(ax, calibration_end_date, ':', 'Color', [0.3, 0.3, 0.3], 'LineWidth', 1.0, 'HandleVisibility', 'off');
+    legend(ax, handles, labels, 'Interpreter', 'tex', 'FontName', style.font_name, 'FontSize', style.legend_font_size, 'Box', 'off', 'Location', 'northoutside', 'Orientation', 'horizontal', 'NumColumns', 2);
     title(ax, titles(p), 'FontName', style.font_name, 'FontSize', style.panel_font_size, 'FontWeight', 'normal', 'Interpreter', 'tex');
 end
 
 xlabel(tl, "Target date", 'Interpreter', 'tex', 'FontName', style.font_name, 'FontSize', style.axis_font_size);
-ylabel(tl, sprintf("Cases per day, forecast %d days ahead", lead), 'Interpreter', 'tex', 'FontName', style.font_name, 'FontSize', style.axis_font_size);
+ylabel(tl, sprintf("Cases per day, forecast %d days ahead (log scale)", lead), 'Interpreter', 'tex', 'FontName', style.font_name, 'FontSize', style.axis_font_size);
 local_log_ticks(tl);
 exportgraphics(fig, output_path, 'ContentType', 'vector');
 close(fig);
@@ -187,11 +196,11 @@ for m = 1:numel(method_ids)
     switch method_ids(m)
         case "hybrid_AR_transferred"
             appearance = {[0.800, 0.475, 0.655], "--", "o"};
-        case "hybrid_AR_local"
+        case "hybrid_AR_selected"
             appearance = {[0.800, 0.475, 0.655], "-", "o"};
         case "hybrid_ARX_transferred"
             appearance = {[0.000, 0.620, 0.451], "--", "s"};
-        case "hybrid_ARX_local"
+        case "hybrid_ARX_selected"
             appearance = {[0.000, 0.620, 0.451], "-", "s"};
         case "daily_persistence"
             appearance = {[0.902, 0.624, 0.000], "-", "^"};
@@ -244,4 +253,5 @@ style.panel_font_size = 9;
 style.line_width = 1.2;
 style.truth_line_width = 1.3;
 style.marker_size = 3.5;
+style.fixed_lead_marker_size = 2.5;
 end

@@ -7,11 +7,11 @@ function cfg = partC_config()
 %
 %   Description:
 %       Defines the observed-data source, study period, observation scale,
-%       historical SIRS reconstruction, forecast protocol, calibration origins,
-%       model-order selection, evaluation forecasts, paired comparisons, and
-%       figure settings for Part C. Epidemic rates, inversion settings, and
-%       forecast settings shared with the synthetic experiments are taken from
-%       the Part B configuration.
+%       historical SIRS reconstruction, expanding-window forecast schedule,
+%       model-order selection, forecast methods, evaluation assessments, paired
+%       comparisons, and figure settings for Part C. Epidemic rates, inversion
+%       settings, and the forecast protocol shared with the synthetic
+%       experiments are taken from the Part B configuration.
 %
 %   Inputs:
 %       None.
@@ -23,10 +23,10 @@ function cfg = partC_config()
 %           .sirs           : SIRS parameters and stepping guard.
 %           .observation    : Scale between reported cases and model persons.
 %           .reconstruction : Initial-state proxy and SIRS-inversion settings.
-%           .forecast       : Horizon, bootstrap, interval, and seed settings.
-%           .calibration    : Calibration forecast origins.
+%           .forecast       : Forecast protocol, seed policy, and origin schedule.
+%           .calibration    : Forecast origins of the model-order selection.
 %           .selection      : Parsimony tolerance and candidate families.
-%           .evaluation     : Evaluation forecast origins and methods.
+%           .evaluation     : Forecast methods and evaluation assessments.
 %           .comparisons    : C-by-3 [group, candidate, reference] method pairs.
 %           .visualization  : Figure settings.
 %           .output         : Part C output paths.
@@ -82,6 +82,7 @@ cfg.reconstruction.inversion.abs_tol = cfg.sirs.pop_size / (cfg.observation.refe
 %% 6. Forecast Protocol
 cfg.forecast.horizon = partB_cfg.forecast.horizon;
 cfg.forecast.min_window = partB_cfg.forecast.min_window;
+cfg.forecast.step_size = partB_cfg.forecast.step_size;
 cfg.forecast.num_draws = partB_cfg.intervals.num_draws;
 cfg.forecast.wis_alphas = partB_cfg.forecast.wis_alphas;
 cfg.forecast.infeasibility_ids = [partB_cfg.forecast.infeasibility_ids; "EPIDEMIC:InvalidBeta"];
@@ -90,10 +91,14 @@ cfg.forecast.base_seed = partB_cfg.run.seed;
 cfg.forecast.seed_reference_date = datetime(2020, 5, 25);
 cfg.forecast.seed_policy = "Every model and candidate at a forecast origin uses residual-resampling seed base_seed + 1 + days(origin_date - seed_reference_date).";
 
-%% 7. Calibration Origins
-cfg.calibration.first_origin_date = datetime(2020, 5, 25);
-cfg.calibration.last_origin_date = cfg.study.calibration_end_date - caldays(cfg.forecast.horizon);
-cfg.calibration.origin_dates = (cfg.calibration.first_origin_date:caldays(1):cfg.calibration.last_origin_date).';
+%% 7. Forecast Origins
+first_origin_date = cfg.reconstruction.initial_state_date + caldays(cfg.forecast.min_window);
+last_origin_date = cfg.study.end_date - caldays(cfg.forecast.horizon);
+
+cfg.forecast.origin_dates = (first_origin_date:caldays(cfg.forecast.step_size):last_origin_date).';
+cfg.calibration.origin_dates = cfg.forecast.origin_dates(cfg.forecast.origin_dates + caldays(cfg.forecast.horizon) <= cfg.study.calibration_end_date);
+
+post_calibration_dates = cfg.forecast.origin_dates(cfg.forecast.origin_dates > cfg.study.calibration_end_date);
 
 %% 8. Output Paths
 cfg.output.prepared_artifact_dir = fullfile(repoRoot, "data", "partC", "prepared");
@@ -109,44 +114,21 @@ cfg.output.table_dir = fullfile(cfg.output.root_dir, "tables");
 cfg.output.fig_dir = fullfile(cfg.output.root_dir, "figures");
 
 %% 9. Model-Order Selection
-[na, nb, nk] = ndgrid(2:7, 1:2, 1:2);
+[na, nb, nk] = ndgrid(1:14, 1:2, 1:2);
 arx_grid = [na(:), nb(:), nk(:)];
 arx_grid = arx_grid(arx_grid(:, 1) >= arx_grid(:, 3) + arx_grid(:, 2) - 1, :);
 
 cfg.selection.tolerance = 0.05;
-cfg.selection.families = struct("family_id", {"hybrid_AR"; "hybrid_ARX"; "direct_AR"}, "model_type", {"AR"; "ARX"; "AR"}, "exo_mode", {"None"; "I"; "None"}, "forecast_quantity", {"reproduction_number"; "reproduction_number"; "reported_incidence"}, "score_name", {"WIS"; "WIS"; "MAE"}, "candidate_grid", {(4:8).'; arx_grid; (1:14).'}, "transferred_artifact_path", {partB_cfg.partB.ar.selection_artifact; partB_cfg.partB.arx.selection_artifact; ""}, "selection_artifact_path", {fullfile(cfg.output.model_selection_dir, "partC_02_local_orders_hybrid_AR.mat"); fullfile(cfg.output.model_selection_dir, "partC_02_local_orders_hybrid_ARX.mat"); fullfile(cfg.output.model_selection_dir, "partC_02_local_orders_direct_AR.mat")});
+cfg.selection.families = struct("family_id", {"hybrid_AR"; "hybrid_ARX"; "direct_AR"}, "model_type", {"AR"; "ARX"; "AR"}, "exo_mode", {"None"; "I"; "None"}, "forecast_quantity", {"reproduction_number"; "reproduction_number"; "reported_incidence"}, "score_name", {"WIS"; "WIS"; "MAE"}, "candidate_grid", {(1:14).'; arx_grid; (1:14).'}, "transferred_artifact_path", {partB_cfg.partB.ar.selection_artifact; partB_cfg.partB.arx.selection_artifact; ""}, "selection_artifact_path", {fullfile(cfg.output.model_selection_dir, "partC_02_local_orders_hybrid_AR.mat"); fullfile(cfg.output.model_selection_dir, "partC_02_local_orders_hybrid_ARX.mat"); fullfile(cfg.output.model_selection_dir, "partC_02_local_orders_direct_AR.mat")});
 
-%% 10. Evaluation Forecasts
-cfg.evaluation.first_origin_date = cfg.study.calibration_end_date;
-cfg.evaluation.last_origin_date = cfg.study.end_date - caldays(cfg.forecast.horizon);
-cfg.evaluation.origin_dates = (cfg.evaluation.first_origin_date:caldays(1):cfg.evaluation.last_origin_date).';
+%% 10. Forecast Methods and Assessments
 cfg.evaluation.week_length = 7;
+cfg.evaluation.assessments = struct("assessment_id", {"full_period"; "post_calibration"}, "assessment_name", {"Full empirical assessment"; "Post-calibration assessment"}, "origin_dates", {cfg.forecast.origin_dates; post_calibration_dates});
 
-cfg.evaluation.methods = struct("method_id", {"hybrid_AR_transferred"; "hybrid_AR_local"; "hybrid_ARX_transferred"; "hybrid_ARX_local"; "daily_persistence"; "weekly_persistence"; "seasonal_naive"; "direct_AR"}, "method_name", {"Hybrid AR, transferred order"; "Hybrid AR, local order"; "Hybrid ARX, transferred order"; "Hybrid ARX, local order"; "Daily persistence"; "Weekly-average persistence"; "Seasonal-naive incidence"; "Direct incidence AR"}, "forecast_type", {"hybrid"; "hybrid"; "hybrid"; "hybrid"; "persistence"; "persistence"; "direct"; "direct"}, "family_id", {"hybrid_AR"; "hybrid_AR"; "hybrid_ARX"; "hybrid_ARX"; ""; ""; ""; "direct_AR"}, "order_source", {"transferred"; "local"; "transferred"; "local"; ""; ""; ""; "local"});
+cfg.evaluation.methods = struct("method_id", {"hybrid_AR_transferred"; "hybrid_ARX_transferred"; "hybrid_AR_selected"; "hybrid_ARX_selected"; "daily_persistence"; "weekly_persistence"; "seasonal_naive"; "direct_AR"}, "method_name", {"Hybrid AR, transferred order"; "Hybrid ARX, transferred order"; "Hybrid AR, empirically selected order"; "Hybrid ARX, empirically selected order"; "Daily persistence"; "Weekly-average persistence"; "Seasonal-naive incidence"; "Direct incidence AR"}, "forecast_type", {"hybrid"; "hybrid"; "hybrid"; "hybrid"; "persistence"; "persistence"; "direct"; "direct"}, "family_id", {"hybrid_AR"; "hybrid_ARX"; "hybrid_AR"; "hybrid_ARX"; ""; ""; ""; "direct_AR"}, "order_source", {"transferred"; "transferred"; "selected"; "selected"; ""; ""; ""; "selected"}, "first_origin_date", {first_origin_date; first_origin_date; post_calibration_dates(1); post_calibration_dates(1); first_origin_date; first_origin_date; first_origin_date; post_calibration_dates(1)});
 
 %% 11. Paired Comparisons
-cfg.comparisons = [
-    "forecasting_reference", "hybrid_AR_transferred", "daily_persistence"
-    "forecasting_reference", "hybrid_AR_local", "daily_persistence"
-    "forecasting_reference", "hybrid_ARX_transferred", "daily_persistence"
-    "forecasting_reference", "hybrid_ARX_local", "daily_persistence"
-    "forecasting_reference", "hybrid_AR_transferred", "weekly_persistence"
-    "forecasting_reference", "hybrid_AR_local", "weekly_persistence"
-    "forecasting_reference", "hybrid_ARX_transferred", "weekly_persistence"
-    "forecasting_reference", "hybrid_ARX_local", "weekly_persistence"
-    "forecasting_reference", "hybrid_AR_transferred", "seasonal_naive"
-    "forecasting_reference", "hybrid_AR_local", "seasonal_naive"
-    "forecasting_reference", "hybrid_ARX_transferred", "seasonal_naive"
-    "forecasting_reference", "hybrid_ARX_local", "seasonal_naive"
-    "forecasting_reference", "hybrid_AR_transferred", "direct_AR"
-    "forecasting_reference", "hybrid_AR_local", "direct_AR"
-    "forecasting_reference", "hybrid_ARX_transferred", "direct_AR"
-    "forecasting_reference", "hybrid_ARX_local", "direct_AR"
-    "mechanistic_state", "hybrid_ARX_transferred", "hybrid_AR_transferred"
-    "mechanistic_state", "hybrid_ARX_local", "hybrid_AR_local"
-    "model_order", "hybrid_AR_local", "hybrid_AR_transferred"
-    "model_order", "hybrid_ARX_local", "hybrid_ARX_transferred"
-    ];
+cfg.comparisons = ["forecasting_reference", "hybrid_AR_transferred", "daily_persistence"; "forecasting_reference", "hybrid_ARX_transferred", "daily_persistence"; "forecasting_reference", "hybrid_AR_selected", "daily_persistence"; "forecasting_reference", "hybrid_ARX_selected", "daily_persistence"; "forecasting_reference", "hybrid_AR_transferred", "weekly_persistence"; "forecasting_reference", "hybrid_ARX_transferred", "weekly_persistence"; "forecasting_reference", "hybrid_AR_selected", "weekly_persistence"; "forecasting_reference", "hybrid_ARX_selected", "weekly_persistence"; "forecasting_reference", "hybrid_AR_transferred", "seasonal_naive"; "forecasting_reference", "hybrid_ARX_transferred", "seasonal_naive"; "forecasting_reference", "hybrid_AR_selected", "seasonal_naive"; "forecasting_reference", "hybrid_ARX_selected", "seasonal_naive"; "forecasting_reference", "hybrid_AR_transferred", "direct_AR"; "forecasting_reference", "hybrid_ARX_transferred", "direct_AR"; "forecasting_reference", "hybrid_AR_selected", "direct_AR"; "forecasting_reference", "hybrid_ARX_selected", "direct_AR"; "model_family", "hybrid_ARX_transferred", "hybrid_AR_transferred"; "model_family", "hybrid_ARX_selected", "hybrid_AR_selected"; "model_order", "hybrid_AR_selected", "hybrid_AR_transferred"; "model_order", "hybrid_ARX_selected", "hybrid_ARX_transferred"];
 
 %% 12. Visualization
 cfg.visualization.fixed_leads = [7; 14];

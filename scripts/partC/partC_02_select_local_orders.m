@@ -1,13 +1,13 @@
 %PARTC_02_SELECT_LOCAL_ORDERS Select the Part C model orders on the calibration period.
 %
 %   Description:
-%       Selects local model orders independently for the hybrid AR, hybrid ARX,
-%       and direct incidence AR families. Every candidate is refitted at each
-%       calibration origin using only the data available at that origin. Hybrid
-%       candidates are scored on reconstructed effective Rt and direct
-%       candidates on reported incidence, and the simplest feasible candidate
-%       close to the minimum mean score is selected. A candidate with a
-%       recognised forecast failure is infeasible and is not evaluated further.
+%       Selects empirical model orders independently for the hybrid AR, hybrid
+%       ARX, and direct incidence AR families. Every candidate is refitted at
+%       each weekly calibration origin using only the data available at that
+%       origin. Hybrid candidates are scored on reconstructed effective Rt and
+%       direct candidates on reported incidence, and the simplest feasible
+%       candidate close to the minimum mean score is selected. A candidate with
+%       a recognised forecast failure is infeasible and not evaluated further.
 %
 %   Workflow:
 %       1. Load the Part C configuration.
@@ -84,7 +84,6 @@ for family = families.'
     artifact.forecast_quantity = family.forecast_quantity;
     artifact.score_name = family.score_name;
     artifact.selected_configuration = selected_configuration;
-    artifact.transferred = local_load_transferred(family, selected_configuration);
     artifact.selection = selection;
     artifact.candidates = table((1:num_candidates).', candidate_grid, complexity, max_lag, sum(status == "ok", 2), sum(status == "infeasible", 2), sum(status == "not_evaluated", 2), mean_score, selection.eligible, 'VariableNames', {'Index', 'Configuration', 'Complexity', 'MaxLag', 'Successful', 'Failed', 'NotEvaluated', 'MeanScore', 'Eligible'});
     artifact.origin_dates = [family_windows.origin_date].';
@@ -252,16 +251,5 @@ if any(feasible)
     selection.selected_index = ranking(1, 4);
     selection.selected_score = ranking(1, 3);
     selection.relative_difference = selection.selected_score / selection.best_score - 1;
-end
-end
-
-function transferred = local_load_transferred(family, selected_configuration)
-%LOCAL_LOAD_TRANSFERRED Part A configuration of a hybrid family and its agreement with the local selection.
-transferred = struct('configuration', [], 'artifact_name', "", 'selection_id', "", 'selection_stage', "", 'coincides_with_local', false);
-
-if family.transferred_artifact_path ~= ""
-    loaded = load(family.transferred_artifact_path, 'selected_configuration', 'selection_id', 'selection_stage');
-    [~, name, extension] = fileparts(family.transferred_artifact_path);
-    transferred = struct('configuration', loaded.selected_configuration, 'artifact_name', name + extension, 'selection_id', loaded.selection_id, 'selection_stage', loaded.selection_stage, 'coincides_with_local', isequal(loaded.selected_configuration, selected_configuration));
 end
 end

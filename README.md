@@ -20,7 +20,7 @@ The implementation is divided into three major phases as outlined in the project
 
 * **`config/`**: Stores central configuration functions for Part A synthetic model design, Part B infectious-population forecasting, and Part C empirical forecasting.
 * **`data/`**: Contains the Part A development, refinement, and assessment SIRS datasets under `data/partA/`, synthetic truth, incidence observations, and historical estimates under `data/partB/`, and WHO COVID-19 raw inputs and dataset provenance metadata under `data/partC/raw/` with prepared real-data artifacts under `data/partC/prepared/`.
-* **`results/`**: Stores generated outputs, with Part A artifacts under `results/partA/` including `model_selection/`, `forecasts/`, `evaluation/`, `figures/`, `tables/`, and `logs/`; Part B artifacts include `forecasts/`, `evaluation/`, `figures/`, `tables/`, and `logs/`; Part C artifacts additionally include local model-order selections under `results/partC/model_selection/`.
+* **`results/`**: Stores generated outputs, with Part A artifacts under `results/partA/` including `model_selection/`, `forecasts/`, `evaluation/`, `figures/`, `tables/`, and `logs/`; Part B artifacts include `forecasts/`, `evaluation/`, `figures/`, `tables/`, and `logs/`; Part C artifacts additionally include empirical model-order selections under `results/partC/model_selection/`.
 * **`scripts/`**: Contains high-level execution scripts, with the five-stage Part A pipeline under `scripts/partA/`, the four-stage Part B pipeline under `scripts/partB/`, and the five-stage Part C pipeline under `scripts/partC/`.
 * **`src/`**: Core functional modules, separated into `scenarios/` (prescribed $R_t$ signal generation), `epidemic/` (SIRS/SEIRS stepping, incidence-based inversion, renewal estimation, and state reconstruction), `forecasting/` (expanding-window construction and bootstrap forecasting), `scoring/` (forecast metrics and diagnostics), and `visualization/` (reusable plotting and styling helpers).
 
@@ -33,10 +33,10 @@ The implementation is divided into three major phases as outlined in the project
 * **`startup.m`**: Adds the project configuration, scripts, and source folders to the MATLAB path and creates the directories used by Parts A, B and C.
 * **`run_partA_pipeline.sh`**: Orchestrates the Part A synthetic-validation pipeline for the selected model/input combinations and writes artifacts under `data/partA/` and `results/partA/`.
 * **`run_partB_pipeline.sh`**: Orchestrates the Part B infectious-population forecasting pipeline using the Part A-selected AR/None and ARX/I configurations and writes artifacts under `data/partB/` and `results/partB/`.
-* **`run_partC_pipeline.sh`**: Verifies the WHO dataset integrity, records dataset and execution provenance, and orchestrates the five-stage Part C forecasting pipeline for reported COVID-19 incidence in Sweden, writing artifacts under `data/partC/` and `results/partC/`.
+* **`run_partC_pipeline.sh`**: Verifies the WHO dataset integrity, records dataset and execution provenance, and orchestrates the five-stage Part C pipeline, which forecasts reported COVID-19 incidence in Sweden at weekly origins with transferred and empirically selected model orders, writing artifacts under `data/partC/` and `results/partC/`.
 * **`config/partA_config.m`**: Defines the Part A synthetic scenarios, SIRS parameters, dataset design, model configurations, forecasting and selection protocols, and output settings.
 * **`config/partB_config.m`**: Extends the Part A configuration with the Part B robustness conditions, SEIR/SEIRS truth parameters, historical-estimation settings, forecast methods, evaluation sets, and output settings.
-* **`config/partC_config.m`**: Defines the Part C data source, study period, observation scale, historical SIRS reconstruction, forecast protocol, calibration origins, model-order selection, evaluation forecasts, paired comparisons, and output settings.
+* **`config/partC_config.m`**: Defines the Part C data source, study period, observation scale, historical SIRS reconstruction, weekly expanding-window forecast schedule, model-order selection, forecast methods, evaluation assessments, paired comparisons, and output settings.
 
 ### Execution Scripts
 
@@ -50,10 +50,10 @@ The implementation is divided into three major phases as outlined in the project
 * **`scripts/partB/partB_03_evaluate_forecasts.m`**: Scores the infectious-population forecasts on matched forecast windows and exports accuracy, paired-comparison, degradation, and execution-support summaries.
 * **`scripts/partB/partB_04_generate_figures.m`**: Generates the Part B thesis figures from saved dataset, forecast, and evaluation artifacts.
 * **`scripts/partC/partC_01_prepare_data.m`**: Reads the configured WHO incidence series, establishes the initial SIRS state, and reconstructs the calibration-period SIRS states and $R_t$ by causal inversion.
-* **`scripts/partC/partC_02_select_local_orders.m`**: Evaluates the hybrid AR, hybrid ARX, and direct incidence AR candidates at every calibration origin and saves one local-selection artifact per family.
-* **`scripts/partC/partC_03_run_forecasts.m`**: Reconstructs the complete SIRS history and forecasts reported incidence at every evaluation origin with the hybrid AR and ARX models, the persistence references, and the direct incidence references.
-* **`scripts/partC/partC_04_evaluate_forecasts.m`**: Scores the forecasts against daily reported incidence, seven-day totals, and reconstructed $R_t$ on method-specific, pairwise matched, and common matched origins, and exports the evaluation artifact and tables.
-* **`scripts/partC/partC_05_generate_figures.m`**: Generates the Part C thesis figures from the saved preparation, forecast, and evaluation artifacts.
+* **`scripts/partC/partC_02_select_local_orders.m`**: Selects the empirical model orders of the hybrid AR, hybrid ARX, and direct incidence AR families from the weekly calibration origins, independently of the transferred orders, and saves one selection artifact per family.
+* **`scripts/partC/partC_03_run_forecasts.m`**: Reconstructs the complete SIRS history and forecasts reported incidence at the weekly origins, with the transferred-order hybrid models and calibration-free references over the full period and the models of empirically selected order after the calibration period.
+* **`scripts/partC/partC_04_evaluate_forecasts.m`**: Scores the forecasts against daily reported incidence, seven-day totals, and reconstructed $R_t$ on method-specific, pairwise matched, and common matched origins, separately for the full empirical and the post-calibration assessment, and exports the evaluation artifact and tables.
+* **`scripts/partC/partC_05_generate_figures.m`**: Generates the Part C thesis figures of both assessments from the saved preparation, forecast, and evaluation artifacts.
 
 ### Source Code (`src/`)
 

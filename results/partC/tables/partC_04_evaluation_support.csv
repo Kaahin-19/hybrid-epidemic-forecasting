@@ -1,0 +1,14 @@
+Assessment,Method,MethodName,IntendedOrigins,IncidenceTargetsValid,IncidenceEvaluable,IncidenceCommonMatched,RtTargetsValid,RtEvaluable,RtCommonMatched
+full_period,hybrid_AR_transferred,"Hybrid AR, transferred order",54,54,54,54,54,54,54
+full_period,hybrid_ARX_transferred,"Hybrid ARX, transferred order",54,54,54,54,54,54,54
+full_period,daily_persistence,"Daily persistence",54,54,54,54,54,54,54
+full_period,weekly_persistence,"Weekly-average persistence",54,54,54,54,54,54,54
+full_period,seasonal_naive,"Seasonal-naive incidence",54,54,54,54,NaN,NaN,NaN
+post_calibration,hybrid_AR_transferred,"Hybrid AR, transferred order",22,22,22,22,22,22,22
+post_calibration,hybrid_ARX_transferred,"Hybrid ARX, transferred order",22,22,22,22,22,22,22
+post_calibration,hybrid_AR_selected,"Hybrid AR, empirically selected order",22,22,22,22,22,22,22
+post_calibration,hybrid_ARX_selected,"Hybrid ARX, empirically selected order",22,22,22,22,22,22,22
+post_calibration,daily_persistence,"Daily persistence",22,22,22,22,22,22,22
+post_calibration,weekly_persistence,"Weekly-average persistence",22,22,22,22,22,22,22
+post_calibration,seasonal_naive,"Seasonal-naive incidence",22,22,22,22,NaN,NaN,NaN
+post_calibration,direct_AR,"Direct incidence AR",22,22,22,22,NaN,NaN,NaN

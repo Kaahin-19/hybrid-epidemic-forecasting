@@ -1,49 +1,79 @@
-ForecastWeek,Method,MethodName,Population,NumOrigins,NumErrors,MAE,RMSE
-week_1,hybrid_AR_transferred,"Hybrid AR, transferred order",method_specific,152,152,4429.24716843882,5805.2409339644
-week_1,hybrid_AR_local,"Hybrid AR, local order",method_specific,152,152,3409.25577863541,4447.11131493469
-week_1,hybrid_ARX_transferred,"Hybrid ARX, transferred order",method_specific,152,152,5927.07913111087,7507.79633892386
-week_1,hybrid_ARX_local,"Hybrid ARX, local order",method_specific,152,152,3248.7771586681,3894.32580159672
-week_1,daily_persistence,"Daily persistence",method_specific,152,152,16191.7628135103,20055.7453551362
-week_1,weekly_persistence,"Weekly-average persistence",method_specific,152,152,3472.27568466262,4424.43922618165
-week_1,seasonal_naive,"Seasonal-naive incidence",method_specific,152,152,3826.91447368421,4810.6867034978
-week_1,direct_AR,"Direct incidence AR",method_specific,152,152,3715.94651741103,4526.23367428244
-week_1,hybrid_AR_transferred,"Hybrid AR, transferred order",common_matched,152,152,4429.24716843882,5805.2409339644
-week_1,hybrid_AR_local,"Hybrid AR, local order",common_matched,152,152,3409.25577863541,4447.11131493469
-week_1,hybrid_ARX_transferred,"Hybrid ARX, transferred order",common_matched,152,152,5927.07913111087,7507.79633892386
-week_1,hybrid_ARX_local,"Hybrid ARX, local order",common_matched,152,152,3248.7771586681,3894.32580159672
-week_1,daily_persistence,"Daily persistence",common_matched,152,152,16191.7628135103,20055.7453551362
-week_1,weekly_persistence,"Weekly-average persistence",common_matched,152,152,3472.27568466262,4424.43922618165
-week_1,seasonal_naive,"Seasonal-naive incidence",common_matched,152,152,3826.91447368421,4810.6867034978
-week_1,direct_AR,"Direct incidence AR",common_matched,152,152,3715.94651741103,4526.23367428244
-week_2,hybrid_AR_transferred,"Hybrid AR, transferred order",method_specific,152,152,7400.74217742192,9609.98907123336
-week_2,hybrid_AR_local,"Hybrid AR, local order",method_specific,152,152,5877.60656191894,7355.32164045111
-week_2,hybrid_ARX_transferred,"Hybrid ARX, transferred order",method_specific,152,152,8389.71391021768,9952.36752111648
-week_2,hybrid_ARX_local,"Hybrid ARX, local order",method_specific,152,152,5040.63813842355,5929.09991090047
-week_2,daily_persistence,"Daily persistence",method_specific,152,152,29249.9115269234,42892.3668911853
-week_2,weekly_persistence,"Weekly-average persistence",method_specific,152,152,5844.24111512268,7092.25353435188
-week_2,seasonal_naive,"Seasonal-naive incidence",method_specific,152,152,6715.67105263158,8228.55621488843
-week_2,direct_AR,"Direct incidence AR",method_specific,152,152,6437.12603368384,7615.75196115004
-week_2,hybrid_AR_transferred,"Hybrid AR, transferred order",common_matched,152,152,7400.74217742192,9609.98907123336
-week_2,hybrid_AR_local,"Hybrid AR, local order",common_matched,152,152,5877.60656191894,7355.32164045111
-week_2,hybrid_ARX_transferred,"Hybrid ARX, transferred order",common_matched,152,152,8389.71391021768,9952.36752111648
-week_2,hybrid_ARX_local,"Hybrid ARX, local order",common_matched,152,152,5040.63813842355,5929.09991090047
-week_2,daily_persistence,"Daily persistence",common_matched,152,152,29249.9115269234,42892.3668911853
-week_2,weekly_persistence,"Weekly-average persistence",common_matched,152,152,5844.24111512268,7092.25353435188
-week_2,seasonal_naive,"Seasonal-naive incidence",common_matched,152,152,6715.67105263158,8228.55621488843
-week_2,direct_AR,"Direct incidence AR",common_matched,152,152,6437.12603368384,7615.75196115004
-both_weeks,hybrid_AR_transferred,"Hybrid AR, transferred order",method_specific,152,304,5914.99467293037,7938.91403942001
-both_weeks,hybrid_AR_local,"Hybrid AR, local order",method_specific,152,304,4643.43117027717,6077.72800814205
-both_weeks,hybrid_ARX_transferred,"Hybrid ARX, transferred order",method_specific,152,304,7158.39652066428,8815.23185010277
-both_weeks,hybrid_ARX_local,"Hybrid ARX, local order",method_specific,152,304,4144.70764854583,5015.97444184188
-both_weeks,daily_persistence,"Daily persistence",method_specific,152,304,22720.8371702168,33481.2489259146
-both_weeks,weekly_persistence,"Weekly-average persistence",method_specific,152,304,4658.25839989265,5910.82577402268
-both_weeks,seasonal_naive,"Seasonal-naive incidence",method_specific,152,304,5271.2927631579,6739.87551594202
-both_weeks,direct_AR,"Direct incidence AR",method_specific,152,304,5076.53627554744,6264.44208241919
-both_weeks,hybrid_AR_transferred,"Hybrid AR, transferred order",common_matched,152,304,5914.99467293037,7938.91403942001
-both_weeks,hybrid_AR_local,"Hybrid AR, local order",common_matched,152,304,4643.43117027717,6077.72800814205
-both_weeks,hybrid_ARX_transferred,"Hybrid ARX, transferred order",common_matched,152,304,7158.39652066428,8815.23185010277
-both_weeks,hybrid_ARX_local,"Hybrid ARX, local order",common_matched,152,304,4144.70764854583,5015.97444184188
-both_weeks,daily_persistence,"Daily persistence",common_matched,152,304,22720.8371702168,33481.2489259146
-both_weeks,weekly_persistence,"Weekly-average persistence",common_matched,152,304,4658.25839989265,5910.82577402268
-both_weeks,seasonal_naive,"Seasonal-naive incidence",common_matched,152,304,5271.2927631579,6739.87551594202
-both_weeks,direct_AR,"Direct incidence AR",common_matched,152,304,5076.53627554744,6264.44208241919
+ForecastWeek,Assessment,Method,MethodName,Population,NumOrigins,NumErrors,MAE,RMSE
+week_1,full_period,hybrid_AR_transferred,"Hybrid AR, transferred order",method_specific,54,54,2419.3517850808,3705.23047861139
+week_1,full_period,hybrid_ARX_transferred,"Hybrid ARX, transferred order",method_specific,54,54,4550.78454673123,6424.0049273373
+week_1,full_period,daily_persistence,"Daily persistence",method_specific,54,54,13574.1534387776,17211.2934715842
+week_1,full_period,weekly_persistence,"Weekly-average persistence",method_specific,54,54,2643.40058360756,3779.26090547246
+week_1,full_period,seasonal_naive,"Seasonal-naive incidence",method_specific,54,54,2729.22222222222,3973.05267465151
+week_1,full_period,hybrid_AR_transferred,"Hybrid AR, transferred order",common_matched,54,54,2419.3517850808,3705.23047861139
+week_1,full_period,hybrid_ARX_transferred,"Hybrid ARX, transferred order",common_matched,54,54,4550.78454673123,6424.0049273373
+week_1,full_period,daily_persistence,"Daily persistence",common_matched,54,54,13574.1534387776,17211.2934715842
+week_1,full_period,weekly_persistence,"Weekly-average persistence",common_matched,54,54,2643.40058360756,3779.26090547246
+week_1,full_period,seasonal_naive,"Seasonal-naive incidence",common_matched,54,54,2729.22222222222,3973.05267465151
+week_1,post_calibration,hybrid_AR_transferred,"Hybrid AR, transferred order",method_specific,22,22,3131.37119145874,4173.27275646474
+week_1,post_calibration,hybrid_ARX_transferred,"Hybrid ARX, transferred order",method_specific,22,22,6489.89433767522,7856.56767956312
+week_1,post_calibration,hybrid_AR_selected,"Hybrid AR, empirically selected order",method_specific,22,22,3024.98820579825,3967.55694779769
+week_1,post_calibration,hybrid_ARX_selected,"Hybrid ARX, empirically selected order",method_specific,22,22,2928.31064611494,3390.52546563513
+week_1,post_calibration,daily_persistence,"Daily persistence",method_specific,22,22,20360.7701776604,21702.9508498937
+week_1,post_calibration,weekly_persistence,"Weekly-average persistence",method_specific,22,22,3173.47159430119,3527.84381469798
+week_1,post_calibration,seasonal_naive,"Seasonal-naive incidence",method_specific,22,22,3524.81818181818,4665.67739406129
+week_1,post_calibration,direct_AR,"Direct incidence AR",method_specific,22,22,3539.57725653517,4160.85902835338
+week_1,post_calibration,hybrid_AR_transferred,"Hybrid AR, transferred order",common_matched,22,22,3131.37119145874,4173.27275646474
+week_1,post_calibration,hybrid_ARX_transferred,"Hybrid ARX, transferred order",common_matched,22,22,6489.89433767522,7856.56767956312
+week_1,post_calibration,hybrid_AR_selected,"Hybrid AR, empirically selected order",common_matched,22,22,3024.98820579825,3967.55694779769
+week_1,post_calibration,hybrid_ARX_selected,"Hybrid ARX, empirically selected order",common_matched,22,22,2928.31064611494,3390.52546563513
+week_1,post_calibration,daily_persistence,"Daily persistence",common_matched,22,22,20360.7701776604,21702.9508498937
+week_1,post_calibration,weekly_persistence,"Weekly-average persistence",common_matched,22,22,3173.47159430119,3527.84381469798
+week_1,post_calibration,seasonal_naive,"Seasonal-naive incidence",common_matched,22,22,3524.81818181818,4665.67739406129
+week_1,post_calibration,direct_AR,"Direct incidence AR",common_matched,22,22,3539.57725653517,4160.85902835338
+week_2,full_period,hybrid_AR_transferred,"Hybrid AR, transferred order",method_specific,54,54,4617.2496068405,6462.5391115165
+week_2,full_period,hybrid_ARX_transferred,"Hybrid ARX, transferred order",method_specific,54,54,6580.25753276692,8628.07685102041
+week_2,full_period,daily_persistence,"Daily persistence",method_specific,54,54,16184.5534163814,20378.2325545957
+week_2,full_period,weekly_persistence,"Weekly-average persistence",method_specific,54,54,5345.4326057042,8268.30688870402
+week_2,full_period,seasonal_naive,"Seasonal-naive incidence",method_specific,54,54,5056,6848.74900174396
+week_2,full_period,hybrid_AR_transferred,"Hybrid AR, transferred order",common_matched,54,54,4617.2496068405,6462.5391115165
+week_2,full_period,hybrid_ARX_transferred,"Hybrid ARX, transferred order",common_matched,54,54,6580.25753276692,8628.07685102041
+week_2,full_period,daily_persistence,"Daily persistence",common_matched,54,54,16184.5534163814,20378.2325545957
+week_2,full_period,weekly_persistence,"Weekly-average persistence",common_matched,54,54,5345.4326057042,8268.30688870402
+week_2,full_period,seasonal_naive,"Seasonal-naive incidence",common_matched,54,54,5056,6848.74900174396
+week_2,post_calibration,hybrid_AR_transferred,"Hybrid AR, transferred order",method_specific,22,22,6817.54019021345,8451.30166075364
+week_2,post_calibration,hybrid_ARX_transferred,"Hybrid ARX, transferred order",method_specific,22,22,8846.50758058512,10109.5293914535
+week_2,post_calibration,hybrid_AR_selected,"Hybrid AR, empirically selected order",method_specific,22,22,5676.89232535885,7182.01328358711
+week_2,post_calibration,hybrid_ARX_selected,"Hybrid ARX, empirically selected order",method_specific,22,22,5189.97134516899,5894.10184460814
+week_2,post_calibration,daily_persistence,"Daily persistence",method_specific,22,22,22750.4411657563,24418.0493713173
+week_2,post_calibration,weekly_persistence,"Weekly-average persistence",method_specific,22,22,5392.30160421472,6428.27908424455
+week_2,post_calibration,seasonal_naive,"Seasonal-naive incidence",method_specific,22,22,6868.72727272727,8355.58298384978
+week_2,post_calibration,direct_AR,"Direct incidence AR",method_specific,22,22,6545.22316819335,7635.834275971
+week_2,post_calibration,hybrid_AR_transferred,"Hybrid AR, transferred order",common_matched,22,22,6817.54019021345,8451.30166075364
+week_2,post_calibration,hybrid_ARX_transferred,"Hybrid ARX, transferred order",common_matched,22,22,8846.50758058512,10109.5293914535
+week_2,post_calibration,hybrid_AR_selected,"Hybrid AR, empirically selected order",common_matched,22,22,5676.89232535885,7182.01328358711
+week_2,post_calibration,hybrid_ARX_selected,"Hybrid ARX, empirically selected order",common_matched,22,22,5189.97134516899,5894.10184460814
+week_2,post_calibration,daily_persistence,"Daily persistence",common_matched,22,22,22750.4411657563,24418.0493713173
+week_2,post_calibration,weekly_persistence,"Weekly-average persistence",common_matched,22,22,5392.30160421472,6428.27908424455
+week_2,post_calibration,seasonal_naive,"Seasonal-naive incidence",common_matched,22,22,6868.72727272727,8355.58298384978
+week_2,post_calibration,direct_AR,"Direct incidence AR",common_matched,22,22,6545.22316819335,7635.834275971
+both_weeks,full_period,hybrid_AR_transferred,"Hybrid AR, transferred order",method_specific,54,108,3518.30069596065,5267.50152669704
+both_weeks,full_period,hybrid_ARX_transferred,"Hybrid ARX, transferred order",method_specific,54,108,5565.52103974907,7606.29835904325
+both_weeks,full_period,daily_persistence,"Daily persistence",method_specific,54,108,14879.3534275795,18861.3491698523
+both_weeks,full_period,weekly_persistence,"Weekly-average persistence",method_specific,54,108,3994.41659465588,6428.36339193044
+both_weeks,full_period,seasonal_naive,"Seasonal-naive incidence",method_specific,54,108,3892.61111111111,5598.68334720068
+both_weeks,full_period,hybrid_AR_transferred,"Hybrid AR, transferred order",common_matched,54,108,3518.30069596065,5267.50152669704
+both_weeks,full_period,hybrid_ARX_transferred,"Hybrid ARX, transferred order",common_matched,54,108,5565.52103974907,7606.29835904325
+both_weeks,full_period,daily_persistence,"Daily persistence",common_matched,54,108,14879.3534275795,18861.3491698523
+both_weeks,full_period,weekly_persistence,"Weekly-average persistence",common_matched,54,108,3994.41659465588,6428.36339193044
+both_weeks,full_period,seasonal_naive,"Seasonal-naive incidence",common_matched,54,108,3892.61111111111,5598.68334720068
+both_weeks,post_calibration,hybrid_AR_transferred,"Hybrid AR, transferred order",method_specific,22,44,4974.45569083609,6664.85953568821
+both_weeks,post_calibration,hybrid_ARX_transferred,"Hybrid ARX, transferred order",method_specific,22,44,7668.20095913017,9053.40378587571
+both_weeks,post_calibration,hybrid_AR_selected,"Hybrid AR, empirically selected order",method_specific,22,44,4350.94026557855,5801.84552274702
+both_weeks,post_calibration,hybrid_ARX_selected,"Hybrid ARX, empirically selected order",method_specific,22,44,4059.14099564196,4808.12330788913
+both_weeks,post_calibration,daily_persistence,"Daily persistence",method_specific,22,44,21555.6056717084,23100.4243542515
+both_weeks,post_calibration,weekly_persistence,"Weekly-average persistence",method_specific,22,44,4282.88659925796,5185.00019121691
+both_weeks,post_calibration,seasonal_naive,"Seasonal-naive incidence",method_specific,22,44,5196.77272727273,6766.99019304205
+both_weeks,post_calibration,direct_AR,"Direct incidence AR",method_specific,22,44,5042.40021236426,6148.93132763424
+both_weeks,post_calibration,hybrid_AR_transferred,"Hybrid AR, transferred order",common_matched,22,44,4974.45569083609,6664.85953568821
+both_weeks,post_calibration,hybrid_ARX_transferred,"Hybrid ARX, transferred order",common_matched,22,44,7668.20095913017,9053.40378587571
+both_weeks,post_calibration,hybrid_AR_selected,"Hybrid AR, empirically selected order",common_matched,22,44,4350.94026557855,5801.84552274702
+both_weeks,post_calibration,hybrid_ARX_selected,"Hybrid ARX, empirically selected order",common_matched,22,44,4059.14099564196,4808.12330788913
+both_weeks,post_calibration,daily_persistence,"Daily persistence",common_matched,22,44,21555.6056717084,23100.4243542515
+both_weeks,post_calibration,weekly_persistence,"Weekly-average persistence",common_matched,22,44,4282.88659925796,5185.00019121691
+both_weeks,post_calibration,seasonal_naive,"Seasonal-naive incidence",common_matched,22,44,5196.77272727273,6766.99019304205
+both_weeks,post_calibration,direct_AR,"Direct incidence AR",common_matched,22,44,5042.40021236426,6148.93132763424

@@ -1,18 +1,19 @@
-%PARTC_03_RUN_FORECASTS Generate the Part C evaluation forecasts.
+%PARTC_03_RUN_FORECASTS Generate the Part C empirical forecasts.
 %
 %   Description:
 %       Reconstructs the complete SIRS history and forecasts daily reported
-%       incidence at every evaluation origin with hybrid AR and ARX models,
-%       persistence references, and direct incidence references. Models of
-%       fixed order are refitted to the data available at each origin, and all
-%       mechanistic methods share the same SIRS projection. Unavailable or
-%       failed forecasts are recorded per method without substitution.
+%       incidence at weekly origins with expanding estimation windows. Methods
+%       that need no empirical calibration start at the first eligible origin,
+%       and models of empirically selected order after the calibration period.
+%       Models of fixed order are refitted at each origin, and all mechanistic
+%       methods share the same SIRS projection. Unavailable or failed forecasts
+%       are recorded per method without substitution.
 %
 %   Workflow:
 %       1. Load the Part C configuration.
-%       2. Load the prepared data and the selected model orders.
+%       2. Load the prepared data and the model orders.
 %       3. Reconstruct the complete SIRS history.
-%       4. Generate the forecasts of every method.
+%       4. Generate the scheduled forecasts of every method.
 %       5. Assemble the evaluation targets.
 %       6. Save the forecast artifact.
 %
@@ -31,15 +32,9 @@ fprintf('=== Part C Forecast Generation ===\n');
 run_timer = tic;
 cfg = partC_config();
 
-%% 2. Prepared Data and Selected Orders
+%% 2. Prepared Data and Model Orders
 prepared = load(cfg.output.prepared_artifact_path, 'dates', 'incidence_reported', 'initial_state', 'created');
-selections = cell(numel(cfg.selection.families), 1);
-
-for f = 1:numel(cfg.selection.families)
-    selections{f} = load(cfg.selection.families(f).selection_artifact_path, 'family_id', 'selected_configuration', 'transferred', 'prepared_created', 'created');
-end
-
-selections = vertcat(selections{:});
+orders = local_load_orders(cfg.selection.families);
 
 %% 3. Historical Reconstruction
 in_history = prepared.dates >= cfg.reconstruction.initial_state_date;
@@ -59,14 +54,19 @@ end
 
 %% 4. Forecast Generation
 windows = local_build_windows(prepared, history, cfg);
-forecasts = local_initialise_forecasts(selections, cfg);
+[methods, equivalent_methods] = local_distinct_methods(cfg.evaluation.methods, orders);
+forecasts = local_initialise_forecasts(methods, orders, cfg);
 
 fprintf('Forecast origins: %s to %s (%d)\n', string(windows(1).origin_date), string(windows(end).origin_date), numel(windows));
+
+for equivalence = equivalent_methods.'
+    fprintf('%s has the same order as %s and is not forecast separately\n', equivalence);
+end
 
 for m = 1:numel(forecasts)
     method_timer = tic;
 
-    for w = 1:numel(windows)
+    for w = find(forecasts(m).scheduled).'
         if forecasts(m).forecast_type == "direct"
             forecasts(m) = local_forecast_incidence(forecasts(m), w, windows(w), cfg);
         else
@@ -75,7 +75,7 @@ for m = 1:numel(forecasts)
         end
     end
 
-    fprintf('%s [%s]: %d Rt forecasts, %d incidence forecasts (%.1f s)\n', forecasts(m).method_id, num2str(forecasts(m).configuration), nnz(forecasts(m).rt_status == "ok"), nnz(forecasts(m).incidence_status == "ok"), toc(method_timer));
+    fprintf('%s [%s]: %d scheduled origins, %d Rt forecasts, %d incidence forecasts (%.1f s)\n', forecasts(m).method_id, num2str(forecasts(m).configuration), nnz(forecasts(m).scheduled), nnz(forecasts(m).rt_status == "ok"), nnz(forecasts(m).incidence_status == "ok"), toc(method_timer));
 end
 
 %% 5. Evaluation Targets
@@ -102,7 +102,8 @@ artifact.wis_alphas = cfg.forecast.wis_alphas;
 artifact.forecasts = forecasts;
 artifact.targets = targets;
 artifact.history = history;
-artifact.selections = selections;
+artifact.orders = orders;
+artifact.equivalent_methods = equivalent_methods;
 artifact.prepared_created = prepared.created;
 artifact.snapshot = cfg.snapshot.forecasting;
 artifact.created = string(datetime('now', 'Format', 'yyyy-MM-dd HH:mm:ss'));
@@ -114,9 +115,42 @@ fprintf('Forecast artifact saved to: %s (%.1f s)\n', cfg.output.forecast_artifac
 fprintf('=== Part C Forecast Generation Complete ===\n\n');
 
 %% 7. Local Functions
+function orders = local_load_orders(families)
+%LOCAL_LOAD_ORDERS Transferred Part A order and empirically selected order of every model family.
+orders = repmat(struct('family_id', "", 'selected', [], 'selected_created', "", 'transferred', [], 'transferred_artifact', "", 'transferred_selection_id', "", 'identical', false), numel(families), 1);
+
+for f = 1:numel(families)
+    selection = load(families(f).selection_artifact_path, 'selected_configuration', 'created');
+    orders(f).family_id = families(f).family_id;
+    orders(f).selected = selection.selected_configuration;
+    orders(f).selected_created = selection.created;
+
+    if families(f).transferred_artifact_path ~= ""
+        transfer = load(families(f).transferred_artifact_path, 'selected_configuration', 'selection_id');
+        [~, name, extension] = fileparts(families(f).transferred_artifact_path);
+        orders(f).transferred = transfer.selected_configuration;
+        orders(f).transferred_artifact = name + extension;
+        orders(f).transferred_selection_id = transfer.selection_id;
+        orders(f).identical = isequal(orders(f).transferred, orders(f).selected);
+    end
+end
+end
+
+function [methods, equivalent_methods] = local_distinct_methods(methods, orders)
+%LOCAL_DISTINCT_METHODS Omit methods whose empirically selected order equals the transferred order of the family.
+equivalent_methods = strings(0, 2);
+
+for order = orders([orders.identical]).'
+    in_family = [methods.family_id] == order.family_id;
+    omitted = in_family & [methods.order_source] == "selected";
+    equivalent_methods(end + 1, :) = [methods(omitted).method_id, methods(in_family & ~omitted).method_id];
+    methods(omitted) = [];
+end
+end
+
 function windows = local_build_windows(prepared, history, cfg)
 %LOCAL_BUILD_WINDOWS Reported incidence, SIRS states, and Rt estimates available at every forecast origin.
-origin_dates = cfg.evaluation.origin_dates;
+origin_dates = cfg.forecast.origin_dates;
 states = [history.S, history.I, history.R_removed].';
 
 template = struct('origin_date', NaT, 'seed', NaN, 'incidence_dates', [], 'incidence_reported', [], 'driver_dates', [], 'Rt', [], 'rt_valid', [], 'states', [], 'origin_state_valid', false);
@@ -138,36 +172,34 @@ for w = 1:numel(origin_dates)
 end
 end
 
-function forecasts = local_initialise_forecasts(selections, cfg)
-%LOCAL_INITIALISE_FORECASTS One empty forecast record per method with its fixed model order.
-methods = cfg.evaluation.methods;
+function forecasts = local_initialise_forecasts(methods, orders, cfg)
+%LOCAL_INITIALISE_FORECASTS One empty forecast record per method with its fixed model order and scheduled origins.
 H = cfg.forecast.horizon;
 K = numel(cfg.forecast.wis_alphas);
-W = numel(cfg.evaluation.origin_dates);
+W = numel(cfg.forecast.origin_dates);
 forecasts = cell(numel(methods), 1);
 
 for m = 1:numel(methods)
     forecast = methods(m);
-    selection = selections([selections.family_id] == forecast.family_id);
+    order = orders([orders.family_id] == forecast.family_id);
+    forecast.configuration = [];
 
-    switch forecast.order_source
-        case "transferred"
-            forecast.configuration = selection.transferred.configuration;
-        case "local"
-            forecast.configuration = selection.selected_configuration;
-        otherwise
-            forecast.configuration = [];
+    if forecast.order_source ~= ""
+        forecast.configuration = order.(forecast.order_source);
     end
 
+    forecast.scheduled = cfg.forecast.origin_dates >= forecast.first_origin_date;
     forecast.history_dates = NaT(2, W);
     forecast.spectral_radius = nan(W, 1);
     forecast.rt_status = repmat("not_applicable", W, 1);
+    forecast.rt_status(~forecast.scheduled) = "not_scheduled";
     forecast.rt_error_id = repmat("", W, 1);
     forecast.rt_error_message = repmat("", W, 1);
     forecast.rt_median = nan(H, W);
     forecast.rt_lower = nan(H, K, W);
     forecast.rt_upper = nan(H, K, W);
     forecast.incidence_status = repmat("not_evaluated", W, 1);
+    forecast.incidence_status(~forecast.scheduled) = "not_scheduled";
     forecast.incidence_error_id = repmat("", W, 1);
     forecast.incidence_error_message = repmat("", W, 1);
     forecast.S_pred = nan(H, W);
